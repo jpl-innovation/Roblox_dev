@@ -147,7 +147,25 @@ Config.Data = {
 
 -- Real models, skies and sounds are looked up by name in ReplicatedStorage.<Folder>.
 -- When one is missing the block-built version is used.
-Config.Assets = { Folder = "Assets" }
+Config.Assets = {
+	Folder = "Assets",
+	StandInReportSeconds = 45, -- after startup the server prints every asked-for model that never loaded
+}
+
+-- Studio-only screenshot tour (src/client/PhotoTour.client.luau): press Key, the camera holds
+-- each stop for HoldSeconds. Eye and Target are in the subject's space (-Z = its front):
+-- Home = your parked car facing out of the garage, Truck = the delivery truck, NightRun = the zone.
+Config.PhotoTour = {
+	Key = Enum.KeyCode.P,
+	HoldSeconds = 4,
+	SettleSeconds = 1.5, -- the "Photo:" line prints this long into each stop
+	Stops = {
+		{ Name = "garage", From = "Home", Eye = Vector3.new(9, 8, -30), Target = Vector3.new(0, 4, 8) },
+		{ Name = "street", From = "Home", Eye = Vector3.new(45, 32, -85), Target = Vector3.new(0, 2, -20) },
+		{ Name = "truck", From = "Truck", Eye = Vector3.new(18, 10, -24), Target = Vector3.new(0, 3, 8) },
+		{ Name = "nightrun", From = "NightRun", Eye = Vector3.new(0, 25, 60), Target = Vector3.new(0, 2, 0) },
+	},
+}
 
 ---------------------------------------------------------------------------
 -- Loot & Run "Tow & Strip": every player drives their own car around the town
@@ -274,6 +292,8 @@ Config.NightRun = {
 -- here is applied at runtime.
 -- Look.Apply blends to a look over Config.Looks.BlendSeconds. Atmosphere keys are optional;
 -- AtmosphereHaze/Offset/Decay default to 2, 0 and AtmosphereColor (flat night fog).
+-- SunRays keys are optional too (day looks only). AtmosphereGlare defaults to 0, and the two
+-- Environment*Scale keys to 1 and 0.4.
 Config.Looks = {
 	BlendSeconds = 0.6,
 	-- Bright toy town in daylight.
@@ -284,17 +304,23 @@ Config.Looks = {
 		OutdoorAmbient = Color3.fromRGB(150, 145, 135),
 		SunColor = Color3.fromRGB(255, 205, 150), -- warm sunlight (Lighting.ColorShift_Top)
 		ShadowSoftness = 0.15,
-		Saturation = 0.1,
-		Contrast = 0.05,
-		TintColor = Color3.fromRGB(255, 255, 255),
-		BloomIntensity = 0.4,
+		Saturation = 0.15, -- a little richer, toy-like
+		Contrast = 0.08,
+		TintColor = Color3.fromRGB(255, 248, 236), -- a touch of afternoon warmth
+		BloomIntensity = 0.3,
 		BloomSize = 24,
 		BloomThreshold = 2, -- only Neon glows
-		AtmosphereDensity = 0.25, -- soft distance fade
-		AtmosphereColor = Color3.fromRGB(200, 215, 235), -- pale sky blue
-		AtmosphereDecay = Color3.fromRGB(150, 170, 200),
-		AtmosphereHaze = 1,
+		SunRaysIntensity = 0.04, -- optional; no key = no SunRays (Night Run)
+		SunRaysSpread = 0.6,
+		AtmosphereDensity = 0.25, -- low: the far hills fade softly into a light blue haze
+		AtmosphereColor = Color3.fromRGB(196, 218, 245), -- light sky blue
+		AtmosphereDecay = Color3.fromRGB(160, 190, 230),
+		AtmosphereHaze = 1.5,
+		AtmosphereGlare = 0.1, -- a faint glow round the sun
 		AtmosphereOffset = 0.25, -- keep the near street crisp
+		-- Sky reflections on paint and glass (Lighting.Environment*Scale).
+		EnvironmentSpecularScale = 1,
+		EnvironmentDiffuseScale = 0.4,
 	},
 	-- "Comedy night": dark blue, but you can still read shapes.
 	NightRun = {
@@ -310,9 +336,8 @@ Config.Looks = {
 		BloomThreshold = 1,
 		AtmosphereDensity = 0.35,
 		AtmosphereColor = Color3.fromRGB(52, 62, 88), -- blue-grey fog
-		DepthOfFieldFarIntensity = 0.3,
-		DepthOfFieldFocusDistance = 80,
-		DepthOfFieldInFocusRadius = 60,
+		EnvironmentSpecularScale = 0.4, -- dimmer sky reflections at night
+		EnvironmentDiffuseScale = 0.15,
 		-- Sunrise: tween ClockTime to SunriseClockTime and the tint to SunriseTint.
 		SunriseClockTime = 6.5,
 		SunriseTint = Color3.fromRGB(255, 190, 130),
@@ -341,6 +366,46 @@ Config.Ui = {
 	CornerRadius = 16, -- pixels
 	PanelColor = Color3.fromRGB(40, 45, 60),
 	NotifySeconds = 3,
+	-- Toy-garage style (src/client/Ui.luau: colours and builders). Pixels unless noted.
+	TitleFont = Enum.Font.LuckiestGuy, -- big headings only
+	Outline = 3, -- ink outline on every panel and button
+	Lip = 5, -- darker base showing under a chunky button's face
+	HoverScale = 1.05,
+	PressScale = 0.95,
+	HoverTilt = 1.5, -- degrees, mode cards only
+	TweenSeconds = 0.12,
+	PopScale = 1.18, -- HUD number bump when a value changes
+	PopSeconds = 0.35,
+	DeltaSeconds = 1.1, -- the floating "+120" fades over this
+	DeltaDrop = 26, -- and drifts this far down (the HUD is at the top edge)
+	DeltaGraceSeconds = 4, -- no floating deltas while the save is still loading in
+	-- Top-left buttons and the stat pills (Ui.HudLayout).
+	ButtonMin = Vector2.new(96, 44), -- 44 px: smallest touch target
+	ButtonMax = Vector2.new(150, 56),
+	StatMinWidth = 130,
+	StatNarrowMinWidth = 120, -- beside the buttons on a portrait phone
+	StatMaxWidth = 200,
+	StatGap = 8,
+	StatHeightMin = 40,
+	StatHeightMax = 64,
+	-- Mode menu, authored at a fixed canvas and fitted with one UIScale (Ui.MenuLayout).
+	Menu = {
+		Landscape = Vector2.new(1280, 720), -- two cards side by side
+		Portrait = Vector2.new(640, 1220), -- two cards stacked
+		MaxScale = 1.25,
+		BlurSize = 16,
+		DimEdge = 0.2, -- backdrop transparency at the top and bottom edges
+		DimMiddle = 0.45, -- and across the middle (it also has to hide the HUD behind)
+		BlurSeconds = 0.25,
+		Saturation = -0.15, -- world behind the menu, slightly greyed
+		Brightness = -0.04,
+		TurnSpeed = 0.35, -- radians per second, the car turntables
+		CameraFov = 30,
+		CameraPitch = 16, -- degrees above the car
+		CameraDistance = 0.75, -- times the distance that fits the car's whole bounding sphere
+		TitleBob = 6,
+		BobSeconds = 1.4,
+	},
 }
 
 -- PlayerCar dashboard and door (Cars.client, visual only).
@@ -420,6 +485,24 @@ Config.GarageArt = {
 	ChuteHoldTime = 1.2, -- ...stays, then both go back
 	ChuteFullSale = 5000, -- Cash for a full needle (log scale, so small sales still move it)
 	TagScale = 0.4, -- TagSwing hung on each shelf part (3.9 studs tall as delivered)
+	-- Station accents built in code (Scraps, Shelf, Lot, Garages.Light). One glow per station.
+	Accents = {
+		SparkSeconds = 1.2, -- bench sparks run this long after a Build or Rebuild (both are instant)
+		SparkRate = 40, -- per second, capped for phones (about 15 alive at once)
+		SparkColor = Color3.fromRGB(255, 170, 60),
+		SellSignSize = Vector3.new(4, 1.4, 0.2), -- dark plate over the chute's DropIn, "SELL" on both faces
+		SellSignRise = 1.6, -- studs from DropIn up to the plate's centre
+		SellOnColor = Color3.fromRGB(255, 205, 70), -- text while the shelf has something to sell
+		SellOffColor = Color3.fromRGB(95, 85, 60), -- text otherwise
+		SignPlateColor = Color3.fromRGB(30, 30, 38),
+		CoinSeconds = 0.3, -- coin emitter on the chute's SellSpot is enabled this long per sale
+		CoinRate = 50,
+		PosterSize = Vector3.new(5, 3, 0.2), -- next-decade poster beside Lot's decade board
+		PosterGap = 0.5, -- studs between the board and the poster
+		PitLightRange = 8, -- PointLight in StationPit's Glow_On, lit with it
+		PitLightBrightness = 1,
+		PitLightColor = Color3.fromRGB(255, 220, 150),
+	},
 }
 
 -- Tags and prompts: only the nearest prompt shows, within PromptDistance and in sight.
@@ -600,20 +683,25 @@ Config.LootHill = {
 	ApronRadius = 24, -- no ramming within this of a garage CarSpawn when it has no Apron part
 }
 
--- The hillside map (server/HillMap.luau builds it; shared/HillLayout.luau has the grid, the
--- shelves and the marker contract). Studs.
+-- The valley map (server/HillMap.luau builds it; shared/HillLayout.luau has the grid, the
+-- ground shape, the garage spots and the marker contract). Studs.
 Config.Hill = {
 	-- "Hill", or "TestTrack": the old flat street and town for tuning driving, ramming and
-	-- towing. TestTrack is only ever built in Studio; live servers always build the hill.
+	-- towing. TestTrack is only ever built in Studio; live servers always build the valley.
 	Map = "Hill",
-	BarrierHeight = 3.5, -- every road, ramp and terrace edge; solid
+	BarrierHeight = 3.5, -- every raised road edge; solid
 	BarrierThickness = 2,
-	CarveHeight = 44, -- air cleared above a road cut into the hill
+	CarveHeight = 44, -- air cleared above every road (and a cut road's cutting); tests/hillcheck.py
+	-- fails a road cut deeper than this into the natural ground
 	TunnelHeight = 18, -- inside the tunnel (rock stays above)
-	SupportDepth = 48, -- ground filled under a raised road
-	SupportGap = 3, -- the fill stops this far below the road top so Terrain never pokes through
-	Kicker = { Height = 4, Length = 18, Width = 14 }, -- the jump over the switchbacks (about 12 degrees)
-	GravelWidth = 24, -- the slide-down-only slope (Effect = "Gravel"), 32 down over 64 (27 degrees)
+	SupportGap = 3, -- the ground under a road sits this far below its surface (1.2 more on a slope,
+	-- for the eased tiles), so Terrain never pokes through; supports reach down to y = 0
+	PadCarve = 80, -- air cleared above every flat pad (garages, buildings, docks, lookouts)
+	GrassClear = 12, -- no Grass this close to any road, pad, garage, building or the Scrapyard
+	VergeMaterial = Enum.Material.Ground, -- what Grass there becomes (grass blades poke through floors)
+	PadMaterial = Enum.Material.Pavement, -- the ground under garages and the Scrapyard
+	Kicker = { Height = 4, Length = 18, Width = 14 }, -- the jump in the south field (about 12 degrees)
+	GravelWidth = 24, -- the slide-down-only chute (Effect = "Gravel") between two EastClimb legs
 	-- Terrain colours from Raea's round 4 (PARTS.md "Terrain colours"; Ground is her gravel/dirt,
 	-- Sand the river floor). Grass blades: scripts cannot turn Terrain.Decoration off; untick it in Studio (Terrain properties) for phones.
 	TerrainColors = {
@@ -621,6 +709,7 @@ Config.Hill = {
 		{ Material = Enum.Material.Rock, Color = Color3.fromRGB(128, 122, 116) },
 		{ Material = Enum.Material.Ground, Color = Color3.fromRGB(196, 164, 118) },
 		{ Material = Enum.Material.Sand, Color = Color3.fromRGB(240, 220, 160) },
+		{ Material = Enum.Material.Pavement, Color = Color3.fromRGB(168, 164, 156) },
 	},
 	WaterColor = Color3.fromRGB(64, 160, 210), -- Raea's river
 	MastBlinkSeconds = 0.8, -- the radio mast's top lamp: on this long, off this long

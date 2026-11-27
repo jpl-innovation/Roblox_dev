@@ -38,7 +38,8 @@
 --   Garages.PlaceArt(name, cframe, parent): Model?   Assets.Place with nothing colliding, queryable,
 --                                                    touchable or casting shadows (no blocked prompts,
 --                                                    nothing changes a car's ride height)
---   Garages.Light(model?, name, on)                  shows/hides a hidden twin such as Glow_On
+--   Garages.Light(model?, name, on)                  shows/hides a hidden twin such as Glow_On (and
+--                                                    turns any Light inside it on/off)
 --   Garages.Label(model?, text, color)               text on both flat faces of the model's TextArea
 --   Garages.Pose(part, a, b?)                        a jointed part at fraction a of its travel, its
 --                                                    Swing joint (if any) at fraction b
@@ -206,6 +207,11 @@ function Garages.Light(model: Instance?, name: string, on: boolean)
 	if twin and twin:IsA("BasePart") then
 		local shown = twin:GetAttribute("ShowTransparency")
 		twin.Transparency = if on then (if type(shown) == "number" then shown else 0) else 1
+		for _, light in twin:GetChildren() do -- a light inside the twin goes with it (StationPit's)
+			if light:IsA("Light") then
+				light.Enabled = on
+			end
+		end
 	end
 end
 

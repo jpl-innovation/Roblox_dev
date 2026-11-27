@@ -29,9 +29,28 @@ local Config = require(script.Parent.Config)
 
 local Assets = {}
 
+-- Every name asked for but not loaded, so the server can list the stand-in blocks still in use.
+local missing: { [string]: boolean } = {}
+
 local function Find(name: string): Instance?
 	local folder = ReplicatedStorage:FindFirstChild(Config.Assets.Folder)
-	return folder and folder:FindFirstChild(name)
+	local asset = folder and folder:FindFirstChild(name)
+	if not asset then
+		missing[name] = true
+	end
+	return asset
+end
+
+-- One Output line on the server once the world is built: which models fell back to blocks.
+if game:GetService("RunService"):IsServer() then
+	task.delay(Config.Assets.StandInReportSeconds, function()
+		local names = {}
+		for name in missing do
+			table.insert(names, name)
+		end
+		table.sort(names)
+		print(string.format("[NightThief] Stand-ins (asked for, no model): %d: %s", #names, table.concat(names, ", ")))
+	end)
 end
 
 function Assets.Has(name: string): boolean

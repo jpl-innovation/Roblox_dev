@@ -19,6 +19,7 @@ local COLOR_NAME = "LookColorCorrection"
 local BLOOM_NAME = "LookBloom"
 local ATMOSPHERE_NAME = "LookAtmosphere"
 local DOF_NAME = "LookDepthOfField"
+local SUN_RAYS_NAME = "LookSunRays"
 local SKY_NAME = "LookSky" -- only this Sky is ever replaced; others are left alone
 
 local SKY_ASSETS = { LootAndRun = "DaySky", NightRun = "NightSky" }
@@ -104,6 +105,8 @@ function Look.Apply(name: string)
 		Ambient = profile.Ambient,
 		OutdoorAmbient = profile.OutdoorAmbient,
 		ColorShift_Top = profile.SunColor or Color3.new(0, 0, 0), -- tints the sun's light
+		EnvironmentSpecularScale = profile.EnvironmentSpecularScale or 1, -- sky reflections on paint and glass
+		EnvironmentDiffuseScale = profile.EnvironmentDiffuseScale or 0.4,
 	})
 	Lighting.GlobalShadows = true
 	Lighting.ShadowSoftness = profile.ShadowSoftness or 0.2
@@ -124,11 +127,20 @@ function Look.Apply(name: string)
 			Color = profile.AtmosphereColor,
 			Decay = profile.AtmosphereDecay or profile.AtmosphereColor,
 			Haze = profile.AtmosphereHaze or 2,
-			Glare = 0,
+			Glare = profile.AtmosphereGlare or 0,
 			Offset = profile.AtmosphereOffset or 0,
 		})
 	else
 		RemoveIfPresent(ATMOSPHERE_NAME)
+	end
+
+	if profile.SunRaysIntensity then
+		Play(lookTweens, GetOrCreate("SunRaysEffect", SUN_RAYS_NAME), info, {
+			Intensity = profile.SunRaysIntensity,
+			Spread = profile.SunRaysSpread or 0.6,
+		})
+	else
+		RemoveIfPresent(SUN_RAYS_NAME)
 	end
 
 	if profile.DepthOfFieldFarIntensity then

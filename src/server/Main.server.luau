@@ -1,10 +1,10 @@
 -- Loot & Run "Tow & Strip" world.
--- Live servers get the hillside map: HillMap builds the hill, its roads, props and markers
--- (HillLayout has the grid and the marker contract); this script puts the 8 garages on the
--- two garage terraces (HillLayout.GARAGE_*: garages 1-4 on TerraceA, 5-8 on TerraceB, all
--- Side = 1, open front facing -X down the hill onto the terrace street), the Scrapyard on the
--- river bank in the valley (front at x = -640, z -60..60, facing the river road), registers
--- each garage with Garages and sends players home to theirs. Garage state, bolting and income
+-- Live servers get the valley map: HillMap builds the valley, its roads, props and markers,
+-- and each garage's pad and driveway (HillLayout has the grid, the ground shape and the marker
+-- contract); this script puts the 8 garages on HillLayout.GARAGE_SPOTS (scattered round the
+-- valley, each facing its road along X: Side = 1 opens toward -X, -1 toward +X; which garage
+-- gets which spot is shuffled once per server), the Scrapyard by the main road
+-- (HillLayout.SCRAPYARD), registers each garage with Garages and sends players home to theirs. Garage state, bolting and income
 -- live in Garages; money and saving in PlayerData. Everything is decided here on the server.
 -- Each garage has an Apron: the paved area between its bay and the street (no ramming there).
 --
@@ -523,8 +523,9 @@ if TEST_TRACK then
 	buildScrapyard(CFrame.lookAt(Vector3.new(0, 0, -STREET_HALF), Vector3.new(0, 0, -STREET_HALF + 1)))
 else
 	hillSpawnCounts = HillMap.Build(world, { Tree = tree, Building = townBuilding })
-	local front = HillLayout.SCRAPYARD_FRONT
-	buildScrapyard(CFrame.lookAt(front, front + Vector3.xAxis))
+	local yard = HillLayout.SCRAPYARD
+	local front = Vector3.new(yard.X, yard.Y, yard.Z)
+	buildScrapyard(CFrame.lookAt(front, front + Vector3.new(yard.Facing, 0, 0)))
 end
 
 ---------------------------------------------------------------------------
@@ -550,14 +551,28 @@ local WALL_THICKNESS = 1.5
 local SIDE_WALL_HEIGHT = 6 -- low enough for the camera to see in from the road
 local BACK_WALL_HEIGHT = 12 -- also the height of the door frame and roof rails
 
+-- Which valley spot each garage gets: shuffled once per server, so the first player's garage
+-- (Garages.Claim hands them out in index order) is anywhere in the valley.
+local spotOrder = {}
+for i = 1, #HillLayout.GARAGE_SPOTS do
+	spotOrder[i] = i
+end
+do
+	local rng = Random.new()
+	for i = #spotOrder, 2, -1 do
+		local j = rng:NextInteger(1, i)
+		spotOrder[i], spotOrder[j] = spotOrder[j], spotOrder[i]
+	end
+end
+
 -- Garage <index>'s workshop floor centre and side (1: the street is at -X, -1: at +X).
 local function garageSpot(index)
 	if TEST_TRACK then
 		local side = (index % 2 == 1) and -1 or 1
 		return Vector3.new(side * 45, 0, garageRowZ(math.ceil(index / 2))), side
 	end
-	local shelf = HillLayout.SHELVES[HillLayout.GARAGE_SHELVES[math.ceil(index / 4)]]
-	return Vector3.new(shelf.X0 + HillLayout.GARAGE_DEPTH, shelf.Top, HillLayout.GARAGE_Z[(index - 1) % 4 + 1]), 1
+	local spot = HillLayout.GARAGE_SPOTS[spotOrder[index]]
+	return Vector3.new(spot.X, spot.Y, spot.Z), spot.Side
 end
 -- Apron depth: from the street edge to the open front (d = -15). On the test track the
 -- sidewalk takes the first 8 studs, so the apron starts behind it, where the old driveway was.

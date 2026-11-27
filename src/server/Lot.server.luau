@@ -14,7 +14,9 @@
 -- and Pit use its Lot1-12 / Pit1-7 markers. The crusher is the artist's Crusher model when it loaded.
 -- Round 4: Redraw also swaps DecadeSign<N> / GarageDress<N>, puts LotBay (LotBayLocked on the spaces
 -- the next decade opens) on the Lot markers with the car's name on the plate, and lights the sign,
--- dressing and StationPit (grates up while the Pit holds parts).
+-- dressing and StationPit (grates up while the Pit holds parts; a PointLight in its Glow_On lights
+-- the stands with it). A code-built poster beside the decade board shows the next Garage Decade and
+-- what moves the garage there (signed cars and Cash), or "TOP DECADE" at the last one.
 local Debris = game:GetService("Debris")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -48,6 +50,7 @@ local INK = Color3.fromRGB(35, 30, 25) -- text on stickers and plaques
 
 local palette = Config.Palette
 local art = Config.GarageArt
+local accents = art.Accents
 local maxSpaces = Config.Decades[#Config.Decades].LotSpaces
 
 -- One look per Config.Decades row. Missing styles keep Main's original look, so decade 1 is the
@@ -99,6 +102,7 @@ type State = {
 	Board: BasePart,
 	BoardText: TextLabel,
 	DecadePrompt: ProximityPrompt,
+	Poster: { TextLabel }, -- title, signed cars, Cash
 	Floor: BasePart?,
 	Styled: { Floor: { Original }, Wall: { Original }, Trim: { Original } },
 	LotArea: BasePart?,
@@ -118,6 +122,23 @@ local function Money(amount: number): string
 	return "$" .. (string.gsub(string.reverse(reversed), "^,", ""))
 end
 assert(Money(5000) == "$5,000" and Money(400000) == "$400,000" and Money(50) == "$50")
+
+-- The next-decade poster's three lines for a garage in `decade` with `signed` cars signed so far.
+local function PosterLines(decade: number, signed: number): (string, string, string)
+	local nextRow = Config.Decades[decade + 1]
+	if not nextRow then
+		return "TOP DECADE", Config.Decades[decade].Name, ""
+	end
+	local need = nextRow.SignedCars
+	return "NEXT: " .. nextRow.Name,
+		string.format("Sign %d car%s (%d/%d)", need, if need == 1 then "" else "s", math.min(signed, need), need),
+		if nextRow.Cash > 0 then "and " .. Money(nextRow.Cash) else ""
+end
+do
+	local title, cars, cash = PosterLines(1, 0)
+	assert(title == "NEXT: " .. Config.Decades[2].Name and string.find(cars, "/" .. Config.Decades[2].SignedCars .. ")", 1, true) and cash ~= "")
+	assert(PosterLines(#Config.Decades, 99) == "TOP DECADE")
+end
 
 local function CarWorth(car: Garages.LotCar): number
 	local worth = 0
@@ -526,6 +547,10 @@ local function Redraw(garage: Garages.Garage)
 	state.Board.Color = look.Board
 	state.BoardText.Font = look.Font
 	state.BoardText.Text = if owner then Config.Decades[decade].Name else ""
+	local lines = if profile then { PosterLines(decade, profile.SignedTotal) } else { "", "", "" }
+	for i, label in state.Poster do
+		label.Text = lines[i]
+	end
 	local nextRow = Config.Decades[decade + 1]
 	state.DecadePrompt.Enabled = profile ~= nil and nextRow ~= nil
 	if profile and nextRow then
@@ -548,6 +573,17 @@ local function Redraw(garage: Garages.Garage)
 	Garages.Label(sign, if owner then owner.DisplayName else "", (palette :: any)[Config.GarageColors[garage.Index]] or Config.Ui.TextColor)
 	Garages.Light(folder:FindFirstChild(art.DressName), "Glow_On", owner ~= nil)
 	local pitArt = folder:FindFirstChild("StationPit")
+	local pitGlow = pitArt and pitArt:FindFirstChild("Glow_On", true)
+	if pitGlow and not pitGlow:FindFirstChild("StandLight") then -- Garages.Light switches it with the glow
+		local light = Instance.new("PointLight")
+		light.Name = "StandLight"
+		light.Range = accents.PitLightRange
+		light.Brightness = accents.PitLightBrightness
+		light.Color = accents.PitLightColor
+		light.Shadows = false
+		light.Enabled = false
+		light.Parent = pitGlow
+	end
 	if pitArt then
 		Garages.Light(pitArt, "Glow_On", #pit > 0)
 		Garages.Drive(pitArt, if #pit > 0 then 1 else 0, art.GrateTime, function(at)
@@ -766,6 +802,25 @@ local function Ensure(garage: Garages.Garage)
 	local decadePrompt = NewPrompt(attachment, "Next decade", "", DECADE_HOLD)
 	decadePrompt.Enabled = false
 
+	-- Next-decade poster on the same wall beside the board, on the bench's side (the shelf is on the
+	-- other), level with the board: clear of the decade prompt below it.
+	local benchTop = garage.Folder:FindFirstChild("BenchTop")
+	local toward = if benchTop and benchTop:IsA("BasePart") and (benchTop.Position - board.Position):Dot(board.CFrame.RightVector) < 0 then -1 else 1
+	local posterSize = accents.PosterSize
+	local poster = NewPart("DecadePoster", posterSize, board.CFrame * CFrame.new(toward * (board.Size.X / 2 + accents.PosterGap + posterSize.X / 2), 0, 0), accents.SignPlateColor, garage.Folder)
+	poster.CanQuery, poster.CanTouch = false, false
+	local posterGui = Instance.new("SurfaceGui")
+	posterGui.Face = Enum.NormalId.Front
+	posterGui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	posterGui.PixelsPerStud = 50
+	posterGui.LightInfluence = 0
+	posterGui.Parent = poster
+	local posterLines = {
+		NewText(posterGui, "", palette.Yellow, 0.06, 0.32, true),
+		NewText(posterGui, "", Config.Ui.TextColor, 0.42, 0.26, true),
+		NewText(posterGui, "", palette.Green, 0.7, 0.24, true),
+	}
+
 	local display = Instance.new("Folder")
 	display.Name = "LotDisplay"
 	display.Parent = garage.Folder
@@ -777,6 +832,7 @@ local function Ensure(garage: Garages.Garage)
 		Board = board,
 		BoardText = boardText,
 		DecadePrompt = decadePrompt,
+		Poster = posterLines,
 		Floor = if floor and floor:IsA("BasePart") then floor else nil,
 		Styled = Collect(garage.Folder),
 		LotArea = nil,

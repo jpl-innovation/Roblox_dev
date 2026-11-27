@@ -50,11 +50,10 @@ local pill = Instance.new("Frame")
 pill.AnchorPoint = Vector2.new(0, 0.5)
 pill.Position = UDim2.new(0, 8, 0.36, 0)
 pill.Size = UDim2.fromScale(0.2, 0.07)
-pill.BackgroundColor3 = Ui.PanelColor
-pill.BackgroundTransparency = 0.15
 pill.Visible = false
 pill.Parent = gui
-Round(pill, Ui.CornerRadius)
+local Style = require(script.Parent:WaitForChild("Ui"))
+Style.Panel(pill, Style.Colors.Panel, Style.Colors.PanelDeep)
 local pillSize = Instance.new("UISizeConstraint")
 pillSize.MinSize = Vector2.new(150, 40)
 pillSize.MaxSize = Vector2.new(260, 64)

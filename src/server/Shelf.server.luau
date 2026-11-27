@@ -9,7 +9,9 @@
 -- the slot is empty) or red ▼ floats above it.
 -- Round 4 art (visual only, each optional): a TagSwing with the grade hangs on every shelf part;
 -- StationScrapChute's Glow_On is lit while the shelf has something to sell, and a sale works its
--- Flap and Needle (selling itself stays the Sell prompt on the part).
+-- Flap and Needle (selling itself stays the Sell prompt on the part). A code-built "SELL" plate over
+-- the chute's DropIn follows the same rule (text bright or dim), and each sale bursts coins at its
+-- SellSpot (the emitter is enabled for Config.GarageArt.Accents.CoinSeconds: Emit would not replicate).
 -- Garages holds the shelf data, PlayerData the money.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -30,7 +32,11 @@ local SELL_HOLD = 0.5 -- seconds; a sale cannot be undone
 local ACTION_COOLDOWN = 0.25 -- seconds between one player's shelf actions
 local COMPARE_INTERVAL = 0.5 -- seconds between updates of the ▲/▼ above carried parts
 
+local accents = Config.GarageArt.Accents
+
 local boxes: { [Garages.Garage]: { BasePart } } = {}
+local sellText: { [Garages.Garage]: { TextLabel } } = {}
+local coins: { [Garages.Garage]: ParticleEmitter } = {}
 local lastAction: { [Player]: number } = {}
 
 local function Near(player: Player, part: BasePart): boolean
@@ -156,6 +162,58 @@ local function ChuteSale(garage: Garages.Garage, price: number)
 	end)
 end
 
+-- The SELL plate over the chute (both faces) and the coin emitter on its SellSpot; each skipped
+-- when the chute or its marker is missing.
+local function ChuteAccents(garage: Garages.Garage)
+	local chute = garage.Folder:FindFirstChild("StationScrapChute")
+	local dropIn = chute and chute:FindFirstChild("DropIn", true)
+	local sellSpot = chute and chute:FindFirstChild("SellSpot", true)
+	if dropIn and dropIn:IsA("BasePart") then
+		local at = dropIn.Position + Vector3.new(0, accents.SellSignRise, 0)
+		local facing = if sellSpot and sellSpot:IsA("BasePart") then Vector3.new(sellSpot.Position.X, at.Y, sellSpot.Position.Z) else at - Vector3.zAxis
+		local plate = Instance.new("Part")
+		plate.Name = "SellSign"
+		plate.Size = accents.SellSignSize
+		plate.CFrame = CFrame.lookAt(at, facing)
+		plate.Color = accents.SignPlateColor
+		plate.Material = Enum.Material.SmoothPlastic
+		plate.Anchored = true
+		plate.CanCollide, plate.CanQuery, plate.CanTouch, plate.CastShadow = false, false, false, false
+		local labels = {}
+		for _, face in { Enum.NormalId.Front, Enum.NormalId.Back } do
+			local gui = Instance.new("SurfaceGui")
+			gui.Face = face
+			gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+			gui.PixelsPerStud = 50
+			gui.LightInfluence = 0
+			local label = NewText(gui, "SELL", accents.SellOffColor, 0.1, 0.8)
+			label.Font = Enum.Font.GothamBlack
+			table.insert(labels, label)
+			gui.Parent = plate
+		end
+		plate.Parent = garage.Folder
+		sellText[garage] = labels
+	end
+	if sellSpot and sellSpot:IsA("BasePart") then
+		local emitter = Instance.new("ParticleEmitter")
+		emitter.Enabled = false
+		emitter.Rate = accents.CoinRate
+		emitter.Color = ColorSequence.new(Config.Palette.Yellow)
+		emitter.LightInfluence = 0
+		emitter.Size = NumberSequence.new(0.4)
+		emitter.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.7, 0), NumberSequenceKeypoint.new(1, 1) })
+		emitter.EmissionDirection = Enum.NormalId.Top
+		emitter.Lifetime = NumberRange.new(0.8, 1.1)
+		emitter.Speed = NumberRange.new(10, 16)
+		emitter.SpreadAngle = Vector2.new(30, 30)
+		emitter.Acceleration = Vector3.new(0, -35, 0)
+		emitter.Rotation = NumberRange.new(0, 360)
+		emitter.RotSpeed = NumberRange.new(-360, 360)
+		emitter.Parent = sellSpot
+		coins[garage] = emitter
+	end
+end
+
 local function Sell(garage: Garages.Garage, player: Player, box: BasePart, index: number, part: Garages.Part)
 	if not Allowed(garage, player, box) or not StillThere(player, index, part) then
 		return
@@ -172,6 +230,13 @@ local function Sell(garage: Garages.Garage, player: Player, box: BasePart, index
 	end
 	Garages.Notify(player, string.format("Sold %s for $%d.", PartName(taken), price))
 	ChuteSale(garage, price)
+	local emitter = coins[garage]
+	if emitter then -- ponytail: a sale inside another's burst ends with it (a shorter burst, harmless)
+		emitter.Enabled = true
+		task.delay(accents.CoinSeconds, function()
+			emitter.Enabled = false
+		end)
+	end
 end
 
 ---------------------------------------------------------------------------
@@ -201,6 +266,10 @@ local function DrawShelf(garage: Garages.Garage)
 	local owner = garage.Owner
 	local shelf: { Garages.Part } = if owner then Garages.GetShelf(owner) else {}
 	Garages.Light(garage.Folder:FindFirstChild("StationScrapChute"), "Glow_On", #shelf > 0) -- something to sell
+	local labels: { TextLabel } = sellText[garage] or {}
+	for _, label in labels do
+		label.TextColor3 = if #shelf > 0 then accents.SellOnColor else accents.SellOffColor
+	end
 	-- ponytail: 4 per board on Main's two lower boards; a ninth+ slot would need a third row.
 	for index, part in shelf do
 		local rarity = Config.Rarities[part.Rarity]
@@ -253,6 +322,7 @@ local function Setup(garage: Garages.Garage)
 		return
 	end
 	boxes[garage] = {}
+	ChuteAccents(garage)
 	local anchor = Instance.new("Part")
 	anchor.Name = "ShelfPrompt"
 	anchor.Size = Vector3.one

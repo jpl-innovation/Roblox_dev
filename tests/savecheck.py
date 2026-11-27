@@ -29,7 +29,22 @@ local services = {
 }
 game = { GetService = function(_, n) return services[n] end }
 Color3 = { fromRGB = function() return {} end, new = function() return {} end }
+-- Any other Roblox value type Config builds (Vector2, UDim2, ColorSequence...): constructors return {}.
+local function valueType() return setmetatable({}, { __index = function() return function() return {} end end }) end
 Vector3 = { new = function() return {} end }
+Vector2 = valueType()
+UDim = valueType()
+UDim2 = valueType()
+ColorSequence = valueType()
+ColorSequenceKeypoint = valueType()
+NumberSequence = valueType()
+NumberSequenceKeypoint = valueType()
+NumberRange = valueType()
+CFrame = valueType()
+Rect = valueType()
+BrickColor = valueType()
+TweenInfo = valueType()
+Font = valueType()
 Enum = setmetatable({}, { __index = function() return setmetatable({}, { __index = function() return {} end }) end })
 warn = function() end
 Random = { new = function() return { NextNumber = function() return math.random() end } end }

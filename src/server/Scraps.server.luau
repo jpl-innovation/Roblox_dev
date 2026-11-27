@@ -4,6 +4,7 @@
 -- the new part's Roll is the average of the three Rolls (no chance). Never above Config.TopTruckRarity.
 -- Scraps come from scrap heaps in town (another script calls PlayerData.AddScraps) and crushed Lot cars.
 -- Depends on Main naming: a "BenchTop" part in each garage's Folder.
+-- Sparks fly off the bench top for Config.GarageArt.Accents.SparkSeconds after each Build and Rebuild.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -19,6 +20,7 @@ local BENCH_COOLDOWN = 0.5 -- seconds between one player's bench actions
 local scraps = Config.Scraps
 local perRebuild = scraps.PartsPerFuse -- config key name only; players see "Rebuild"
 local topRarity = Config.TopTruckRarity -- Rebuild never makes a Midnight part
+local accents = Config.GarageArt.Accents
 
 local function RootOf(player: Player): BasePart?
 	local character = player.Character
@@ -90,6 +92,25 @@ end
 -- Workbench actions
 ---------------------------------------------------------------------------
 local buildCycle: { [Player]: number } = {}
+local sparks: { [Garages.Garage]: ParticleEmitter } = {}
+local sparkUntil: { [Garages.Garage]: number } = {}
+
+-- Server-side Enabled replicates (Emit would not); the latest job decides when they stop.
+local function Spark(player: Player)
+	local garage = Garages.Of(player)
+	local emitter = garage and sparks[garage]
+	if not garage or not emitter then
+		return
+	end
+	local untilAt = os.clock() + accents.SparkSeconds
+	sparkUntil[garage] = untilAt
+	emitter.Enabled = true
+	task.delay(accents.SparkSeconds, function()
+		if sparkUntil[garage] == untilAt then
+			emitter.Enabled = false
+		end
+	end)
+end
 
 local function Build(player: Player)
 	local profile = PlayerData.Get(player)
@@ -130,6 +151,7 @@ local function Build(player: Player)
 		return
 	end
 	buildCycle[player] = nextCycle
+	Spark(player)
 	Garages.Notify(player, string.format("Built a %s %s. It is on your shelf.", Config.Rarities[1].Name, slot))
 end
 
@@ -173,6 +195,7 @@ local function Rebuild(player: Player)
 		Garages.Notify(player, "Could not Rebuild those parts.")
 		return
 	end
+	Spark(player)
 	Garages.Notify(player, string.format("Rebuilt %d %s %s parts into a %s %s!", perRebuild, Config.Rarities[rarity].Name, slot, Config.Rarities[rarity + 1].Name, slot))
 end
 
@@ -222,6 +245,25 @@ local function SetUpBench(garage: Garages.Garage)
 		warn("[NightThief] No BenchTop in " .. garage.Folder.Name .. "; no workbench prompts there.")
 		return
 	end
+	-- Weld sparks: small, short-lived, bright, off until a job runs.
+	local attachment = Instance.new("Attachment")
+	attachment.Name = "SparkPoint"
+	attachment.Position = Vector3.new(0, bench.Size.Y / 2 + 0.2, 0)
+	attachment.Parent = bench
+	local emitter = Instance.new("ParticleEmitter")
+	emitter.Enabled = false
+	emitter.Rate = accents.SparkRate
+	emitter.Color = ColorSequence.new(accents.SparkColor)
+	emitter.LightEmission = 1
+	emitter.LightInfluence = 0
+	emitter.Size = NumberSequence.new(0.15, 0)
+	emitter.Lifetime = NumberRange.new(0.2, 0.45)
+	emitter.Speed = NumberRange.new(6, 12)
+	emitter.SpreadAngle = Vector2.new(70, 70)
+	emitter.Acceleration = Vector3.new(0, -40, 0)
+	emitter.Drag = 2
+	emitter.Parent = attachment
+	sparks[garage] = emitter
 	MakePrompt(bench, -1.5, string.format("Build part (%d scraps)", scraps.PerPart), Enum.KeyCode.F, Enum.KeyCode.ButtonY, 0, garage, Build)
 	MakePrompt(bench, 1.5, string.format("Rebuild %d into 1", perRebuild), Enum.KeyCode.G, Enum.KeyCode.ButtonB, REBUILD_HOLD, garage, Rebuild)
 end

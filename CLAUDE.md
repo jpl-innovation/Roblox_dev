@@ -5,10 +5,11 @@ Full plan: https://claude.ai/artifact/6ymAvNxVKMxUTFTupd9ZVy
 
 ## Modes
 - **Loot & Run** ("Tow & Strip", redesigned 2026-11-27; the old truck/shelf loop was too close
-  to another game): up to 8 players, each with a garage on a terrace of a toy town built on one big
-  hill (river valley at the bottom, summit depot at the top). Everyone drives their own car. Loot is
-  found around the hill (part crates, scrap heaps to smash, a junk-balloon drop every few minutes,
-  rarer up the hill), a delivery truck with crate carts winds down one of four routes (ram a cart to
+  to another game): up to 8 players, each with a garage on its own pad scattered around a toy valley
+  between two mountain ranges (owner's choice 2026-11-27, replacing the terraced hill): the truck road
+  runs down the valley floor from the depot at the high end, side roads switch back up both mountains
+  to lookouts. Everyone drives their own car. Loot is found around the valley (part crates, scrap
+  heaps to smash, a junk-balloon drop every few minutes, rarer up the mountains), a delivery truck with crate carts winds down one of four routes (ram a cart to
   tip its crate, ram its hitch to unhook it and it rolls downhill), and loot rides on the car's roof
   rack; big prizes are wrecks towed home on a rope (winch posts help up steep roads). Ramming
   another car knocks its loose cargo off for anyone to grab, and can snap a tow rope. At the garage,
@@ -40,21 +41,25 @@ Full plan: https://claude.ai/artifact/6ymAvNxVKMxUTFTupd9ZVy
 Maps and models are built in Studio with Team Create, not stored in this folder.
 
 ## Current state
-Tow & Strip loaded once in Studio (2026-11-27: 83/84 models, cars face -Z). The hill map, truck,
-balloon, winch and cable car (built 2026-11-27) and the round 4 art wiring only pass the type
-checker, `rojo build` and the runnable checks. Next step per the plan: a Studio playtest, no new
-features until the core loop feels right.
+Tow & Strip plays in Studio (2026-11-27: 175/176 models, cars face -Z, terrain built). The valley map,
+the UI restyle (`src/client/Ui.luau`, `Config.Ui`) and the station effects (2026-11-27) only pass the
+type checker, `rojo build` and the runnable checks. The plan's "Build order from here" (Launch
+readiness) is the to-do list; take the next unfinished step. Studio-only `PhotoTour.client.luau`:
+press P in Play for the plan's fixed screenshot angles (`Config.PhotoTour`). About 45 s after start
+the server prints `[NightThief] Stand-ins` = every model asked for that never loaded.
 
 Parts: `src/shared/Parts.luau`. Every part is `{Id, Slot, Rarity, Roll, Road?}`; Roll (0-1) is its
 place in `Config.RollRanges`, shown as a grade C/B/A/S. Rarity 6 is Midnight (road chests only).
 
 Loot & Run (server scripts in `src/server`):
-- `Main.server.luau` builds the world: `HillMap.luau` lays out the hill (Terrain body, block roads
-  named after Raea's future tiles, terraces, bridge, tunnel, river) and every marker in the contract
-  in `src/shared/HillLayout.luau` (routes, depot, river, winches, cable car, `Town.Spawns` with a
-  Height attribute). Main then places the 8 garages on two terraces (drive-in bay, `Apron`,
-  `GarageSpawn`, work light, markers `CarSpawn`, `LotArea`, `PitArea`) and the Scrapyard in the
-  valley. The old flat street/town is a Studio-only test track (`Config.Hill.Map = "TestTrack"`).
+- `Main.server.luau` builds the world: `HillMap.luau` lays out the valley (Terrain mountains along both
+  long edges, valley floor stepping down from the north depot, main/east/river roads, a spur tunnel,
+  the river and bridge, EastClimb/WestClimb switchbacks to Summit lookouts, no Grass near roads or
+  pads) and every marker in the contract in `src/shared/HillLayout.luau` (routes, depot, river,
+  winches, cable car, `Town.Spawns` with a Height attribute; `FloorAt`/`Natural`/`GarageBox`). Main
+  then places the 8 garages on `HillLayout.GARAGE_SPOTS` (fixed scattered pads, shuffled per server;
+  garages stay axis-aligned, Side = +-1 along X: drive-in bay, `Apron`, `GarageSpawn`, work light,
+  markers `CarSpawn`, `LotArea`, `PitArea`) and the Scrapyard (`HillLayout.SCRAPYARD`). The old flat street/town is a Studio-only test track (`Config.Hill.Map = "TestTrack"`).
   Main also removes the place's own SpawnLocation, recolours the Baseplate and tidies every prompt
   (6 studs, line of sight; `LootPrompt`-tagged drive-time prompts keep their range) and billboard.
 - `Truck.server.luau` + `src/client/Truck.client.luau` + `src/shared/TruckPath.luau`: the delivery
@@ -104,10 +109,10 @@ re-copy after each delivery, never edit; the game copy sets FLIP_FRONT = true). 
 (2026-11-27) is wired: PlayerCar + Part<Slot> tiers in Cars.luau (`Cars.SetParts`), GarageDecade1-6 and
 Crusher in Main/Lot/Shelf, loot models in Loot.server, RoadChest/landmarks/props in NightRun; art tunables
 in `Config.CarArt`, `GarageArt`, `LootArt`, `NightRunArt`. Lighting.Technology is Future (`default.project.json`).
-Round 4 art (2026-11-27, the artist's `HANDOFF-round4.md`) is wired: HillMap places road tiles only on
-barriered cells whose rise matches the tile (one collider set per cell; invisible walls back the low tile
-barriers; route points follow the tiles' eased profile and arcs), TerraceBarrier, shops/houses, windmill,
-radio mast, route signs, DepotGate in `Hill.Depot`; `Garages.luau` has the station art helpers (PlaceArt,
+Round 4 art (2026-11-27, the artist's `HANDOFF-round4.md`) is wired: HillMap places road tiles only where
+the rise matches the tile (one collider set per cell; invisible walls back the low tile barriers; route
+points follow the tiles' eased profile and arcs), shops/houses, windmill, radio mast, route signs,
+DepotGate in `Hill.Depot`; `Garages.luau` has the station art helpers (PlaceArt,
 Light, Pose, Drive, HideCovered) used by Main/Lot/Scraps/Shelf for StationShelf/Bench/Lift/Pit/ScrapChute,
 DecadeSign/GarageDress (swapped with the decade), LotBay(Locked) and TagSwing; the lift is visual only
 (PlatformCollider destroyed); the Scrapyard model replaces the block building. Truck.client draws the
@@ -115,7 +120,10 @@ three trucks (+_LOD past `Config.Truck.LodDistance`), CrateCart paint schemes an
 the depot door. HillRides: cabin sways about Grip, only the gates swing, stations' barrier/lamps, towers
 scaled to the cable. Parked: Hauler/Tank (no chassis tiers), DragStrip, RoofRackM/L, TowWreckTiered,
 GoldenWreck, TagSticker/Plaque, junction/river/gravel/jump/wash tiles, terrace-wall dressing, windmill spin.
-Hill art is ~175k triangles: borderline for phones, add nothing more without StreamingEnabled or LODs.
+Map art is ~152k triangles (budget ~175k): add nothing more without StreamingEnabled or LODs.
+Garage stations also have code-built accents (`Config.GarageArt.Accents`): bench sparks, SELL sign and
+coin burst, next-decade poster, pit stand light. Terrain.Decoration cannot be set by scripts (untick it
+in Studio).
 
 ## Checking code
 No Studio here. Type-check with (Git Bash):
@@ -124,8 +132,9 @@ No Studio here. Type-check with (Git Bash):
 Runnable checks (standalone Luau interpreter, Python 3):
 - `luau tests/truckpath_check.luau` (truck path maths)
 - `python tests/savecheck.py <path to luau>` (PlayerData save/load self-test)
-- `python tests/hillcheck.py src/server/HillMap.luau src/shared/HillLayout.luau` (hill layout: grades,
-  overlaps between roads, garages, crushers and loot spots)
+- `python tests/hillcheck.py src/server/HillMap.luau src/shared/HillLayout.luau [luau]` (map layout: grades,
+  overlaps, road and pad heights against the terrain, garage gaps, loot spots; prints what it checked)
+- `python tests/uicheck.py src/client/Ui.luau <luau> <scratch .luau>` (HUD/menu layout on 4 screen sizes)
 
 ## Conventions
 - Luau, tabs, PascalCase for modules and functions, camelCase for locals.
