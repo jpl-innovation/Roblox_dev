@@ -31,6 +31,7 @@
 --   Heights       spot markers with Height = "Summit" | "Valley" roll rarer | commoner crates
 --                 and wrecks (Config.LootHill.HeightWeights).
 --   Scrapyard     at the "ScrapyardCounter" part: the driver sells all rack cargo for Cash.
+--                 LootEvents.SellCargo (Roadside's Nuts N Bolts) sells one slot's cargo the same way.
 -- Leaving or losing the car drops its cargo as loose pickups and releases its tow.
 --
 -- Art (via Assets; each falls back to the block version when missing):
@@ -1336,12 +1337,13 @@ end
 ---------------------------------------------------------------------------
 -- Scrapyard
 ---------------------------------------------------------------------------
-local function Sell(player: Player, counter: BasePart)
+-- Sells the rack cargo (only parts of slot, at bonus x the price, when slot is given).
+local function Sell(player: Player, at: Vector3, range: number, slot: string?, bonus: number?)
 	if OnCooldown(player) then
 		return
 	end
 	local car = DrivenBy(player)
-	if not car or not Within(car.Root.Position, counter.Position, SELL_RANGE + PROMPT_SLACK) then
+	if not car or not Within(car.Root.Position, at, range + PROMPT_SLACK) then
 		return
 	end
 	local list = cargo[player]
@@ -1349,17 +1351,26 @@ local function Sell(player: Player, counter: BasePart)
 		Toast(player, "Your roof rack is empty.")
 		return
 	end
-	local total = 0
+	local sold: { CarPart }, kept: { CarPart } = {}, {}
 	for _, part in list do
-		total += Config.Rarities[part.Rarity].Price * Config.SellFraction * Parts.Multiplier(part)
+		table.insert(if slot == nil or part.Slot == slot then sold else kept, part)
+	end
+	if #sold == 0 then
+		Toast(player, string.format("Nothing on your rack they want. They only buy %s parts right now.", tostring(slot)))
+		return
+	end
+	local total = 0
+	for _, part in sold do
+		total += Config.Rarities[part.Rarity].Price * Config.SellFraction * Parts.Multiplier(part) * (bonus or 1)
 	end
 	total = math.floor(total)
 	if PlayerData.Earn(player, total) > 0 or total == 0 then
-		cargo[player] = {}
+		cargo[player] = kept
 		DrawRack(player)
-		Toast(player, string.format("Sold %d part%s for $%d.", #list, if #list == 1 then "" else "s", total))
+		Toast(player, string.format("Sold %d part%s for $%d.", #sold, if #sold == 1 then "" else "s", total))
 	end
 end
+LootEvents.SellCargo.Event:Connect(Sell)
 
 ---------------------------------------------------------------------------
 -- Cars coming and going, rams
@@ -1649,7 +1660,7 @@ task.spawn(function()
 	local prompt = Prompt(counter, "Sell cargo", "Scrapyard", SELL_RANGE, Enum.KeyCode.F, Enum.KeyCode.ButtonY)
 	prompt:SetAttribute("DriverOnly", true)
 	prompt.Triggered:Connect(function(player)
-		Sell(player, counter)
+		Sell(player, counter.Position, SELL_RANGE)
 	end)
 end)
 

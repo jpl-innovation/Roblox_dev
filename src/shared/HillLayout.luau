@@ -14,6 +14,9 @@
 --                                 Attribute Height = "Summit" | "Middle" | "Valley" on each spot:
 --                                 Valley on the floor, Middle on the mountain side roads' ledges,
 --                                 Summit on the lookouts (rarer loot up high; Loot reads it).
+--   Town.Shops                  Shop1..Shop4: each roadside shop's front centre on the ground,
+--                                 LookVector toward the road (Roadside.server's drive-up spot).
+--   Town.Dressing               the buildings (Raea's Shop1-4 / House1-3 when they loaded) and trees.
 --   Hill.Routes.Route1..4       the truck's four ways down the valley, in this order: Valley (the
 --                                 main road), Quarry (the river road, over the bridge), Forest (the
 --                                 east road through the trees), RailCutting (the east road through

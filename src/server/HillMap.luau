@@ -110,6 +110,7 @@ local DRIVEWAY_WIDTH = 24
 local DRIVEWAY_LIFT = 0.15 -- under the road it starts from; 0.25 below the Apron it ends at
 local PAD_MARGIN = 4 -- a garage pad reaches this far past the garage footprint
 local BUILDING_PAD = Vector2.new(44, 36) -- along the front, deep; centred 8 behind the Root
+local SHOP_FRONT = 16 -- Root to a shop's front centre (Raea's FrontCentre marker)
 
 ---------------------------------------------------------------------------
 -- Roads. P(x, y, z, kind): a corner of a road at ground height y; kind ("Bridge", "Tunnel",
@@ -213,10 +214,12 @@ local SPOTS = {
 		{ -140, 200 }, { 100, 150 }, { 120, 170 }, { 330, 200 }, { -120, -30 }, { 100, 50 }, { 300, 40 }, { -120, -180 },
 		{ -290, -150 }, { 130, -200 }, { 300, -220 }, { -150, -380 }, { -300, -360 }, { 185, -380 }, { -170, -710 }, { 300, -600 },
 		{ -620, -10 }, { -580, -30 }, { 530, -100 }, { 590, -95 }, { 650, -60 }, { 744, -168 }, { -660, 70 }, { -740, 160 },
+		{ -315, 418 }, { -315, -160 }, { 292, -30 }, -- house yards (House1, House2, House3)
 	},
 	HeapSpot = {
 		{ -250, 620 }, { 190, 720 }, { 350, 620 }, { -140, 400 }, { 330, 140 }, { -70, -50 }, { 100, -150 }, { 320, -110 },
 		{ -130, -450 }, { -150, -560 }, { 330, -470 }, { -540, -20 }, { 560, -90 }, { 735, -135 }, { -740, 130 },
+		{ -312, 350 }, { -312, -228 }, { 262, -76 }, -- house yards (House1, House2, House3)
 	},
 	WreckSpot = {
 		{ -140, 730 }, { 130, 740 }, { -150, 150 }, { -150, -230 }, { 160, -240 }, { -300, -260 }, { 120, -470 }, { -140, -660 },
@@ -1374,6 +1377,15 @@ function HillMap.Build(world: Instance, kit): { [string]: number }
 			spot:SetAttribute("Height", HeightName(at))
 		end
 		counts[name] = #list
+	end
+	-- Drive-up markers for the roadside shops (Roadside.server): on the ground at each shop's
+	-- front centre, facing the road. Built with or without the shop's art.
+	local shops = NewFolder("Shops", town)
+	for _, b in BUILDINGS do
+		if string.match(b[4], "^Shop") then
+			local at = Vector3.new(b[1], FlatAt(b[1], b[2]), b[2]) + b[3] * SHOP_FRONT
+			Marker(b[4], CFrame.lookAt(at, at + b[3]), SPOT_SIZE, shops)
+		end
 	end
 	local dressing = NewFolder("Dressing", town)
 	local ok, err = pcall(function()

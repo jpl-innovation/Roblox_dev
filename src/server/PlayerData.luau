@@ -14,6 +14,7 @@
 --   PlayerData.NewPart(slot: string, rarity: number, roll: number?): Part   new part, random Roll unless given;
 --                                                            set part.Road = true for a road part
 --   PlayerData.SetSlot(player: Player, slot: string, part: Part?)   Garages only: bolts a part into (nil: clears) a slot
+--   PlayerData.SetPaint(player: Player, index: number)       Roadside only: car colour, Config.Roadside.Paint.Colors index
 --   PlayerData.ShortName(text: any): string?                 valid UTF-8 cut to Config.Lot.NameLength characters, else nil
 --   PlayerData.Refresh(player: Player)                       Garages only: after writing Lot, Pit, Decade or SignedTotal
 --   PlayerData.Save(player: Player): boolean                 yields; also runs on leave, every Config.Data.AutoSaveSeconds and on shutdown
@@ -31,6 +32,7 @@
 --   NightRunUnlocked: boolean                    set once Car Level reaches Config.NightRun.MinCarLevel
 --   ChromeRuns: { Day: number, Count: number }   Night Run Chrome payouts on day Day (os.time() // 86400)
 --   Bolting: { Part: Part, ... }?                Garages' running bolt job; saved as if already bolted
+--   Paint: number                                car colour, index into Config.Roadside.Paint.Colors (0: the garage colour)
 --
 -- Saves from before rolls (a slot holding a bare rarity number, parts without Roll or Id) load as
 -- full Parts with Roll = Config.OldPartRoll and a new Id.
@@ -65,6 +67,7 @@ export type Profile = {
 	NightRunUnlocked: boolean,
 	ChromeRuns: { Day: number, Count: number },
 	Bolting: any,
+	Paint: number,
 }
 
 local PlayerData = {}
@@ -211,6 +214,7 @@ local function Sanitize(data: any): Profile
 		NightRunUnlocked = data.NightRunUnlocked == true,
 		ChromeRuns = { Day = Amount(runs.Day, 0), Count = Amount(runs.Count, 0) },
 		Bolting = nil,
+		Paint = math.min(Amount(data.Paint, 0), #Config.Roadside.Paint.Colors),
 	}
 end
 
@@ -239,6 +243,7 @@ do
 	local fresh = Sanitize(nil)
 	assert(fresh.Cash == Config.StartCash and fresh.Decade == 1 and next(fresh.Slots) == nil)
 	assert(fresh.FirstPlayed > 0 and bad.FirstPlayed == 0) -- new save starts its clock; old saves are not new players
+	assert(fresh.Paint == 0 and Sanitize({ Paint = 999 }).Paint == #Config.Roadside.Paint.Colors)
 
 	local function near(a: number, b: number): boolean
 		return math.abs(a - b) < 1e-9
@@ -278,12 +283,15 @@ local function Serialize(profile: Profile)
 		Perks = profile.Perks,
 		NightRunUnlocked = profile.NightRunUnlocked,
 		ChromeRuns = profile.ChromeRuns,
+		Paint = profile.Paint,
 	}
 end
 
-do -- FirstPlayed survives a save and load
+do -- FirstPlayed and Paint survive a save and load
 	local fresh = Sanitize(nil)
-	assert(Sanitize(Serialize(fresh)).FirstPlayed == fresh.FirstPlayed)
+	fresh.Paint = 2
+	local back = Sanitize(Serialize(fresh))
+	assert(back.FirstPlayed == fresh.FirstPlayed and back.Paint == 2)
 end
 
 local function Refresh(player: Player, profile: Profile)
@@ -431,6 +439,13 @@ function PlayerData.SetSlot(player: Player, slot: string, part: Part?)
 	if profile and table.find(Config.Slots, slot) and (part == nil or (Parts.IsPart(part) and part.Slot == slot)) then
 		(profile.Slots :: any)[slot] = part -- nil clears
 		Refresh(player, profile)
+	end
+end
+
+function PlayerData.SetPaint(player: Player, index: number)
+	local profile = profiles[player]
+	if profile and Config.Roadside.Paint.Colors[index] then
+		profile.Paint = index
 	end
 end
 

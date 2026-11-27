@@ -700,6 +700,39 @@ Config.LootHill = {
 	ApronRadius = 24, -- no ramming within this of a garage CarSpawn when it has no Apron part
 }
 
+-- Roadside shops in the valley (Roadside.server): one drive-up job each, used from the driver's
+-- seat within Range of the shop's Town.Shops marker. Paid in Cash. Studs, seconds.
+Config.Roadside = {
+	Range = 22, -- the shop's front marker sits 16 from the road centreline
+	LabelHeight = 14, -- floating label this far above the front marker
+	-- Nuts N Bolts (Shop4): buys rack cargo of one slot at Bonus x the Scrapyard price; the slot
+	-- changes every WantedSeconds, the same on every server (Config.Slots in order).
+	Bolts = { Shop = "Shop4", Name = "Nuts N Bolts", Bonus = 2, WantedSeconds = 300 },
+	-- Pie Hill (Shop2): top speed +SpeedPercent for Seconds; no stacking, the next pie Cooldown
+	-- seconds after it wears off (Hubcap Hut too).
+	Pie = { Shop = "Shop2", Name = "Pie Hill", Price = 60, SpeedPercent = 20, Seconds = 30, Cooldown = 60 },
+	-- Hubcap Hut (Shop1): grippy tyres for Seconds. Uphill speed loss (Config.CarHill.ClimbLoss)
+	-- times ClimbScale; a towed wreck's extra loss times TowScale (1: winches stay needed).
+	Tyres = { Shop = "Shop1", Name = "Hubcap Hut", Price = 80, ClimbScale = 0.5, TowScale = 1, Seconds = 180, Cooldown = 30 },
+	-- Paint Pot (Shop3): each press paints the car the next colour (saved).
+	Paint = {
+		Shop = "Shop3",
+		Name = "Paint Pot",
+		Price = 40,
+		Colors = { -- Snow first: no garage colour is white, so the first coat always shows
+			{ Name = "Snow", Color = Color3.fromRGB(245, 245, 250) },
+			{ Name = "Cherry", Color = Color3.fromRGB(255, 70, 70) },
+			{ Name = "Tangerine", Color = Color3.fromRGB(255, 150, 40) },
+			{ Name = "Sunshine", Color = Color3.fromRGB(255, 210, 40) },
+			{ Name = "Lime", Color = Color3.fromRGB(120, 220, 70) },
+			{ Name = "Sky", Color = Color3.fromRGB(70, 160, 255) },
+			{ Name = "Grape", Color = Color3.fromRGB(170, 80, 255) },
+			{ Name = "Bubblegum", Color = Color3.fromRGB(255, 110, 190) },
+			{ Name = "Mint", Color = Color3.fromRGB(60, 220, 190) },
+		},
+	},
+}
+
 -- The valley map (server/HillMap.luau builds it; shared/HillLayout.luau has the grid, the
 -- ground shape, the garage spots and the marker contract). Studs.
 Config.Hill = {

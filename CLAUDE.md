@@ -87,6 +87,10 @@ Loot & Run (server scripts in `src/server`):
 - `Shelf.server.luau`: safe shelf (put, grab, sell), swing tags, the upgrade arrow.
 - `Scraps.server.luau`: workbench Build and Rebuild (3 same-slot parts into the next rarity).
 - `Lot.server.luau`: Sign car, the Lot display and crusher, the Pit display, decade advance and looks.
+- `Roadside.server.luau` (`Config.Roadside`, `src/shared/RoadsideRules.luau`, `tests/roadside_check.luau`): the
+  four valley shops' drive-up jobs at `Town.Shops` markers: Nuts N Bolts buys one rotating slot's rack cargo at 2x
+  (sold by Loot via `LootEvents.SellCargo`), Pie Hill speed pie and Hubcap Hut grippy tyres (`Cars.SetBoost`),
+  Paint Pot repaint (`Cars.SetColor`, saved as PlayerData `Paint`). Houses have yard CrateSpot/HeapSpots.
 - `Shop.server.luau` + `src/client/Shop.client.luau`: perks for Chrome. Robux ids in
   `Config.Shop` are 0 (not for sale) until the passes and products exist.
 Not yet built: player-typed car names, taking parts out of the Pit, choosing which parts a

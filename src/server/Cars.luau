@@ -46,6 +46,10 @@
 --       held: the chassis is anchored, the drive loop writes nothing and Bumped ignores the car,
 --       so another script may move it with Model:PivotTo (cable car). Released: unanchored at
 --       zero speed, heading taken from where it was left. A respawn clears it.
+--   Cars.SetBoost(player: Player, kind: string, value: number?)   a timed shop effect (Roadside),
+--       kept over respawns until cleared (nil): "Speed" multiplies the forward top speed, "Climb"
+--       scales Config.CarHill.ClimbLoss and "Tow" its TowClimbLoss term
+--   Cars.SetColor(player: Player, color: Color3)   repaints every Paint part now and on respawns
 --
 -- Hills (Config.CarHill): uphill top speed falls with the grade, more with a towed wreck (the
 -- model's number attribute "TowMass", set by Loot) and less with a stronger Engine; a weak
@@ -100,6 +104,7 @@ local STUCK_MIN_SPEED = 30 -- studs/s; above this a blocked car loses its speed
 local STUCK_FRACTION = 0.3
 
 local RIDE_HEIGHT = C.RideGap + CHASSIS_SIZE.Y / 2 -- ground to chassis centre
+local NO_BOOSTS: { [string]: number } = {}
 
 export type Stats = { TopSpeed: number, Acceleration: number, TurnSpeed: number }
 export type Car = {
@@ -126,7 +131,7 @@ type State = {
 	samples: { { t: number, p: Vector3, v: Vector3 } },
 	observed: Vector3, -- server-observed velocity over BUMP_WINDOW
 }
-type Profile = { spawn: CFrame, stats: Stats, color: Color3?, slots: { [string]: Parts.Part }?, respawnAt: number?, state: State? }
+type Profile = { spawn: CFrame, stats: Stats, color: Color3?, slots: { [string]: Parts.Part }?, respawnAt: number?, state: State?, boosts: { [string]: number }? }
 
 -- ponytail: no Disconnect; add one when a listener needs to stop listening.
 local function NewSignal()
@@ -254,9 +259,10 @@ end
 
 -- Top speed share on a grade (sine of the slope, > 0 uphill along the way the car goes) for an
 -- Engine multiplier and a tow load (TowMass / TowMassHeavy). 0 or less: the car stalls.
-local function ClimbFactor(grade: number, engine: number, towLoad: number): number
+-- climb and tow scale the two losses (shop tyres, Cars.SetBoost); 1 when not given.
+local function ClimbFactor(grade: number, engine: number, towLoad: number, climb: number?, tow: number?): number
 	if grade > 0 then
-		return 1 - grade * (H.ClimbLoss + H.TowClimbLoss * towLoad) / engine
+		return 1 - grade * (H.ClimbLoss * (climb or 1) + H.TowClimbLoss * towLoad * (tow or 1)) / engine
 	end
 	return 1 - grade * H.DownhillBoost
 end
@@ -309,11 +315,15 @@ local function BuildBlockCar(chassis: BasePart, body: BasePart, model: Model, ba
 		return part
 	end
 	local metal, neon = Enum.Material.Metal, Enum.Material.Neon
-	Weld(body, visual("Shell", Vector3.new(7.2, 1.8, 13.6), Vector3.new(0, 2, 0), color, metal))
+	local shell = visual("Shell", Vector3.new(7.2, 1.8, 13.6), Vector3.new(0, 2, 0), color, metal)
+	shell:SetAttribute("Paint", true) -- Cars.SetColor repaints it
+	Weld(body, shell)
 	local cabin = visual("Cabin", Vector3.new(6.2, 2.2, 6.6), Vector3.new(0, 4, 1), palette.Dark, Enum.Material.Glass)
 	cabin.Transparency = 0.4
 	Weld(body, cabin)
-	Weld(body, visual("Roof", Vector3.new(6.4, 0.3, 5.6), Vector3.new(0, 5.25, 1.2), color, metal))
+	local roof = visual("Roof", Vector3.new(6.4, 0.3, 5.6), Vector3.new(0, 5.25, 1.2), color, metal)
+	roof:SetAttribute("Paint", true)
+	Weld(body, roof)
 	Weld(body, visual("FrontBumper", Vector3.new(7.4, 0.9, 0.8), Vector3.new(0, 1.5, -7), palette.Dark, metal))
 	Weld(body, visual("RearBumper", Vector3.new(7.4, 0.9, 0.8), Vector3.new(0, 1.5, 7), palette.Dark, metal))
 	for _, side in { -1, 1 } do
@@ -550,6 +560,31 @@ function Cars.SetParts(player: Player, slots: { [string]: Parts.Part })
 	end
 end
 
+function Cars.SetBoost(player: Player, kind: string, value: number?)
+	local profile = profiles[player]
+	if profile then
+		local boosts = profile.boosts or {}
+		boosts[kind] = value
+		profile.boosts = boosts
+	end
+end
+
+function Cars.SetColor(player: Player, color: Color3)
+	local profile = profiles[player]
+	if not profile then
+		return
+	end
+	profile.color = color
+	local state = profile.state
+	if state then
+		for _, part in state.car.Model:GetDescendants() do
+			if part:IsA("BasePart") and part:GetAttribute("Paint") then
+				part.Color = color
+			end
+		end
+	end
+end
+
 function Cars.SetSpawn(player: Player, at: CFrame)
 	local profile = profiles[player]
 	if profile then
@@ -746,7 +781,7 @@ end
 ---------------------------------------------------------------------------
 -- Per frame
 ---------------------------------------------------------------------------
-local function Step(state: State, stats: Stats, now: number, dt: number)
+local function Step(state: State, stats: Stats, boosts: { [string]: number }, now: number, dt: number)
 	local car = state.car
 	local root, seat = car.Root, car.Seat
 	local position = root.Position
@@ -799,6 +834,8 @@ local function Step(state: State, stats: Stats, now: number, dt: number)
 	local target = throttle * stats.TopSpeed
 	if throttle < 0 then
 		target *= C.ReverseFraction
+	else
+		target *= boosts.Speed or 1
 	end
 	local grade = noseGrade * math.sign(target) -- > 0 going uphill
 	local towMass = car.Model:GetAttribute("TowMass")
@@ -806,7 +843,7 @@ local function Step(state: State, stats: Stats, now: number, dt: number)
 	if gravel and grade > 0 then
 		target = 0
 	else
-		target *= math.max(0, ClimbFactor(grade, stats.TopSpeed / C.TopSpeed, towLoad))
+		target *= math.max(0, ClimbFactor(grade, stats.TopSpeed / C.TopSpeed, towLoad, boosts.Climb, boosts.Tow))
 	end
 	local speed = car.Speed
 	local speedingUp = math.abs(target) > math.abs(speed) and target * speed >= 0
@@ -961,7 +998,7 @@ RunService.Heartbeat:Connect(function(dt)
 			elseif state.held then
 				continue -- another script moves it; no driving, falling or ramming
 			else
-				Step(state, profile.stats, now, dt)
+				Step(state, profile.stats, profile.boosts or NO_BOOSTS, now, dt)
 				if Submerged(car.Root.Position) then
 					state.wet += dt
 				else
