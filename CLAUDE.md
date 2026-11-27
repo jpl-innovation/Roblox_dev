@@ -134,6 +134,7 @@ Runnable checks (standalone Luau interpreter, Python 3):
 - `python tests/savecheck.py <path to luau>` (PlayerData save/load self-test)
 - `python tests/hillcheck.py src/server/HillMap.luau src/shared/HillLayout.luau [luau]` (map layout: grades,
   overlaps, road and pad heights against the terrain, garage gaps, loot spots; prints what it checked)
+- `powershell -File tools/grab-tour.ps1 -OutDir <folder>` (saves a Studio window shot at each PhotoTour stop; run it, then press P in Play)
 - `python tests/uicheck.py src/client/Ui.luau <luau> <scratch .luau>` (HUD/menu layout on 4 screen sizes)
 
 ## Conventions
