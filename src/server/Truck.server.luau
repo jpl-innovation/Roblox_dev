@@ -440,10 +440,12 @@ local function InWater(position: Vector3): boolean
 	if not ok then
 		return false
 	end
-	for _, plane in materials :: any do
-		for _, row in plane do
-			for _, material in row do
-				if material == Enum.Material.Water then
+	-- ReadVoxels' array also carries a Size field (a Vector3), so walk it by index only.
+	local grid = materials :: any
+	for x = 1, #grid do
+		for y = 1, #grid[x] do
+			for z = 1, #grid[x][y] do
+				if grid[x][y][z] == Enum.Material.Water then
 					return true
 				end
 			end
