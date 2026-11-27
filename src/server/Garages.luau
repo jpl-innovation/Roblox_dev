@@ -34,6 +34,19 @@
 --   Garages.DecadeChanged:Connect(fn(garage))  owner moved to the next decade
 --   Main only: Garages.Register(parts): Garage, Garages.Claim(player): Garage?
 --
+-- Station art helpers (round 4; Main, Lot, Shelf and Scraps share them; all visual):
+--   Garages.PlaceArt(name, cframe, parent): Model?   Assets.Place with nothing colliding, queryable,
+--                                                    touchable or casting shadows (no blocked prompts,
+--                                                    nothing changes a car's ride height)
+--   Garages.Light(model?, name, on)                  shows/hides a hidden twin such as Glow_On
+--   Garages.Label(model?, text, color)               text on both flat faces of the model's TextArea
+--   Garages.Pose(part, a, b?)                        a jointed part at fraction a of its travel, its
+--                                                    Swing joint (if any) at fraction b
+--   Garages.Drive(key, goal, seconds, pose)          eases a 0..1 value toward goal, calling pose(value)
+--   Garages.HideCovered(garage)                      hides decade-model parts a station replaces
+--                                                    (Config.GarageArt.Covers); again after each swap
+-- The StationLift (Config.GarageArt) rises with its arms swung in while a bolt job runs.
+--
 -- Bolting onto a filled slot swaps: the old part goes to the shelf (a Road part to the Pit) when
 -- the bolt starts. If there is no room the bolt is refused and the part stays in the player's hands.
 --
@@ -45,10 +58,13 @@
 --   Job: { Part: Part, EndsAt: number, Timer: BillboardGui, Text: TextLabel }?
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 local TextService = game:GetService("TextService")
+local TweenService = game:GetService("TweenService")
 
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
 local Parts = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Parts"))
+local Assets = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Assets"))
 local PlayerData = require(script.Parent.PlayerData)
 
 local EMPTY_COLOR = Config.Palette.Dark
@@ -164,6 +180,161 @@ local function Fire(signal, player: Player)
 	if garage then
 		signal:Fire(garage)
 	end
+end
+
+---------------------------------------------------------------------------
+-- Station art (visual only; every model may be missing: then nothing happens)
+---------------------------------------------------------------------------
+function Garages.PlaceArt(name: string, cframe: CFrame, parent: Instance?): Model?
+	local model = Assets.Place(name, cframe, nil)
+	if not model then
+		return nil
+	end
+	for _, part in model:GetDescendants() do
+		if part:IsA("BasePart") then
+			part.Anchored = true
+			part.CanCollide, part.CanQuery, part.CanTouch = false, false, false
+			part.CastShadow = false -- phone budget: dressing casts no shadow
+		end
+	end
+	model.Parent = parent
+	return model
+end
+
+function Garages.Light(model: Instance?, name: string, on: boolean)
+	local twin = model and model:FindFirstChild(name, true)
+	if twin and twin:IsA("BasePart") then
+		local shown = twin:GetAttribute("ShowTransparency")
+		twin.Transparency = if on then (if type(shown) == "number" then shown else 0) else 1
+	end
+end
+
+-- Which face carries the text is not known before Studio, so both faces of the thinnest axis do.
+local THIN_FACES = {
+	X = { Enum.NormalId.Right, Enum.NormalId.Left },
+	Y = { Enum.NormalId.Top, Enum.NormalId.Bottom },
+	Z = { Enum.NormalId.Front, Enum.NormalId.Back },
+}
+function Garages.Label(model: Instance?, text: string, color: Color3)
+	local area = model and model:FindFirstChild("TextArea", true)
+	if not area or not area:IsA("BasePart") then
+		return
+	end
+	local size = area.Size
+	local axis = if size.X <= size.Y and size.X <= size.Z then "X" elseif size.Y <= size.Z then "Y" else "Z"
+	for _, face in THIN_FACES[axis] do
+		local name = "Text" .. face.Name
+		local gui = area:FindFirstChild(name) :: SurfaceGui?
+		local label: TextLabel
+		if gui then
+			label = gui:FindFirstChildOfClass("TextLabel") :: TextLabel
+		else
+			local newGui = Instance.new("SurfaceGui")
+			newGui.Name = name
+			newGui.Face = face
+			newGui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+			newGui.PixelsPerStud = 50
+			newGui.LightInfluence = 0
+			label = Instance.new("TextLabel")
+			label.Size = UDim2.fromScale(0.9, 0.8)
+			label.Position = UDim2.fromScale(0.05, 0.1)
+			label.BackgroundTransparency = 1
+			label.Font = Config.Ui.Font
+			label.TextScaled = true
+			local stroke = Instance.new("UIStroke")
+			stroke.Color = Config.Ui.StrokeColor
+			stroke.Thickness = Config.Ui.StrokeThickness
+			stroke.Parent = label
+			label.Parent = newGui
+			newGui.Parent = area
+		end
+		label.Text = text
+		label.TextColor3 = color
+	end
+end
+
+-- Rest pivots (travel 0), taken the first time a part is posed. The pivot is in Root's
+-- orientation, so the Root-space JointAxis applies on the right (as Lot's crusher does).
+local rests: { [BasePart]: CFrame } = setmetatable({}, { __mode = "k" }) :: any
+function Garages.Pose(part: BasePart, a: number, b: number?)
+	local kind, axis = part:GetAttribute("JointKind"), part:GetAttribute("JointAxis")
+	local min, max = part:GetAttribute("JointMin"), part:GetAttribute("JointMax")
+	if typeof(axis) ~= "Vector3" or type(min) ~= "number" or type(max) ~= "number" then
+		return
+	end
+	local rest = rests[part] or part:GetPivot()
+	rests[part] = rest
+	local amount = min + (max - min) * a
+	local move = if kind == "slide" then CFrame.new(axis * amount) else CFrame.fromAxisAngle(axis, math.rad(amount))
+	local swingAxis, swingMin, swingMax = part:GetAttribute("SwingAxis"), part:GetAttribute("SwingMin"), part:GetAttribute("SwingMax")
+	if b and typeof(swingAxis) == "Vector3" and type(swingMin) == "number" and type(swingMax) == "number" then
+		move *= CFrame.fromAxisAngle(swingAxis, math.rad(swingMin + (swingMax - swingMin) * b))
+	end
+	part:PivotTo(rest * move)
+end
+
+-- One loop per key: a new goal while it runs just turns it round (a bolt can end mid-rise).
+type Drive = { Goal: number, Seconds: number, Pose: (number) -> () }
+local driveAt: { [Instance]: number } = setmetatable({}, { __mode = "k" }) :: any
+local drives: { [Instance]: Drive } = {}
+function Garages.Drive(key: Instance, goal: number, seconds: number, pose: (number) -> ())
+	local running = drives[key]
+	if running then
+		running.Goal, running.Seconds, running.Pose = goal, seconds, pose
+		return
+	end
+	if (driveAt[key] or 0) == goal then
+		return
+	end
+	local drive: Drive = { Goal = goal, Seconds = seconds, Pose = pose }
+	drives[key] = drive
+	task.spawn(function()
+		local at = driveAt[key] or 0
+		while at ~= drive.Goal and key.Parent do
+			local step = RunService.Heartbeat:Wait() / math.max(drive.Seconds, 0.05)
+			at = if drive.Goal > at then math.min(at + step, drive.Goal) else math.max(at - step, drive.Goal)
+			drive.Pose(at)
+		end
+		driveAt[key] = at
+		drives[key] = nil
+	end)
+end
+
+function Garages.HideCovered(garage: Garage)
+	local building = garage.Folder:FindFirstChild(Config.GarageArt.ModelName)
+	if not building then
+		return
+	end
+	for key, names in Config.GarageArt.Covers do
+		local by = garage.Folder:FindFirstChild(key)
+		local covered = by ~= nil and #by:GetChildren() > 0
+		for _, part in building:GetDescendants() do
+			if part:IsA("BasePart") and table.find(names, part.Name) then
+				local shown = part:GetAttribute("ShowTransparency")
+				part.Transparency = if covered then 1 elseif type(shown) == "number" then shown else 0
+			end
+		end
+	end
+end
+
+-- StationLift: Platform and arms slide up (InOut) with the arms swinging in over the first
+-- LiftSwingTime; down again in reverse. Nothing carries the car (Main removes PlatformCollider).
+local function LiftArt(garage: Garage, up: boolean)
+	local lift = garage.Folder:FindFirstChild("StationLift")
+	if not lift then
+		return
+	end
+	local art = Config.GarageArt
+	Garages.Light(lift, "Glow_On", up)
+	Garages.Drive(lift, if up then 1 else 0, art.LiftRiseTime, function(at)
+		local rise = TweenService:GetValue(at, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut)
+		local swing = math.min(1, at * art.LiftRiseTime / art.LiftSwingTime)
+		for _, part in lift:GetDescendants() do
+			if part:IsA("BasePart") and part:GetAttribute("JointKind") then
+				Garages.Pose(part, rise, swing)
+			end
+		end
+	end)
 end
 
 ---------------------------------------------------------------------------
@@ -331,6 +502,7 @@ local function FinishJob(garage: Garage): Job?
 	end
 	garage.Job = nil
 	job.Timer:Destroy()
+	LiftArt(garage, false)
 	local owner = garage.Owner
 	local profile = owner and PlayerData.Get(owner)
 	if owner and profile then
@@ -371,6 +543,7 @@ local function StartJob(garage: Garage, player: Player, profile: PlayerData.Prof
 	garage.Job = job
 	profile.Bolting = job
 	Paint(garage, part.Slot, part.Rarity, BOLTING_TRANSPARENCY)
+	LiftArt(garage, true)
 end
 
 local function Bolt(player: Player, garage: Garage)

@@ -20,6 +20,8 @@
 --
 -- Routes: Hill.Routes.Route1..4 (HillLayout contract). If they are missing after
 -- Config.Truck.MarkerWait seconds, a built-in test loop round the flat town's ring road is used.
+-- Hill.Depot.DepotGate (the hill's model, optional): its door rolls up before each truck appears
+-- and down once the train is out (Config.Truck.DoorSeconds, DoorClearStuds).
 -- Tier: the sum of every owned garage's Income picks a row of Config.Truck.Tiers.
 -- The first truck while a new player (no bolted parts, no Lot cars, no truck seen this session)
 -- is in the server is easy: it runs at EasySpeedScale and its last cart's hitch is bigger.
@@ -34,6 +36,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
@@ -298,6 +301,30 @@ local function Paint(model: Instance, color: Color3)
 	end
 end
 
+-- Shows a hidden art part (lamp twin, damage) at its ShowTransparency, or hides it.
+local function Show(part: BasePart, on: boolean)
+	part.Transparency = if on then tonumber(part:GetAttribute("ShowTransparency")) or 0 else 1
+end
+
+-- CrateCart's PaintSchemes "r,g,b;...": one scheme per slot (Truck.client picks the same).
+local function PaintCart(model: Instance, slot: number)
+	local text = model:GetAttribute("PaintSchemes")
+	if type(text) ~= "string" then
+		return
+	end
+	local schemes = string.split(text, ";")
+	local r, g, b = string.match(schemes[(slot - 1) % #schemes + 1], "(%d+),%s*(%d+),%s*(%d+)")
+	if not (r and g and b) then
+		return
+	end
+	local color = Color3.fromRGB(tonumber(r) :: number, tonumber(g) :: number, tonumber(b) :: number)
+	for _, part in model:GetDescendants() do
+		if part:IsA("BasePart") and part:GetAttribute("Paint") then
+			part.Color = color
+		end
+	end
+end
+
 local function WeldAll(model: Instance, root: BasePart)
 	for _, part in model:GetDescendants() do
 		if part:IsA("BasePart") and part ~= root then
@@ -327,8 +354,9 @@ local function Block(name: string, size: Vector3, cframe: CFrame, color: Color3,
 	return part
 end
 
--- An unhooked cart: one box collider (the assembly root) with the art welded on.
-local function MakeLoose(base: CFrame, velocity: Vector3, crates: { number }, player: Player)
+-- An unhooked cart: one box collider (the assembly root) with the art welded on. Its crates
+-- show CartCrate's Cracks and Splinters (they have just been through a crash).
+local function MakeLoose(base: CFrame, velocity: Vector3, crates: { number }, player: Player, slot: number)
 	local model = Instance.new("Model")
 	model.Name = "LooseCart"
 	local root = Block("Root", Vector3.new(T.CartWidth, BOX_HEIGHT, T.CartLength), base * CFrame.new(0, BOX_HEIGHT / 2 + 0.2, 0), Config.Palette.Orange, model)
@@ -338,6 +366,7 @@ local function MakeLoose(base: CFrame, velocity: Vector3, crates: { number }, pl
 	local art = Assets.Place("CrateCart", base, model)
 	if art then
 		root.Transparency = 1
+		PaintCart(art, slot)
 		local pad = art:FindFirstChild("CratePad", true)
 		if pad and pad:IsA("BasePart") then
 			padTop = pad.CFrame * CFrame.new(0, pad.Size.Y / 2, 0)
@@ -357,6 +386,11 @@ local function MakeLoose(base: CFrame, velocity: Vector3, crates: { number }, pl
 		local crate: Instance? = Assets.Place("CartCrate", at, model)
 		if crate then
 			Paint(crate, color)
+			for _, part in crate:GetDescendants() do
+				if part:IsA("BasePart") and (part.Name == "Cracks" or part.Name == "Splinters") then
+					Show(part, true)
+				end
+			end
 		else
 			crate = Block("Crate", Vector3.new(3, 3, 3), at * CFrame.new(0, 1.5, 0), color, model)
 		end
@@ -498,6 +532,52 @@ local trucks: { Truck } = {}
 local seenTruck: { [Player]: boolean } = {}
 local nextId = 0
 
+-- Summit depot gate: the hill's static DepotGate model (Hill.Depot.DepotGate), if placed. Its
+-- RollerDoor rolls up (JointAxis * JointMax, in its Root space) before a truck leaves and back
+-- down once that truck's last cart is out; LampRed_On shows while shut, LampGreen_On while open.
+type Door = { Part: BasePart, Shut: CFrame, Open: CFrame, Red: { BasePart }, Green: { BasePart } }
+local door: Door? = nil
+local doorFor: Truck? = nil -- the truck the open door waits on
+
+local function SetDoor(open: boolean)
+	local found = door
+	if not found then
+		return
+	end
+	local goal = if open then found.Open else found.Shut
+	-- ponytail: one anchored part tweened on the server (choppy at network rate); move it to the client if it shows
+	TweenService:Create(found.Part, TweenInfo.new(T.DoorSeconds, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut), { CFrame = goal }):Play()
+	for _, lamp in found.Red do
+		Show(lamp, not open)
+	end
+	for _, lamp in found.Green do
+		Show(lamp, open)
+	end
+end
+
+local function FindDoor()
+	local depotFolder = hill and hill:FindFirstChild("Depot")
+	local gate = depotFolder and depotFolder:WaitForChild("DepotGate", T.GateWait)
+	local roller = gate and gate:FindFirstChild("RollerDoor", true)
+	if not (gate and roller and roller:IsA("BasePart")) then
+		return
+	end
+	local axis, travel = roller:GetAttribute("JointAxis"), roller:GetAttribute("JointMax")
+	if typeof(axis) ~= "Vector3" or type(travel) ~= "number" then
+		return
+	end
+	local found: Door = { Part = roller, Shut = roller.CFrame, Open = roller.CFrame + roller:GetPivot():VectorToWorldSpace(axis) * travel, Red = {}, Green = {} }
+	for _, part in gate:GetDescendants() do
+		if part:IsA("BasePart") and part.Name == "LampRed_On" then
+			table.insert(found.Red, part)
+		elseif part:IsA("BasePart") and part.Name == "LampGreen_On" then
+			table.insert(found.Green, part)
+		end
+	end
+	door = found
+	SetDoor(false)
+end
+
 local function GarageValue(): number
 	local total = 0
 	for _, garage in Garages.List do
@@ -571,6 +651,7 @@ local function SpawnTruck(): boolean -- returns so pcall has an error slot that 
 	end
 	folder.Parent = trucksFolder
 	table.insert(trucks, truck)
+	doorFor = truck
 	return true
 end
 
@@ -593,7 +674,7 @@ local function Unhook(truck: Truck, cart: Cart, base: CFrame, speed: number, pla
 	cart.Folder:SetAttribute("Attached", false)
 	local crates = cart.Crates
 	cart.Crates = {}
-	table.insert(loose, MakeLoose(base, base.LookVector * speed, crates, player))
+	table.insert(loose, MakeLoose(base, base.LookVector * speed, crates, player, cart.Slot))
 end
 
 ---------------------------------------------------------------------------
@@ -722,7 +803,12 @@ RunService.Heartbeat:Connect(function(dt)
 		local truck = trucks[i]
 		local path = truck.Route.Path
 		local distance = TruckPath.DistanceAt(path, (now - truck.Start) * truck.Scale)
-		if TruckPath.CartDistance(distance, #truck.Carts, truck.Geometry) > path.Length + T.CartLength then
+		local lastCart = TruckPath.CartDistance(distance, #truck.Carts, truck.Geometry)
+		if truck == doorFor and lastCart - T.CartLength / 2 > T.DoorClearStuds then
+			doorFor = nil
+			SetDoor(false) -- the whole train is out of the depot
+		end
+		if lastCart > path.Length + T.CartLength then
 			truck.Folder:Destroy() -- the whole train has driven into the valley depot
 			table.remove(trucks, i)
 		end
@@ -734,12 +820,18 @@ Players.PlayerRemoving:Connect(function(player)
 	seenTruck[player] = nil
 end)
 
+task.spawn(FindDoor)
 task.spawn(function()
 	task.wait(T.FirstDelay)
 	while true do
+		if door then
+			SetDoor(true)
+			task.wait(T.DoorSeconds) -- the truck appears in the open doorway
+		end
 		local ok, err = pcall(SpawnTruck)
 		if not ok then
 			warn("[NightThief] Truck failed to spawn: " .. tostring(err))
+			SetDoor(false)
 		end
 		task.wait(T.Interval + rng:NextNumber(-T.IntervalJitter, T.IntervalJitter))
 	end

@@ -7,6 +7,9 @@
 -- Each shelf part wears a swing tag: "<Slot> · <Grade>" in its rarity colour, then its stat and
 -- multiplier. While a garage owner carries a part, a green ▲ (better than the part in that slot, or
 -- the slot is empty) or red ▼ floats above it.
+-- Round 4 art (visual only, each optional): a TagSwing with the grade hangs on every shelf part;
+-- StationScrapChute's Glow_On is lit while the shelf has something to sell, and a sale works its
+-- Flap and Needle (selling itself stays the Sell prompt on the part).
 -- Garages holds the shelf data, PlayerData the money.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -132,6 +135,27 @@ local function Grab(garage: Garages.Garage, player: Player, box: BasePart, index
 	end
 end
 
+-- StationScrapChute (visual only; the sale itself is the prompt below): the Flap opens and the
+-- Needle swings to the sale's size (log scale up to Config.GarageArt.ChuteFullSale), then both go back.
+local function ChuteSale(garage: Garages.Garage, price: number)
+	local chute = garage.Folder:FindFirstChild("StationScrapChute")
+	local flap = chute and chute:FindFirstChild("Flap", true)
+	local needle = chute and chute:FindFirstChild("Needle", true)
+	if not chute or not flap or not needle or not flap:IsA("BasePart") or not needle:IsA("BasePart") then
+		return
+	end
+	local art = Config.GarageArt
+	local size = math.clamp(math.log(1 + price) / math.log(1 + art.ChuteFullSale), 0, 1)
+	local function Pose(at: number)
+		Garages.Pose(flap, math.min(1, at * art.ChuteNeedleTime / art.ChuteFlapTime))
+		Garages.Pose(needle, at * size)
+	end
+	Garages.Drive(chute, 1, art.ChuteNeedleTime, Pose)
+	task.delay(art.ChuteNeedleTime + art.ChuteHoldTime, function()
+		Garages.Drive(chute, 0, art.ChuteNeedleTime, Pose)
+	end)
+end
+
 local function Sell(garage: Garages.Garage, player: Player, box: BasePart, index: number, part: Garages.Part)
 	if not Allowed(garage, player, box) or not StillThere(player, index, part) then
 		return
@@ -147,6 +171,7 @@ local function Sell(garage: Garages.Garage, player: Player, box: BasePart, index
 		return
 	end
 	Garages.Notify(player, string.format("Sold %s for $%d.", PartName(taken), price))
+	ChuteSale(garage, price)
 end
 
 ---------------------------------------------------------------------------
@@ -174,11 +199,10 @@ local function DrawShelf(garage: Garages.Garage)
 	end
 	table.clear(list)
 	local owner = garage.Owner
-	if not owner then
-		return
-	end
+	local shelf: { Garages.Part } = if owner then Garages.GetShelf(owner) else {}
+	Garages.Light(garage.Folder:FindFirstChild("StationScrapChute"), "Glow_On", #shelf > 0) -- something to sell
 	-- ponytail: 4 per board on Main's two lower boards; a ninth+ slot would need a third row.
-	for index, part in Garages.GetShelf(owner) do
+	for index, part in shelf do
 		local rarity = Config.Rarities[part.Rarity]
 		local row, column = (index - 1) // PER_ROW, (index - 1) % PER_ROW
 		local box = Instance.new("Part")
@@ -196,6 +220,19 @@ local function DrawShelf(garage: Garages.Garage)
 		box.CastShadow = false
 		box.Parent = garage.Folder
 		SwingTag(box, part)
+		-- The artist's swing tag hangs off the box's front top edge with the grade on it (the
+		-- billboard above keeps the readable details). Parented to the box, so it goes with it.
+		local tag = spot and Garages.PlaceArt("TagSwing", spot.CFrame, nil)
+		local tie = tag and tag:FindFirstChild("TiePoint")
+		if tag and spot and tie and tie:IsA("BasePart") then
+			tag:ScaleTo(tag:GetScale() * Config.GarageArt.TagScale)
+			local hook = box.Position + spot.CFrame.LookVector * (BOX_SIZE / 2 + 0.05) + Vector3.new(0, BOX_SIZE / 2, 0)
+			tag:PivotTo(tag:GetPivot() + (hook - tie.Position))
+			Garages.Label(tag, Parts.Grade(part), rarity.Color)
+			tag.Parent = box
+		elseif tag then
+			tag:Destroy()
+		end
 		local grab = NewPrompt(box, "Grab", rarity.Name .. " " .. part.Slot, 0)
 		grab.Triggered:Connect(function(player)
 			Grab(garage, player, box, index, part)

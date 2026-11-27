@@ -32,7 +32,10 @@
 --   Garage<i>.BenchTop    workbench (Scraps); on the model's Bench marker when the model loaded
 --   Garage<i>.<Config.GarageArt.ModelName>  the artist's GarageDecade<N> (Lot swaps it per decade);
 --                         markers CarSpawn, LiftTop, Shelf1-8, Bench, Pit1-7, Lot1-12, Sign
---   Scrapyard.ScrapyardCounter
+--   Garage<i>.StationShelf / StationBench / StationLift / StationScrapChute / StationPit and
+--                         Config.GarageArt.SignName / DressName: round 4 art on the decade model's
+--                         Root (only when it loaded), visual only
+--   Scrapyard.ScrapyardCounter  (inside the artist's Scrapyard model when it loaded)
 --   Town.Spawns: CrateSpot, HeapSpot, WreckSpot (LookVector along the parking spot, Size is the
 --                spot), DropZone (Size is the clear area)
 -- Every marker is anchored, invisible and not collidable, queryable or touchable. Its Position
@@ -293,6 +296,8 @@ local TOWN_ROADS_Z = { TOWN_SOUTH, TOWN_SOUTH + 270, TOWN_SOUTH + 540 } -- east-
 local RING_OUTER_X = TOWN_ROADS_X[#TOWN_ROADS_X] + ROAD_WIDTH / 2
 local RING_OUTER_Z = TOWN_ROADS_Z[#TOWN_ROADS_Z] + ROAD_WIDTH / 2
 local YARD_DEPTH = 50 -- Scrapyard yard south of the street end
+local SCRAPYARD_ART_FLOOR = 0.3 -- the artist's Scrapyard floor collider top above its Root
+local SCRAPYARD_REPLACED = { Floor = true, BackWall = true, SideWall = true, Roof = true, ScrapyardCounter = true, Sign = true }
 
 local function garageRowZ(row)
 	return -STREET_HALF + row * Config.RoadLength / 5
@@ -458,6 +463,23 @@ local function buildScrapyard(front)
 	stroke.Color = Config.Ui.StrokeColor
 	stroke.Thickness = Config.Ui.StrokeThickness
 	stroke.Parent = label
+
+	-- The artist's Scrapyard (51 x 22, open to the road) replaces the block building at the back
+	-- (d = 28..50), its floor top level with FLOOR_TOP. It brings its own ScrapyardCounter marker
+	-- (Loot finds the first one in the world), so the block counter goes with the building.
+	local building = placeProp("Scrapyard", front * CFrame.new(0, FLOOR_TOP - SCRAPYARD_ART_FLOOR, 39), folder, true)
+	if building then
+		for _, child in ipairs(folder:GetChildren()) do
+			if SCRAPYARD_REPLACED[child.Name] then
+				child:Destroy()
+			end
+		end
+		Garages.Light(building, "YardLamp_On", true) -- under its roof, always on
+		local spot = building:FindFirstChild("CrusherSpot")
+		if spot and spot:IsA("BasePart") then
+			placeProp("Crusher", spot.CFrame, folder, true) -- dressing: crushing happens on the Lots
+		end
+	end
 
 	buildSafely("Scrapyard junk", function()
 		for _, car in ipairs({ { -45, 0, 0.3, palette.Blue }, { 45, 0, -0.4, palette.Red }, { 45, 3, 0.2, palette.Green } }) do
@@ -747,7 +769,8 @@ for index = 1, 8 do
 	-- goes; the bolt display, driveway, owner sign, BenchTop and markers stay (nothing is ever
 	-- parented into the model, so a swap keeps every prompt and label).
 	local rootAt = origin + Vector3.new(side * (15 + 2), 0, shellZ)
-	local building = Assets.Place("GarageDecade1", CFrame.lookAt(rootAt, rootAt + toStreet), nil)
+	local rootCF = CFrame.lookAt(rootAt, rootAt + toStreet)
+	local building = Assets.Place("GarageDecade1", rootCF, nil)
 	if building then
 		building.Name = Config.GarageArt.ModelName
 		building:SetAttribute("Decade", 1)
@@ -773,6 +796,31 @@ for index = 1, 8 do
 			warn(string.format("[NightThief] Garage%d: GarageDecade CarSpawn is %.1f studs off Main's", index, (spawnSpot.Position - spawnMarker.Position).Magnitude))
 		end
 		building.Parent = folder
+
+		-- Round 4 stations on the same Root, visual only (Garages.PlaceArt: nothing collides or is
+		-- queryable, so prompts keep their line of sight). Each is optional: without it the decade
+		-- model's own shelf, bench, lift and pit stands show (Garages.HideCovered). Garages drives
+		-- the lift, Lot / Shelf / Scraps light the Glow_On twins, Lot swaps the sign and dressing.
+		for _, name in ipairs({ "StationShelf", "StationBench", "StationLift", "StationPit" }) do
+			Garages.PlaceArt(name, rootCF, folder)
+		end
+		Garages.PlaceArt("StationScrapChute", rootCF * CFrame.new(Config.GarageArt.ChuteShift), folder)
+		local stationLift = folder:FindFirstChild("StationLift")
+		local platformCollider = stationLift and stationLift:FindFirstChild("PlatformCollider", true)
+		if platformCollider then
+			platformCollider:Destroy() -- the lift is visual: it never lifts (or bumps) the car
+		end
+		for _, set in ipairs({ { "DecadeSign", Config.GarageArt.SignName }, { "GarageDress", Config.GarageArt.DressName } }) do
+			local model = Garages.PlaceArt(set[1] .. "1", rootCF, nil)
+			if model then
+				model.Name = set[2]
+				model:SetAttribute("Decade", 1)
+				model.Parent = folder
+			end
+		end
+		if folder:FindFirstChild(Config.GarageArt.SignName) then
+			ownerSign.Transparency = 1 -- the decade sign carries the owner's name in the garage colour
+		end
 	end
 
 	-- Where this garage's owner spawns (Players section sets RespawnLocation), and its work light.
@@ -808,7 +856,7 @@ for index = 1, 8 do
 	workLight.Shadows = true
 	workLight.Parent = lampPart
 
-	Garages.Register({
+	Garages.HideCovered(Garages.Register({
 		Index = index,
 		Origin = origin,
 		Side = side,
@@ -816,7 +864,7 @@ for index = 1, 8 do
 		Markers = markers,
 		Label = label,
 		LiftPrompt = prompt,
-	})
+	}))
 end
 
 ---------------------------------------------------------------------------

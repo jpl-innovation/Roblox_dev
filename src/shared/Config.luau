@@ -394,6 +394,32 @@ Config.GarageArt = {
 	LightBrightness = 2,
 	LightRange = 26,
 	LightAngle = 110,
+	-- Round 4 stations: Main places StationShelf/Bench/Lift/ScrapChute/Pit (named as the asset) and
+	-- DecadeSign<N> / GarageDress<N> (as SignName / DressName, Lot swaps them per decade) on the
+	-- decade model's Root; Lot puts LotBay(Locked) models in BayFolder. All visual, nothing collides.
+	SignName = "DecadeSignModel",
+	DressName = "GarageDressModel",
+	BayFolder = "LotBays",
+	-- Decade-model parts hidden while the named Folder child exists (the station draws them instead).
+	Covers = {
+		StationShelf = { "Shelf" },
+		StationBench = { "BenchBase", "BenchTop" },
+		StationLift = { "Lift", "LiftPosts" },
+		StationPit = { "PitStands" },
+		LotBays = { "LotLines" },
+	},
+	-- Root-space nudge for StationScrapChute: at the artist's spot it covers the nose of Main's bolt
+	-- display (block lift and toy car at the workshop centre). 6 toward the street clears the display,
+	-- the pit, the bench and GarageSpawn (Root-space (3, 0, -17)).
+	ChuteShift = Vector3.new(0, 0, -6),
+	LiftRiseTime = 2.5, -- seconds, Platform and arms 0..5 up (PARTS.md)
+	LiftSwingTime = 0.8, -- seconds, arms swing 0..60 in under the car
+	GrateTime = 0.7, -- StationPit grates flip up while the Pit holds parts
+	ChuteFlapTime = 0.5, -- a shelf sale: the chute's Flap opens...
+	ChuteNeedleTime = 1, -- ...its Needle swings up to the sale's size...
+	ChuteHoldTime = 1.2, -- ...stays, then both go back
+	ChuteFullSale = 5000, -- Cash for a full needle (log scale, so small sales still move it)
+	TagScale = 0.4, -- TagSwing hung on each shelf part (3.9 studs tall as delivered)
 }
 
 -- Tags and prompts: only the nearest prompt shows, within PromptDistance and in sight.
@@ -410,8 +436,11 @@ Config.CableCar = {
 	RideSeconds = 15, -- dock to dock with a car aboard
 	CallSeconds = 6, -- the empty cabin coming over to fetch a car from the other dock
 	LoadSeconds = 1, -- the car rolls onto (and off) the cabin floor
-	GateSeconds = 0.6, -- cabin gates swing shut / open
-	DockRadius = 16, -- flat distance from a dock marker within which a stopped car can board
+	GateSeconds = 0.6, -- cabin gates (and the dock's barrier arm) swing shut / open
+	SwayDegrees = 3, -- the cabin swings about its Grip as it speeds up and slows down (0 at the docks)
+	BullWheelTurnSeconds = 4, -- the stations' bull wheels turn this steadily while the cabin moves
+	DockRadius = 22, -- flat distance from a dock marker within which a stopped car can board
+	-- (Raea's stations put the barrier arm 14.6 behind the dock: a car stopped there is ~20 out)
 	StopSpeed = 4, -- |speed| below this counts as stopped
 	MarkerWaitSeconds = 60, -- for the hill's markers; without them there is no cable car
 	HangerHeight = 14, -- block cabin: floor to cable (Raea's cabin uses its Grip marker)
@@ -508,6 +537,15 @@ Config.Truck = {
 	TrailChevrons = 16,
 	TrailColor = Color3.fromRGB(255, 150, 40),
 	MarkerColor = Color3.fromRGB(255, 150, 40),
+	LodDistance = 220, -- studs from the camera past which a truck swaps to its _LOD model...
+	LodHysteresis = 30, -- ...and back inside LodDistance minus this
+	TickSeconds = 0.25, -- how often the client checks LOD and lamps
+	BeaconBlink = 0.5, -- seconds on, seconds off for the truck's roof beacon
+	-- Summit depot gate (the hill's DepotGate model, if placed): its door rolls up before a truck
+	-- leaves and down once the last cart is this far out (server side)
+	DoorSeconds = 3,
+	DoorClearStuds = 8,
+	GateWait = 60, -- seconds to wait for the DepotGate model before going without it
 }
 
 -- Loot & Run on the hillside (Loot.server): the junk balloon drop, winches, height-weighted
@@ -576,14 +614,16 @@ Config.Hill = {
 	SupportGap = 3, -- the fill stops this far below the road top so Terrain never pokes through
 	Kicker = { Height = 4, Length = 18, Width = 14 }, -- the jump over the switchbacks (about 12 degrees)
 	GravelWidth = 24, -- the slide-down-only slope (Effect = "Gravel"), 32 down over 64 (27 degrees)
-	-- Bright, flat toy colours for the Terrain (no grass blades: Decoration is off for phones).
+	-- Terrain colours from Raea's round 4 (PARTS.md "Terrain colours"; Ground is her gravel/dirt,
+	-- Sand the river floor). No grass blades: Decoration is off for phones.
 	TerrainColors = {
-		{ Material = Enum.Material.Grass, Color = Color3.fromRGB(125, 210, 105) },
-		{ Material = Enum.Material.Rock, Color = Color3.fromRGB(205, 195, 180) },
-		{ Material = Enum.Material.Ground, Color = Color3.fromRGB(215, 175, 125) },
+		{ Material = Enum.Material.Grass, Color = Color3.fromRGB(98, 178, 84) },
+		{ Material = Enum.Material.Rock, Color = Color3.fromRGB(128, 122, 116) },
+		{ Material = Enum.Material.Ground, Color = Color3.fromRGB(196, 164, 118) },
 		{ Material = Enum.Material.Sand, Color = Color3.fromRGB(240, 220, 160) },
 	},
-	WaterColor = Color3.fromRGB(60, 190, 230),
+	WaterColor = Color3.fromRGB(64, 160, 210), -- Raea's river
+	MastBlinkSeconds = 0.8, -- the radio mast's top lamp: on this long, off this long
 	WaterTransparency = 0.3,
 	WaterReflectance = 0,
 	WaterWaveSize = 0.05,

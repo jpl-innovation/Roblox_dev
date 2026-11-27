@@ -12,6 +12,9 @@
 -- Decade looks recolour Main's Floor / BackWall / SideWall / Awning / trim parts by name; when Main
 -- placed the artist's GarageDecade model instead, Redraw swaps in GarageDecade<decade> and the Lot
 -- and Pit use its Lot1-12 / Pit1-7 markers. The crusher is the artist's Crusher model when it loaded.
+-- Round 4: Redraw also swaps DecadeSign<N> / GarageDress<N>, puts LotBay (LotBayLocked on the spaces
+-- the next decade opens) on the Lot markers with the car's name on the plate, and lights the sign,
+-- dressing and StationPit (grates up while the Pit holds parts).
 local Debris = game:GetService("Debris")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -274,21 +277,29 @@ local function Spot(garage: Garages.Garage, name: string): BasePart?
 	return if spot and spot:IsA("BasePart") then spot else nil
 end
 
--- Swaps in GarageDecade<decade> at the same Root. A missing set keeps the current one.
+-- Swaps in GarageDecade<decade>, DecadeSign<decade> and GarageDress<decade> at the building's Root
+-- (all three share it). Each one missing for this decade keeps the current one.
 local function SetBuilding(garage: Garages.Garage, decade: number)
 	local current = BuildingOf(garage)
 	local root = current and current.PrimaryPart
-	if not current or not root or current:GetAttribute("Decade") == decade then
+	if not current or not root then
 		return
 	end
-	local model = Assets.Place("GarageDecade" .. decade, root.CFrame * CFrame.new(0, -root.Size.Y / 2, 0), nil)
-	if not model then
-		return
+	local at = root.CFrame * CFrame.new(0, -root.Size.Y / 2, 0)
+	for _, set in { { "GarageDecade", art.ModelName }, { "DecadeSign", art.SignName }, { "GarageDress", art.DressName } } do
+		local old = garage.Folder:FindFirstChild(set[2])
+		if not old or old:GetAttribute("Decade") == decade then
+			continue
+		end
+		-- The building keeps its colliders (floor, walls); the sign and dressing are visual only.
+		local model = if set[1] == "GarageDecade" then Assets.Place(set[1] .. decade, at, nil) else Garages.PlaceArt(set[1] .. decade, at, nil)
+		if model then
+			model.Name = set[2]
+			model:SetAttribute("Decade", decade)
+			old:Destroy() -- no yield between: nothing sees the garage without a model
+			model.Parent = garage.Folder
+		end
 	end
-	model.Name = art.ModelName
-	model:SetAttribute("Decade", decade)
-	current:Destroy() -- no yield between: nothing sees the garage without a model
-	model.Parent = garage.Folder
 end
 
 -- Lowest-income Lot car's index, or nil if the Lot is empty.
@@ -350,9 +361,36 @@ local function DrawCar(frame: CFrame, car: Garages.LotCar, ownerName: string, pa
 	NewText(sticker, string.rep("★", stars), palette.Yellow, 0.77, 0.2, true)
 end
 
+-- Bay<i> in the bay folder becomes kind ("LotBay", "LotBayLocked" or nil: none). Kept between
+-- redraws; only a change of kind places a new model.
+local function SetBay(bays: Instance, i: number, kind: string?, frame: CFrame): Model?
+	local name = "Bay" .. i
+	local bay = bays:FindFirstChild(name)
+	if bay and bay:GetAttribute("Kind") ~= kind then
+		bay:Destroy()
+		bay = nil
+	end
+	if not bay and kind then
+		bay = Garages.PlaceArt(kind, frame, nil)
+		if bay then
+			bay.Name = name
+			bay:SetAttribute("Kind", kind)
+			bay.Parent = bays
+		end
+	end
+	return if bay and bay:IsA("Model") then bay else nil
+end
+
 local function DrawLot(garage: Garages.Garage, state: State, profile: PlayerData.Profile?)
 	local area = state.LotArea
+	local bays: Instance = garage.Folder:FindFirstChild(art.BayFolder) or (function()
+		local folder = Instance.new("Folder")
+		folder.Name = art.BayFolder
+		folder.Parent = garage.Folder
+		return folder
+	end)()
 	if not area or not profile then
+		bays:ClearAllChildren()
 		return
 	end
 	local frames, w, l = SpaceFrames(area)
@@ -365,13 +403,25 @@ local function DrawLot(garage: Garages.Garage, state: State, profile: PlayerData
 	local painted = Spot(garage, "Lot1") ~= nil -- the model paints its own space lines
 	local lot = Garages.GetLot(garage.Owner :: Player)
 	local unlocked = Config.Decades[profile.Decade].LotSpaces
+	-- Padlocked bays only for the spaces the next decade opens: 1688-triangle bays on every
+	-- locked space would be too much for a phone. The rest keep the flat LockedSpace.
+	local nextRow = Config.Decades[profile.Decade + 1]
+	local padlocked = if nextRow then nextRow.LotSpaces else unlocked
 	local ownerName = (garage.Owner :: Player).DisplayName
 	for i, frame in frames do
 		local car = lot[i]
+		local kind = if not painted then nil elseif i <= unlocked then "LotBay" elseif i <= padlocked then "LotBayLocked" else nil
+		local bay = SetBay(bays, i, kind, frame)
+		if bay then
+			Garages.Light(bay, "Glow_On", car ~= nil)
+			Garages.Label(bay, if car then car.Name else "", Config.Ui.TextColor)
+		end
 		if car then
 			DrawCar(frame, car, ownerName, state.Display)
 		elseif i > unlocked then
-			NewPart("LockedSpace", Vector3.new(w - 0.6, 0.05, l - 0.6), frame * CFrame.new(0, 0.03, 0), LOCKED_COLOR, state.Display).Transparency = 0.3
+			if not bay then
+				NewPart("LockedSpace", Vector3.new(w - 0.6, 0.05, l - 0.6), frame * CFrame.new(0, 0.03, 0), LOCKED_COLOR, state.Display).Transparency = 0.3
+			end
 		elseif not painted then
 			for _, x in { -w / 2, w / 2 } do
 				NewPart("SpaceLine", Vector3.new(0.3, 0.05, l - 1), frame * CFrame.new(x, 0.03, 0), palette.White, state.Display)
@@ -484,10 +534,31 @@ local function Redraw(garage: Garages.Garage)
 	end
 
 	DrawLot(garage, state, profile)
-	DrawPit(garage, state, profile, if owner then Garages.GetPit(owner) else {})
+	local pit = if owner then Garages.GetPit(owner) else {}
+	DrawPit(garage, state, profile, pit)
 	if state.CrushPrompt and not profile then
 		state.CrushPrompt.Enabled = false
 	end
+
+	-- Round 4 art (each model may be missing): the decade sign lit with the owner's name in the
+	-- garage colour, the dressing lit while owned, the pit lit with its grates up while it holds parts.
+	local folder = garage.Folder
+	local sign = folder:FindFirstChild(art.SignName)
+	Garages.Light(sign, "Glow_On", owner ~= nil)
+	Garages.Label(sign, if owner then owner.DisplayName else "", (palette :: any)[Config.GarageColors[garage.Index]] or Config.Ui.TextColor)
+	Garages.Light(folder:FindFirstChild(art.DressName), "Glow_On", owner ~= nil)
+	local pitArt = folder:FindFirstChild("StationPit")
+	if pitArt then
+		Garages.Light(pitArt, "Glow_On", #pit > 0)
+		Garages.Drive(pitArt, if #pit > 0 then 1 else 0, art.GrateTime, function(at)
+			for _, part in pitArt:GetDescendants() do
+				if part:IsA("BasePart") and part:GetAttribute("JointKind") then
+					Garages.Pose(part, at)
+				end
+			end
+		end)
+	end
+	Garages.HideCovered(garage) -- after the bays, and again after a decade swap brings the built-ins back
 end
 
 ---------------------------------------------------------------------------

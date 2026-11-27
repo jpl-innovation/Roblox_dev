@@ -41,7 +41,9 @@ Maps and models are built in Studio with Team Create, not stored in this folder.
 
 ## Current state
 Tow & Strip loaded once in Studio (2026-11-27: 83/84 models, cars face -Z). The hill map, truck,
-balloon, winch and cable car (built 2026-11-27) only pass the type checker and `rojo build`.
+balloon, winch and cable car (built 2026-11-27) and the round 4 art wiring only pass the type
+checker, `rojo build` and the runnable checks. Next step per the plan: a Studio playtest, no new
+features until the core loop feels right.
 
 Parts: `src/shared/Parts.luau`. Every part is `{Id, Slot, Rarity, Roll, Road?}`; Roll (0-1) is its
 place in `Config.RollRanges`, shown as a grade C/B/A/S. Rarity 6 is Midnight (road chests only).
@@ -102,6 +104,18 @@ re-copy after each delivery, never edit; the game copy sets FLIP_FRONT = true). 
 (2026-11-27) is wired: PlayerCar + Part<Slot> tiers in Cars.luau (`Cars.SetParts`), GarageDecade1-6 and
 Crusher in Main/Lot/Shelf, loot models in Loot.server, RoadChest/landmarks/props in NightRun; art tunables
 in `Config.CarArt`, `GarageArt`, `LootArt`, `NightRunArt`. Lighting.Technology is Future (`default.project.json`).
+Round 4 art (2026-11-27, the artist's `HANDOFF-round4.md`) is wired: HillMap places road tiles only on
+barriered cells whose rise matches the tile (one collider set per cell; invisible walls back the low tile
+barriers; route points follow the tiles' eased profile and arcs), TerraceBarrier, shops/houses, windmill,
+radio mast, route signs, DepotGate in `Hill.Depot`; `Garages.luau` has the station art helpers (PlaceArt,
+Light, Pose, Drive, HideCovered) used by Main/Lot/Scraps/Shelf for StationShelf/Bench/Lift/Pit/ScrapChute,
+DecadeSign/GarageDress (swapped with the decade), LotBay(Locked) and TagSwing; the lift is visual only
+(PlatformCollider destroyed); the Scrapyard model replaces the block building. Truck.client draws the
+three trucks (+_LOD past `Config.Truck.LodDistance`), CrateCart paint schemes and lamps; Truck.server runs
+the depot door. HillRides: cabin sways about Grip, only the gates swing, stations' barrier/lamps, towers
+scaled to the cable. Parked: Hauler/Tank (no chassis tiers), DragStrip, RoofRackM/L, TowWreckTiered,
+GoldenWreck, TagSticker/Plaque, junction/river/gravel/jump/wash tiles, terrace-wall dressing, windmill spin.
+Hill art is ~175k triangles: borderline for phones, add nothing more without StreamingEnabled or LODs.
 
 ## Checking code
 No Studio here. Type-check with (Git Bash):

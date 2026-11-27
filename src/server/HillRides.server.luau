@@ -11,11 +11,17 @@
 -- the seat mid-ride is parked (car and player) at the nearer dock; a rider who leaves the game
 -- takes the car with them (Cars removes it). Not while towing a wreck: the winches take wrecks.
 --
+-- Pressing the prompt while the cabin is busy (or while towing) gets a toast (Garages.Notify).
+--
 -- Art (src/shared/Assets), each block-built when missing, all visual only (no collisions, so
--- nothing can trap a car): CableCar (CarPad marker on the floor, Grip marker at the hanger pivot
--- on the cable, gates = hinged parts with JointMax, swung open 0..JointMax), CableStationLow /
--- CableStationHigh (placed at the path ends facing the cable; a CarPad marker, if any, goes on
--- the dock marker), CableTower (scaled to reach the cable). The cable itself is Beams.
+-- nothing can trap a car): CableCar (CarPad marker on the floor, Grip marker on the cable; only
+-- GateFront/GateBack swing, 0..JointMax, open at the docks; the whole cabin sways about Grip
+-- while it speeds up and slows down, Config.CableCar.SwayDegrees; CabinLamp*_On lit,
+-- MarkerLamp*_On while moving), CableStationLow / CableStationHigh (Root = cabin-floor height at
+-- the dock, on the path end facing the cable; BarrierArm lifts and StationLamp_On shows while
+-- the open cabin waits there; BullWheel turns with the cable), CableTower (scaled so its CableTop
+-- marker is on the cable; TowerLamp_On lit). The cable itself is Beams. CableCar_LOD is unused
+-- (the cabin is server-built; there is no client view to swap).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -25,10 +31,12 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
 local Assets = require(Shared:WaitForChild("Assets"))
 local Cars = require(script.Parent.Cars) -- requires AssetLoader first
+local Garages = require(script.Parent.Garages)
 
 type Car = Cars.Car
 type Dock = { marker: BasePart, d: number, away: Vector3, holder: Attachment, prompt: ProximityPrompt? }
 type Joint = { part: BasePart, max: number, axis: Vector3, slide: boolean }
+type StationArt = { barrier: { Joint }, wheel: { Joint }, lamps: { BasePart } }
 
 local CC = Config.CableCar
 local palette = Config.Palette
@@ -149,6 +157,43 @@ local function Decor(model: Instance)
 	end
 end
 
+-- Every part of model jointed as one of hosts (the part itself or one that Follows it).
+local function JointsIn(model: Instance, hosts: { [string]: boolean }): { Joint }
+	local list: { Joint } = {}
+	for _, part in model:GetDescendants() do
+		local follows = part:GetAttribute("Follows")
+		local max, axis = part:GetAttribute("JointMax"), part:GetAttribute("JointAxis")
+		if part:IsA("BasePart") and hosts[if type(follows) == "string" then follows else part.Name] and type(max) == "number" and typeof(axis) == "Vector3" then
+			table.insert(list, { part = part, max = max, axis = axis, slide = part:GetAttribute("JointKind") == "slide" })
+		end
+	end
+	return list
+end
+
+local function PartsNamed(model: Instance, pattern: string): { BasePart }
+	local list: { BasePart } = {}
+	for _, part in model:GetDescendants() do
+		if part:IsA("BasePart") and string.match(part.Name, pattern) then
+			table.insert(list, part)
+		end
+	end
+	return list
+end
+
+-- Shows (or hides) hidden lamp twins at their ShowTransparency.
+local function Light(lamps: { BasePart }, on: boolean)
+	for _, lamp in lamps do
+		lamp.Transparency = if on then tonumber(lamp:GetAttribute("ShowTransparency")) or 0 else 1
+	end
+end
+
+local function Turn(joints: { Joint }, by: number) -- by: share of each joint's travel
+	for _, joint in joints do
+		local step = if joint.slide then CFrame.new(joint.axis * joint.max * by) else CFrame.fromAxisAngle(joint.axis, math.rad(joint.max * by))
+		joint.part:PivotTo(joint.part:GetPivot() * step)
+	end
+end
+
 local function Block(parent: Instance, size: Vector3, cframe: CFrame, color: Color3, shape: Enum.PartType?): Part
 	local part = Instance.new("Part")
 	part.Anchored = true
@@ -177,7 +222,8 @@ if art then
 	if pad and pad:IsA("BasePart") then
 		art:PivotTo(start * (CFrame.new(pad.Position) * start.Rotation):ToObjectSpace(art:GetPivot()))
 	end
-	local grip = art:FindFirstChild("Grip", true)
+	local pivotName = art:GetAttribute("SwayPivot") -- "Grip": where the cabin hangs and sways
+	local grip = art:FindFirstChild(if type(pivotName) == "string" then pivotName else "Grip", true)
 	if grip and grip:IsA("BasePart") then
 		gripHeight = start:PointToObjectSpace(grip.Position).Y
 	end
@@ -202,55 +248,21 @@ else
 end
 local padOffset = start:ToObjectSpace(cabin:GetPivot())
 local cabinD = 0 -- where along the path the cabin is
+local sway = 0 -- radians the cabin hangs off upright, about its Grip (pitch along the cable)
 
--- Gates: every hinged (or sliding) part of Raea's cabin, as Loot's Nudge reads them.
-local joints: { Joint } = {}
-do
-	local maxOf: { [string]: number } = {}
-	for _, part in cabin:GetDescendants() do
-		local max = part:GetAttribute("JointMax")
-		if part:IsA("BasePart") and type(max) == "number" then
-			maxOf[part.Name] = max
-		end
-	end
-	for _, part in cabin:GetDescendants() do
-		if part:IsA("BasePart") then
-			local follows = part:GetAttribute("Follows")
-			local max = maxOf[if type(follows) == "string" then follows else part.Name]
-			local axis = part:GetAttribute("JointAxis")
-			if max and typeof(axis) == "Vector3" then
-				table.insert(joints, { part = part, max = max, axis = axis, slide = part:GetAttribute("JointKind") == "slide" })
-			end
-		end
-	end
+-- The cabin floor frame at d, swung by sway about the Grip (gripHeight above the floor).
+local function PadFrame(d: number): CFrame
+	local pad = PadAt(d)
+	return if sway == 0 then pad else pad * CFrame.new(0, gripHeight, 0) * CFrame.Angles(sway, 0, 0) * CFrame.new(0, -gripHeight, 0)
 end
 
-local gatesOpen = false
-local function SwingGates(open: boolean)
-	if gatesOpen == open then
-		return
-	end
-	gatesOpen = open
-	if #joints == 0 then
-		return
-	end
-	local began, done = os.clock(), 0
-	while true do
-		local share = math.min((os.clock() - began) / CC.GateSeconds, 1)
-		local by = (share - done) * (if open then 1 else -1)
-		done = share
-		for _, joint in joints do
-			local step = if joint.slide then CFrame.new(joint.axis * joint.max * by) else CFrame.fromAxisAngle(joint.axis, math.rad(joint.max * by))
-			joint.part:PivotTo(joint.part:GetPivot() * step)
-		end
-		if share >= 1 then
-			break
-		end
-		RunService.Heartbeat:Wait()
-	end
-end
+-- Only the end gates swing (they fold down into ramps); the rest of the cabin sways as one.
+local gateJoints = JointsIn(cabin, { GateFront = true, GateBack = true })
+local markerLamps = PartsNamed(cabin, "^MarkerLamp.*_On$")
+Light(PartsNamed(cabin, "^CabinLamp.*_On$"), true)
 
--- Stations at the two path ends, facing the cable.
+-- Stations at the two path ends, facing the cable (Low first, then High).
+local stations: { StationArt } = {}
 local function Station(name: string, d: number, dock: BasePart, facing: Vector3)
 	local p = PointAt(d)
 	local at = CFrame.lookAt(p, p + facing)
@@ -262,8 +274,14 @@ local function Station(name: string, d: number, dock: BasePart, facing: Vector3)
 			local shift = dock.Position - pad.Position
 			model:PivotTo(model:GetPivot() + Vector3.new(shift.X, 0, shift.Z))
 		end
+		table.insert(stations, {
+			barrier = JointsIn(model, { BarrierArm = true }),
+			wheel = JointsIn(model, { BullWheel = true }),
+			lamps = PartsNamed(model, "^StationLamp.*_On$"),
+		})
 		return
 	end
+	table.insert(stations, { barrier = {}, wheel = {}, lamps = {} })
 	local top = gripHeight + 3
 	for _, x in { -9, 9 } do
 		for _, z in { -12, 12 } do
@@ -277,6 +295,32 @@ end
 Station("CableStationLow", 0, low, forward)
 Station("CableStationHigh", total, high, -forward)
 
+-- Opens (or shuts) the cabin's gates together with the barrier and lamp of the station it is at.
+local gatesOpen = false
+local function SwingGates(open: boolean)
+	if gatesOpen == open then
+		return
+	end
+	gatesOpen = open
+	local station = stations[if cabinD < total / 2 then 1 else 2]
+	Light(station.lamps, open)
+	local moving = table.clone(gateJoints)
+	table.move(station.barrier, 1, #station.barrier, #moving + 1, moving)
+	if #moving == 0 then
+		return
+	end
+	local began, done = os.clock(), 0
+	while true do
+		local share = math.min((os.clock() - began) / CC.GateSeconds, 1)
+		Turn(moving, (share - done) * (if open then 1 else -1))
+		done = share
+		if share >= 1 then
+			break
+		end
+		RunService.Heartbeat:Wait()
+	end
+end
+
 -- Towers, spread evenly, standing on the ground under the cable.
 do
 	local count = math.floor(total / CC.TowerSpacing)
@@ -289,13 +333,20 @@ do
 			local dir = Flat(PointAt(d + 4) - PointAt(d - 4)) or forward
 			local model = Assets.Place("CableTower", CFrame.lookAt(ground, ground + dir), folder)
 			if model then
-				local size = model:GetExtentsSize()
-				if size.Y > 0 then
-					model:ScaleTo(model:GetScale() * (height + 1) / size.Y)
-					local box, boxSize = model:GetBoundingBox()
-					model:PivotTo(model:GetPivot() + (ground - (box.Position - UP * boxSize.Y / 2)))
+				local top = model:FindFirstChild("CableTop", true)
+				if top and top:IsA("BasePart") then -- exact: the wheel tops (CableTop) carry the cable
+					model:ScaleTo(model:GetScale() * height / math.max(top.Position.Y - ground.Y, 1))
+					model:PivotTo(model:GetPivot() + (cable - top.Position))
+				else
+					local size = model:GetExtentsSize()
+					if size.Y > 0 then
+						model:ScaleTo(model:GetScale() * (height + 1) / size.Y)
+						local box, boxSize = model:GetBoundingBox()
+						model:PivotTo(model:GetPivot() + (ground - (box.Position - UP * boxSize.Y / 2)))
+					end
 				end
 				Decor(model)
+				Light(PartsNamed(model, "^TowerLamp.*_On$"), true)
 			else
 				-- A post beside the path (clear of the cabin) and an arm over the cable.
 				local side = dir:Cross(UP)
@@ -404,27 +455,31 @@ local function Park(player: Player, car: Car)
 	end
 end
 
-local function SetPromptsShown(shown: boolean)
-	for _, dock in docks do
-		if dock.prompt then
-			dock.prompt.Parent = if shown then dock.holder else nil
-		end
-	end
-end
-
 -- Moves the cabin from cabinD to toD over seconds (eased at both ends), calling onStep each frame.
+-- The cabin swings back about its Grip while speeding up and forward while slowing (upright at
+-- both ends); the stations' bull wheels turn with the cable.
 local function Travel(toD: number, seconds: number, onStep: () -> ())
 	local fromD, began = cabinD, os.clock()
+	local direction = math.sign(toD - fromD)
+	local lean = -math.rad(CC.SwayDegrees) * direction
+	Light(markerLamps, true)
 	while true do
-		RunService.Heartbeat:Wait()
+		local dt = RunService.Heartbeat:Wait()
 		local a = math.min((os.clock() - began) / seconds, 1)
 		cabinD = fromD + (toD - fromD) * (1 - math.cos(math.pi * a)) / 2
-		cabin:PivotTo(PadAt(cabinD) * padOffset)
+		sway = if a < 1 then lean * math.sin(2 * math.pi * a) else 0
+		cabin:PivotTo(PadFrame(cabinD) * padOffset)
+		for _, station in stations do
+			for _, wheel in station.wheel do -- a steady turn (the true cable speed would strobe)
+				wheel.part:PivotTo(wheel.part:GetPivot() * CFrame.fromAxisAngle(wheel.axis, direction * 2 * math.pi * dt / CC.BullWheelTurnSeconds))
+			end
+		end
 		onStep()
 		if a >= 1 then
 			break
 		end
 	end
+	Light(markerLamps, false)
 end
 
 local function Ride(player: Player, car: Car, from: Dock, to: Dock): boolean
@@ -453,7 +508,7 @@ local function Ride(player: Player, car: Car, from: Dock, to: Dock): boolean
 	end
 
 	local function OnPad(): CFrame
-		return PadAt(cabinD) * CFrame.new(0, Hover(car), 0) * turn
+		return PadFrame(cabinD) * CFrame.new(0, Hover(car), 0) * turn -- swings with the cabin
 	end
 
 	local function Slide(goal: () -> CFrame)
@@ -519,18 +574,27 @@ for _, dock in docks do
 
 	prompt.Triggered:Connect(function(player: Player)
 		if busy then
+			if holding ~= player then
+				Garages.Notify(player, "The cable car is busy. Try again in a moment.")
+			end
 			return
 		end
 		local car = DrivenBy(player)
-		if not car or player:GetAttribute("TowTier") ~= nil or math.abs(car.Speed) > CC.StopSpeed then
+		if not car then
+			return
+		end
+		if player:GetAttribute("TowTier") ~= nil then
+			Garages.Notify(player, "The cable car cannot take a towed wreck. Use the winch posts.")
+			return
+		end
+		if math.abs(car.Speed) > CC.StopSpeed then
 			return
 		end
 		local offset = car.Root.Position - dock.marker.Position
 		if Vector3.new(offset.X, 0, offset.Z).Magnitude > CC.DockRadius + PROMPT_SLACK then
 			return
 		end
-		busy = true
-		SetPromptsShown(false)
+		busy = true -- the prompts stay up so a second driver hears why they must wait
 		local other = if dock == docks[1] then docks[2] else docks[1]
 		task.spawn(function()
 			local ok, err = pcall(Ride, player, car, dock, other)
@@ -547,7 +611,6 @@ for _, dock in docks do
 				holding = nil
 			end
 			busy = false
-			SetPromptsShown(true)
 		end)
 	end)
 end

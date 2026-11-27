@@ -13,9 +13,15 @@ def py(t):
 START=[P(736,160,32),P(672,160,32)]
 r = src[src.index('local ROUTES = {')+len('local ROUTES = '):src.index('-- Roads that are no truck route')]
 ROUTES = eval(py(r).strip())
-lines=[]
-for m in re.finditer(r'Name = "(\w+)", Points = \{(.*?)\} \}', src):
+lines=[]; WIDTH={}
+extra = src[src.index('local EXTRA_ROADS = {'):src.index('-- Where one road ends on the side')]
+for m in re.finditer(r'Name = "(\w+)", Points = \{(.*?)\}([^\n]*)', extra):
     lines.append((m.group(1), eval('['+py(m.group(2))+']')))
+    w = re.search(r'Width = ([\d.]+)', m.group(3))
+    if w: WIDTH[m.group(1)] = float(w.group(1))
+want_roads = len(ROUTES) + extra.count('Name = "')
+if len(lines) + len(ROUTES) != want_roads or len(ROUTES) != 4:
+    sys.exit('FAIL: parsed %d routes + %d extra roads, the source has %d' % (len(ROUTES), len(lines), want_roads))
 polys=[('Route%d'%(i+1),r) for i,r in enumerate(ROUTES)]+lines
 segs=[]; bad=0
 def i_is_corner(pts,p):
@@ -63,11 +69,15 @@ for g in GARAGES:
     for f in FEATURES:
         if overlap(g,f[1:]): print('GARAGE vs',f[0],g); bad+=1
     for a,b,name in segs:
-        h=32 if (a[1]!=b[1] or a[0]%64 or a[2]%64) and a[1]!=b[1] else 14
+        h=32 if (a[1]!=b[1] or a[0]%64 or a[2]%64) and a[1]!=b[1] else WIDTH.get(name,28)/2
         rect=(min(a[0],b[0])-h,max(a[0],b[0])+h,min(a[2],b[2])-h,max(a[2],b[2])+h)
         if overlap(g,rect): print('GARAGE vs ROAD',name,a[:3],b[:3],g); bad+=1
 print('garages',[(round(g[2],1),round(g[3],1)) for g in GARAGES[:4]])
 sp = src[src.index('local SPOTS = {'):src.index('local BUILDINGS')]
+spot_count={}
+# RoadHairpin footprints (Root heading -Z, the tile spans Root-space x -32..96, z -96..32).
+HAIRPINS=[(float(x),float(z)) for x,_,z in re.findall(r'Vector3.new\((-?[\d.]+), (-?[\d.]+), (-?[\d.]+)\)', src[src.index('local HAIRPIN_TILES'):src.index('local HAIRPIN_TILES')+200].split(chr(10))[0])]
+if not HAIRPINS: sys.exit('FAIL: no HAIRPIN_TILES parsed')
 for kind,r in [('CrateSpot',1.5),('HeapSpot',6),('WreckSpot',10),('DropZone',22)]:
     block=sp[sp.index(kind+' = {'):]
     block=block[:block.index(chr(10)+chr(9)+'},')] if kind!='DropZone' else block[:block.index(chr(10))]
@@ -75,17 +85,36 @@ for kind,r in [('CrateSpot',1.5),('HeapSpot',6),('WreckSpot',10),('DropZone',22)
     for s in spots:
         for a,b,name in segs:
             raised = a[1]!=b[1]
-            d=dist(s,a,b); lim=(32 if raised else 14)+r
+            d=dist(s,a,b); lim=(32 if raised else WIDTH.get(name,28)/2)+r
             if d<lim: print('SPOT NEAR ROAD',kind,s,name,a[:3],b[:3],round(d,1)); bad+=1
         # garages: footprints x shelfX0+32+14 .. +77+50, z zc-40..zc+20
         for g in GARAGES:
             if g[0]-r<s[0]<g[1]+r and g[2]-r<s[1]<g[3]+r: print('SPOT IN GARAGE',kind,s,g); bad+=1
+        for hx,hz in HAIRPINS:
+            if hx-32-r<s[0]<hx+96+r and hz-96-r<s[1]<hz+32+r: print('SPOT IN HAIRPIN',kind,s,(hx,hz)); bad+=1
         if 448<=s[0]<512 and s[1]>=192-r: print('SPOT IN RAVINE',kind,s); bad+=1
         if s[1]>704-r: print('SPOT IN STREAM',kind,s); bad+=1
         if 192-r<s[0]<320+r and 384-r<s[1]<448+r: print('SPOT IN OUTCROP',kind,s); bad+=1
         if -690-r<s[0]<-640+r and -60-r<s[1]<60+r: print('SPOT IN SCRAPYARD',kind,s); bad+=1
         if any(abs(s[0]-o[0])<o[2]+r and abs(s[1]-o[1])<o[3]+r for o in [(224,-160,32,12),(-119,-160,9,7),(-480,608,20,20),(608,608,20,20),(736,32,32,32)]): print('SPOT ON FEATURE',kind,s); bad+=1
-    print(kind,len(spots))
+    print(kind,len(spots)); spot_count[kind]=len(spots)
+# Whole cells (edge to edge) of sloped road: only a rise of 8 or 16 can take Raea's slope tiles.
+rises={}
+seen=set()
+for a,b,_ in segs:
+    k=tuple(sorted([a[:3],b[:3]]))
+    if k in seen or a[1]==b[1]: continue
+    seen.add(k)
+    run=math.hypot(b[0]-a[0],b[2]-a[2]); per=abs(b[1]-a[1])*64/run
+    lo,hi=(a[0],b[0]) if a[0]!=b[0] else (a[2],b[2])
+    whole=sum(1 for m in range(math.floor(min(lo,hi)/64),math.ceil(max(lo,hi)/64)) if min(lo,hi)<=m*64 and (m+1)*64<=max(lo,hi)) if (a[0]==b[0] or a[2]==b[2]) else 0
+    key='rise %g'%round(per,2); rises[key]=rises.get(key,0)+whole
+print('whole sloped cells by rise per cell:',dict(sorted(rises.items())))
+checked={'roads':len(polys),'hairpin tiles':len(HAIRPINS),'road segments':len(segs),'garages':len(GARAGES),'crushers (in the garage footprints)':len(GARAGES)}
+checked.update({k+'s':v for k,v in spot_count.items()})
+print('checked:',', '.join('%s %d'%(k,v) for k,v in checked.items()))
+empty=[k for k,v in checked.items() if v==0]
+if empty: print('FAIL: nothing checked for',empty); bad+=1
 print('problems',bad)
 seen=set(); total=0; pieces=0
 for a,b,_ in segs:
@@ -96,3 +125,4 @@ route_pts=0
 for name,pts in polys[:4]:
     route_pts+=sum(math.dist(pts[i][:3],pts[i+1][:3]) for i in range(len(pts)-1))/8
 print('unique road length',round(total),'road pieces ~',pieces,'route markers ~',round(route_pts))
+sys.exit(1 if bad else 0)

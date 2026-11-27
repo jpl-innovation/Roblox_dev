@@ -232,6 +232,25 @@ for _, garage in Garages.List do
 end
 Garages.OwnerChanged:Connect(SetUpBench)
 
+-- StationBench's Glow_On: lit while the owner could Build or Rebuild. Scraps change from other
+-- scripts with no signal, so poll (8 garages, a shelf of at most a dozen parts).
+task.spawn(function()
+	while true do
+		task.wait(1)
+		for _, garage in Garages.List do
+			local bench = garage.Folder:FindFirstChild("StationBench")
+			local owner = garage.Owner
+			local profile = owner and PlayerData.Get(owner)
+			local ready = false
+			if bench and owner and profile then
+				local shelf = Garages.GetShelf(owner)
+				ready = (profile.Scraps >= scraps.PerPart and #shelf < Garages.ShelfCapacity(owner)) or FindRebuildSet(shelf) ~= nil
+			end
+			Garages.Light(bench, "Glow_On", ready)
+		end
+	end
+end)
+
 Players.PlayerRemoving:Connect(function(player)
 	buildCycle[player] = nil
 	lastAction[player] = nil

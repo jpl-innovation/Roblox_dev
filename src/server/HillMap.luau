@@ -11,24 +11,38 @@
 --   Ravine: x 448..512, z 192..768 (floor 112, water 128), between UpperSlopes and Summit.
 --   Stream: z 704..768 from the ravine west down every shelf to the river (waterfalls at walls).
 --   Rock outcrop: x 128..320, z 384..448, top 176; the tunnel (3 cells, 9.5 degrees) runs through it.
---   Route1 (Switchbacks): depot (736, 32) -> summit road north -> wooden bridge over the ravine
---     at z = 416 -> tunnel down to TerraceB -> TerraceB street (x = 96) south past garages 5-8
---     -> hairpin, ramp north on x = 32, west at z = 224 -> TerraceA street (x = -96) south past garages 1-4 ->
---     hairpin, ramp north on x = -160 -> jog west at z = 96 -> ramp north on x = -352 to the
---     valley -> river road (x = -608) south to the end (-608, -736).
+--   Route1 (Switchbacks): depot (736, 32) -> summit road north -> one steep cell down to 144
+--     (x 640..576) -> flat wooden bridge over the ravine (x 416..544, z = 416; its cart-drop gap
+--     at x = 480 on the downstream +Z side) -> tunnel (one flat cell, two steep) down to TerraceB
+--     -> TerraceB street (x = 96) south past garages 5-8 -> hairpin (2 x 2 cells, rising 8 to
+--     the street), ramp north on x = 32 (z -320..-64), west at z = 224 -> TerraceA street
+--     (x = -96) south past garages 1-4 -> hairpin, ramp north on x = -160 (z -320..-64) -> jog
+--     west at z = 96 -> ramp north on x = -352 (z 128..384) to the valley -> river road
+--     (x = -608) south to the end (-608, -736).
 --   Route2-4 (Quarry z = -480, Forest z = -608, RailCutting z = -736): summit road south, then
 --     straight west down the hill (2-cell ramps across each wall, cut and fill), river road south.
 --   Highway with the drag strip: x = -480, z -416..416 (40 wide), on-ramp from the river road.
---   Stair-ramps (14 degrees): LowTown -> TerraceA on x = -160 (z 160..288), TerraceA -> TerraceB
---     on x = 32 (z 288..416). Winches on both and on Route1's valley ramp.
+--   Stair-ramps (two 16-rise cells each): LowTown -> TerraceA on x = -160 (z 128..256),
+--     TerraceA -> TerraceB on x = 32 (z 256..384). Winches on both and on Route1's valley ramp.
+--   Cable dock roads end at the stations' RampFoot (4 below the dock, 30 behind it); the last
+--     30 studs up to the dock are block road only when the station model is missing.
 --   Gravel slope (Effect = "Gravel"): x 192..256 at z = -224, UpperSlopes down to TerraceB.
 --   Jump: kicker on TerraceA's edge at z = -224, over Route1's ramp below, landing on LowTown.
 --   Cable car: Low dock (-480, 16, 608) in the valley, High dock (608, 160, 608) on the summit.
 --   Summit: depot yard at (736, 32), windmill (736, 544), radio mast (736, -544).
 -- Barriers: solid parts, on every raised road edge, cutting top and shelf edge (TerraceWall on
 -- the garage terraces); never CanQuery, so the cars' ground rays never ride up on them.
--- Tiles: each full-cell road piece, corner and wall run first tries Assets.Place(<tile name>)
--- (base centre on the road top, -Z along the road) and falls back to a block part of that name.
+-- Tiles (Raea's round 4 kit; every one falls back to the block road): Root = the centre of the
+-- ENTRY cell on the entry road surface, the tile climbing toward its -Z. Tiles only go where the
+-- block road has barriers anyway (their own barriers would wall cars off the open shelves):
+--   whole cells of a raised or cut road: RoadStraight (flat), RoadSlopeGentle (rise 8),
+--     RoadSlopeSteep (16), StairRamp (16 on a stair), RoadTunnel (the flat tunnel cell);
+--   raised 90-degree corners: RoadCurve90 (it only turns right, so a left turn is entered from
+--     the other end); the two hairpins: RoadHairpin (fixed in HAIRPIN_TILES); the bridge.
+-- A tiled cell gets no block road; its block barriers on a raised edge stay as invisible walls
+-- (the tile's own are 1.5 tall), none in curve and hairpin cells. Slopes ease over their first
+-- and last TILE_EASE studs, so route and winch markers follow that profile (OnSurface) and
+-- through curves and hairpins the route markers follow the tile's arc (Driven).
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -71,6 +85,14 @@ local WINDMILL = Vector3.new(736, 160, 544)
 local MAST = Vector3.new(736, 160, -544)
 local DEPOT = Vector3.new(736, 160, 32)
 local TRUCK_END = Vector3.new(-608, 16, -736)
+local TILE_EASE = 12 -- slope tiles ease in and out over this many studs at each end
+local EASE_DIP = 1.2 -- the most a 16-rise tile's eased surface falls below the straight line
+local HAIRPIN_RISE = 8
+-- RoadHairpin Roots (the low leg's entry cell, road height without the lift), heading -Z and
+-- turning right: the high leg comes back out one cell to +X, HAIRPIN_RISE up.
+local HAIRPIN_TILES = { Vector3.new(32, 104, -288), Vector3.new(-160, 72, -288) }
+-- Room behind the depot gate for a road train's carts: a bore into the summit's back rim.
+local DEPOT_BORE_LENGTH = 66
 
 ---------------------------------------------------------------------------
 -- Ground heights (what the Terrain will be; used for barriers and markers)
@@ -141,11 +163,11 @@ end
 
 local ROUTES = {
 	Join(START, {
-		P(672, 160, 416), P(544, 160, 416, "Bridge"), P(416, 144, 416), P(352, 144, 416),
-		P(320, 144, 416, "Tunnel"), P(128, 112, 416), P(96, 112, 416),
-		P(96, 112, -352), P(32, 112, -352), P(32, 112, -288), P(32, 80, -32), P(32, 80, 224),
-		P(-96, 80, 224), P(-96, 80, -352), P(-160, 80, -352), P(-160, 80, -288), P(-160, 48, -32),
-		P(-160, 48, 96), P(-352, 48, 96), P(-352, 48, 160), P(-352, 16, 416), P(-352, 16, 480),
+		P(672, 160, 416), P(640, 160, 416), P(576, 144, 416), P(544, 144, 416, "Bridge"), P(416, 144, 416), P(352, 144, 416),
+		P(320, 144, 416, "Tunnel"), P(256, 144, 416, "Tunnel"), P(128, 112, 416), P(96, 112, 416),
+		P(96, 112, -352), P(32, 112, -352), P(32, 112, -320), P(32, 80, -64), P(32, 80, 224),
+		P(-96, 80, 224), P(-96, 80, -352), P(-160, 80, -352), P(-160, 80, -320), P(-160, 48, -64),
+		P(-160, 48, 96), P(-352, 48, 96), P(-352, 48, 128), P(-352, 16, 384), P(-352, 16, 480),
 		P(-608, 16, 480), P(-608, 16, -480), P(-608, 16, -608), P(TRUCK_END.X, TRUCK_END.Y, TRUCK_END.Z),
 	}),
 	Join(START, { P(672, 160, -224), P(672, 160, -480) }, Descent(-480), { P(-608, 16, -608), P(-608, 16, -736) }),
@@ -159,10 +181,12 @@ local EXTRA_ROADS = {
 	{ Name = "SummitLink", Points = { P(672, 160, -224), P(416, 160, -224), P(416, 160, -160), P(416, 144, -32), P(416, 144, 32), P(352, 144, 32) } },
 	{ Name = "UpperStreet", Points = { P(352, 144, -352), P(352, 144, 416) } },
 	{ Name = "LowStreet", Points = { P(-288, 48, -352), P(-288, 48, 352) }, Lift = 0.15 },
-	{ Name = "StairA", Points = { P(-160, 48, 96), P(-160, 48, 160, "Stair"), P(-160, 80, 288), P(-160, 80, 352), P(-96, 80, 352), P(-96, 80, 224) } },
-	{ Name = "StairB", Points = { P(32, 80, 224), P(32, 80, 288, "Stair"), P(32, 112, 416), P(32, 112, 480), P(96, 112, 480), P(96, 112, 416) } },
-	{ Name = "DockRoadLow", Points = { P(-608, 16, 480), P(-608, 16, 608), P(LOW_DOCK.X, LOW_DOCK.Y, LOW_DOCK.Z) } },
-	{ Name = "DockRoadHigh", Points = { P(672, 160, 416), P(672, 160, 608), P(HIGH_DOCK.X, HIGH_DOCK.Y, HIGH_DOCK.Z) } },
+	{ Name = "StairA", Points = { P(-160, 48, 96), P(-160, 48, 128, "Stair"), P(-160, 80, 256), P(-160, 80, 352), P(-96, 80, 352), P(-96, 80, 224) } },
+	{ Name = "StairB", Points = { P(32, 80, 224), P(32, 80, 256, "Stair"), P(32, 112, 384), P(32, 112, 480), P(96, 112, 480), P(96, 112, 416) } },
+	-- Down to the station's RampFoot (4 below the dock floor, 30 behind it); the piece from there
+	-- to the dock (kind = the station model) is only built when that model is missing.
+	{ Name = "DockRoadLow", Points = { P(-608, 16, 480), P(-608, 16, 608), P(-540, 16, 608), P(-510, 12.05, 608, "CableStationLow"), P(LOW_DOCK.X, LOW_DOCK.Y, LOW_DOCK.Z) } },
+	{ Name = "DockRoadHigh", Points = { P(672, 160, 416), P(672, 160, 608), P(658, 160, 608), P(638, 156.05, 608, "CableStationHigh"), P(HIGH_DOCK.X, HIGH_DOCK.Y, HIGH_DOCK.Z) } },
 	{ Name = "Highway", Points = { P(-480, 16, -416), P(-480, 16, 416) }, Width = 40, Lift = 0.15 },
 	{ Name = "OnRamp", Points = { P(-608, 16, -224), P(-480, 16, -96) }, Lift = 0.1 },
 }
@@ -180,9 +204,9 @@ local NO_BARRIER = {
 
 -- Winches pull a towed wreck up a stair-ramp or ramp: Foot, then the road to Top.
 local WINCHES = {
-	{ Vector3.new(-160, 48, 160), Vector3.new(-160, 80, 288), Vector3.new(-160, 80, 320) },
-	{ Vector3.new(32, 80, 288), Vector3.new(32, 112, 416), Vector3.new(32, 112, 448) },
-	{ Vector3.new(-352, 16, 416), Vector3.new(-352, 48, 160), Vector3.new(-352, 48, 144) },
+	{ Vector3.new(-160, 48, 128), Vector3.new(-160, 80, 256), Vector3.new(-160, 80, 288) },
+	{ Vector3.new(32, 80, 256), Vector3.new(32, 112, 384), Vector3.new(32, 112, 416) },
+	{ Vector3.new(-352, 16, 416), Vector3.new(-352, 16, 384), Vector3.new(-352, 48, 128), Vector3.new(-352, 48, 112) },
 }
 
 -- Cable car path at cabin-floor height, Low dock to High dock, rising over each wall.
@@ -203,7 +227,7 @@ local SPOTS = {
 	CrateSpot = {
 		{ -544, -672 }, { -544, -544 }, { -544, -352 }, { -544, -32 }, { -544, 96 }, { -544, 224 }, { -544, 352 },
 		{ -416, -288 }, { -416, -96 }, { -416, 160 }, { -224, -288 }, { -224, -32 }, { -224, 224 },
-		{ -32, -288 }, { -32, -416 }, { -32, 288 }, { -32, 416 }, { -119, -288 }, { -119, -32 }, { -119, 96 }, { -119, 224 },
+		{ -32, -288 }, { -32, -416 }, { -32, 288 }, { -32, 416 }, { -224, -224 }, { -119, -32 }, { -119, 96 }, { -119, 224 },
 		{ 160, -416 }, { 160, 224 }, { 160, 320 }, { 224, -288 }, { 224, 32 }, { 224, 224 }, { 73, -160 }, { 73, 32 },
 		{ 288, -288 }, { 288, -96 }, { 288, 96 }, { 288, 288 }, { 416, -352 }, { 416, 160 }, { 416, 288 },
 		{ 544, -352 }, { 544, -96 }, { 544, 96 }, { 608, 288 }, { 736, -288 }, { 736, 416 },
@@ -220,9 +244,18 @@ local SPOTS = {
 	DropZone = { { -672, -544 }, { -672, 224 }, { -224, -416 }, { -32, 512 }, { 224, -416 }, { 288, -416 }, { 608, -32 } },
 }
 
-local BUILDINGS = { -- position (x, z) and the way its front faces
-	{ -672, 416, Vector3.xAxis }, { -544, 416, -Vector3.xAxis }, { -224, -96, -Vector3.xAxis }, { -32, 352, -Vector3.xAxis },
-	{ 224, 96, -Vector3.xAxis }, { 288, -160, Vector3.xAxis }, { 608, -288, Vector3.xAxis },
+local BUILDINGS = { -- position (x, z), the way its front faces, Raea's model (else Main's block building)
+	{ -672, 416, Vector3.xAxis, "Shop1" }, { -544, 416, -Vector3.xAxis, "House1" }, { -224, -96, -Vector3.xAxis, "Shop2" },
+	{ -32, 352, -Vector3.xAxis, "House2" }, { 224, 96, -Vector3.xAxis, "Shop3" }, { 288, -160, Vector3.xAxis, "House3" },
+	{ 608, -288, Vector3.xAxis, "Shop4" },
+}
+
+-- Route signs where each way down leaves the summit road, facing the truck coming toward them.
+local ROUTE_SIGNS = {
+	{ "RouteSignSwitchbacks", Vector3.new(648, 160, 56), Vector3.xAxis },
+	{ "RouteSignQuarry", Vector3.new(696, 160, -456), Vector3.zAxis },
+	{ "RouteSignForest", Vector3.new(696, 160, -584), Vector3.zAxis },
+	{ "RouteSignRailCutting", Vector3.new(696, 160, -712), Vector3.zAxis },
 }
 
 ---------------------------------------------------------------------------
@@ -261,17 +294,41 @@ local function Marker(name: string, cframe: CFrame, size: Vector3, parent: Insta
 	})
 end
 
--- A tile: Raea's model when it exists and the piece is a whole cell, else a block of that name.
--- top: the piece's top centre, -Z along the road.
-local function Tile(name: string, top: CFrame, size: Vector3, color: Color3, parent: Instance, whole: boolean)
-	if whole and Assets.Place(name, top, parent) then
-		return
-	end
+-- A block road piece. top: the piece's top centre, -Z along the road.
+local function RoadBlock(name: string, top: CFrame, size: Vector3, color: Color3, parent: Instance)
 	NewPart({ Name = name, Size = size, CFrame = top * CFrame.new(0, -size.Y / 2, 0), Color = color, Parent = parent })
 end
 
--- A solid barrier box from a to b (its bottom line), height up.
-local function BarrierBox(name: string, a: Vector3, b: Vector3, parent: Instance)
+-- Raea's model placed with its Root at root (see Assets.Place), counted for the summary print.
+-- Its visual meshes never collide, so rays skip them too (only its Collider boxes are hit; a
+-- tile's 1.5-tall barrier boxes are under Config.CarHill.StepLimit, so road tiles get HillMap's
+-- invisible 3.5-stud walls on the same lines). nil when the model is missing.
+local placedCounts: { [string]: number } = {}
+local function PlaceTile(name: string, root: CFrame, parent: Instance): Model?
+	local model = Assets.Place(name, root, parent)
+	if not model then
+		return nil
+	end
+	placedCounts[name] = (placedCounts[name] or 0) + 1
+	for _, part in model:GetDescendants() do
+		if part:IsA("BasePart") and not part:GetAttribute("NightThiefHelper") then
+			part.CanQuery = false
+		end
+	end
+	return model
+end
+
+-- Warns (once per model) when a placed model's marker is not where HillMap expects it.
+local function Expect(model: Model, marker: string, want: Vector3)
+	local part = model:FindFirstChild(marker, true)
+	if not (part and part:IsA("BasePart")) or (part.Position - want).Magnitude > 0.5 then
+		warn(string.format("[NightThief] HillMap: %s's %s is not at %s", model.Name, marker, tostring(want)))
+	end
+end
+
+-- A solid barrier box from a to b (its bottom line), height up. hidden: an invisible wall
+-- (beside a tile's own low barrier).
+local function BarrierBox(name: string, a: Vector3, b: Vector3, parent: Instance, hidden: boolean?)
 	local length = (b - a).Magnitude
 	if length < 0.5 then
 		return
@@ -282,9 +339,68 @@ local function BarrierBox(name: string, a: Vector3, b: Vector3, parent: Instance
 		Size = Vector3.new(BARRIER, BARRIER_HEIGHT + 0.5, length),
 		CFrame = CFrame.lookAt(mid, b) * CFrame.new(0, (BARRIER_HEIGHT - 0.5) / 2, 0),
 		Color = palette.White,
+		Transparency = if hidden then 1 else 0,
+		CastShadow = not hidden,
 		CanQuery = false,
 		Parent = parent,
 	})
+end
+
+---------------------------------------------------------------------------
+-- Cells taken by a tile. Kind "Cell" (a one-cell straight, slope, stair or tunnel tile; Rise
+-- its climb toward Root's -Z), "Curve" or "Hairpin" (Path: the arc the route markers follow).
+---------------------------------------------------------------------------
+type Claim = { Kind: string, Root: CFrame, Rise: number, Path: { Vector3 }? }
+local claims: { [string]: Claim } = {}
+
+local function CellKey(p: Vector3): string
+	return string.format("%d,%d", math.floor(p.X / CELL), math.floor(p.Z / CELL))
+end
+
+local function ClaimAt(p: Vector3): Claim?
+	return claims[CellKey(p)]
+end
+
+-- Height of a slope tile's surface d studs in from its entry edge.
+local function Profile(d: number, rise: number): number
+	local m = rise / (CELL - TILE_EASE)
+	if d <= TILE_EASE then
+		return m * d * d / (2 * TILE_EASE)
+	elseif d >= CELL - TILE_EASE then
+		return rise - m * (CELL - d) ^ 2 / (2 * TILE_EASE)
+	end
+	return m * (d - TILE_EASE / 2)
+end
+
+-- at moved onto the road surface: slope tiles ease where the block road is straight.
+local function OnSurface(at: Vector3): Vector3
+	local claim = ClaimAt(at)
+	if not claim or claim.Rise == 0 then
+		return at
+	end
+	local d = math.clamp(CELL / 2 - claim.Root:PointToObjectSpace(at).Z, 0, CELL)
+	return Vector3.new(at.X, claim.Root.Y + Profile(d, claim.Rise), at.Z)
+end
+
+-- The hairpin tile's centreline (Root space: up the left leg, round a radius-32 arc about
+-- (32, -40), back down the right leg), rising HAIRPIN_RISE evenly along it, in world space.
+local function HairpinPath(root: CFrame): { Vector3 }
+	local flat = { Vector3.new(0, 0, CELL / 2), Vector3.new(0, 0, -40) }
+	for k = 1, 11 do
+		local a = math.pi * (1 - k / 12)
+		table.insert(flat, Vector3.new(32 + 32 * math.cos(a), 0, -40 - 32 * math.sin(a)))
+	end
+	table.insert(flat, Vector3.new(CELL, 0, -40))
+	table.insert(flat, Vector3.new(CELL, 0, CELL / 2))
+	local along = { 0 }
+	for i = 2, #flat do
+		along[i] = along[i - 1] + (flat[i] - flat[i - 1]).Magnitude
+	end
+	local out = {}
+	for i, p in flat do
+		out[i] = root * (p + Vector3.new(0, HAIRPIN_RISE * along[i] / along[#flat], 0))
+	end
+	return out
 end
 
 local function Excluded(p: Vector3): boolean
@@ -425,9 +541,9 @@ local function SideBarriers(a: Vector3, b: Vector3, out: Vector3, parent: Instan
 	local n = math.max(1, math.round((b - a).Magnitude / SAMPLE))
 	local runMode, runGround, runStart = nil :: string?, 0, 0
 	local function Close(i: number)
-		if runMode == "Low" then
+		if runMode == "Low" or runMode == "Hidden" then
 			local inset = -out * BARRIER / 2
-			BarrierBox("Barrier", a:Lerp(b, runStart / n) + inset, a:Lerp(b, i / n) + inset, parent)
+			BarrierBox("Barrier", a:Lerp(b, runStart / n) + inset, a:Lerp(b, i / n) + inset, parent, runMode == "Hidden")
 		elseif runMode == "High" then
 			local shift = out * (PROBE - HALF)
 			local p0, p1 = a:Lerp(b, runStart / n) + shift, a:Lerp(b, i / n) + shift
@@ -438,11 +554,12 @@ local function SideBarriers(a: Vector3, b: Vector3, out: Vector3, parent: Instan
 		local p = a:Lerp(b, (i + 0.5) / n)
 		local probe = p + out * (PROBE - HALF)
 		local ground = GroundAt(probe.X, probe.Z)
+		local claim = ClaimAt(p)
 		local mode: string? = nil
-		if Excluded(p) or Excluded(probe) or ground >= NOWHERE then
-			mode = nil
+		if (claim and claim.Kind ~= "Cell") or Excluded(p) or Excluded(probe) or ground >= NOWHERE then
+			mode = nil -- curves and hairpins: their own barriers only (the block line would cross them)
 		elseif p.Y > ground + 1.5 then
-			mode = "Low"
+			mode = if claim then "Hidden" else "Low"
 		elseif ground > p.Y + 3 then
 			mode = "High"
 		end
@@ -455,7 +572,8 @@ local function SideBarriers(a: Vector3, b: Vector3, out: Vector3, parent: Instan
 end
 
 -- A barrier along a shelf edge at height top, broken wherever a road crosses or runs beside it.
--- Whole-cell runs use Raea's tile of that name when it exists.
+-- Each run is as many of Raea's 64-long pieces of that name as fit (when the model exists,
+-- length along the edge, front toward the left of a->b), blocks for the rest at both ends.
 local function EdgeBarrier(name: string, x0: number, z0: number, x1: number, z1: number, top: number, parent: Instance)
 	local a, b = Vector3.new(x0, top, z0), Vector3.new(x1, top, z1)
 	local n = math.max(1, math.round((b - a).Magnitude / SAMPLE))
@@ -466,21 +584,22 @@ local function EdgeBarrier(name: string, x0: number, z0: number, x1: number, z1:
 		end
 		local p0, p1 = a:Lerp(b, start / n), a:Lerp(b, i / n)
 		local length = (p1 - p0).Magnitude
-		local cells = math.round(length / CELL)
-		if cells >= 1 and math.abs(length - cells * CELL) < 0.5 and Assets.Has(name) then
-			local dir = (p1 - p0).Unit
-			for c = 0, cells - 1 do
-				local at = p0 + dir * (c + 0.5) * CELL
-				Assets.Place(name, CFrame.lookAt(at, at + dir), parent)
+		local dir = (p1 - p0).Unit
+		local cells = if Assets.Has(name) then math.floor(length / CELL) else 0
+		local rest = (length - cells * CELL) / 2
+		BarrierBox(name, p0, p0 + dir * rest, parent)
+		for c = 0, cells - 1 do
+			local at = p0 + dir * (rest + (c + 0.5) * CELL)
+			if not PlaceTile(name, CFrame.fromMatrix(at, dir, Vector3.yAxis), parent) then
+				BarrierBox(name, at - dir * CELL / 2, at + dir * CELL / 2, parent)
 			end
-		else
-			BarrierBox(name, p0, p1, parent)
 		end
+		BarrierBox(name, p1 - dir * rest, p1, parent)
 		start = nil
 	end
 	for i = 0, n - 1 do
 		local p = a:Lerp(b, (i + 0.5) / n)
-		local open = Excluded(p) or NearRoad(p.X, p.Z)
+		local open = ClaimAt(p) ~= nil or Excluded(p) or NearRoad(p.X, p.Z)
 		if open then
 			Close(i)
 		elseif not start then
@@ -495,6 +614,8 @@ end
 ---------------------------------------------------------------------------
 local carves: { { CFrame: CFrame, Size: Vector3 } } = {}
 local supports: { { CFrame: CFrame, Size: Vector3 } } = {}
+-- Air cleared after the supports. Cylinder: a disc about the CFrame's Y (Size: height, diameter).
+local lateCarves: { { CFrame: CFrame, Size: Vector3, Cylinder: boolean? } } = {}
 
 local function TileName(kind: string?, grade: number): string
 	if kind == "Bridge" then
@@ -528,7 +649,47 @@ local function CellCuts(a: Vector3, b: Vector3): { number }
 	return cuts
 end
 
-local function BridgeRails(s: Segment, right: Vector3, parent: Instance, gapFolder: Instance)
+-- How many segments and pads touch each cell: a tile only goes where it is the only road.
+local cellUse: { [string]: number } = {}
+for _, s in segments do
+	local seen = {}
+	local cuts = CellCuts(s.A, s.B)
+	for i = 1, #cuts - 1 do
+		local p0, p1 = s.A:Lerp(s.B, cuts[i]), s.A:Lerp(s.B, cuts[i + 1])
+		local key = CellKey((p0 + p1) / 2)
+		if (p1 - p0).Magnitude > 0.05 and not seen[key] then
+			seen[key] = true
+			cellUse[key] = (cellUse[key] or 0) + 1
+		end
+	end
+end
+for _, pad in pads do
+	local key = CellKey(pad.At)
+	cellUse[key] = (cellUse[key] or 0) + 1
+end
+
+-- Raea's one-cell tile for a whole piece of s that climbs rise (nil: keep the block).
+local function CellTile(s: Segment, rise: number, raisedOrCut: boolean): string?
+	if s.Width ~= HillLayout.ROAD_WIDTH then
+		return nil
+	end
+	local flat, rise8, rise16 = rise < 0.01, math.abs(rise - 8) < 0.01, math.abs(rise - 16) < 0.01
+	if s.Kind == "Tunnel" then
+		return if flat then "RoadTunnel" elseif rise16 then "RoadSlopeSteep" else nil
+	elseif s.Kind == "Stair" then
+		return if rise16 then "StairRamp" else nil
+	elseif s.Kind == nil then
+		return if rise8 then "RoadSlopeGentle" elseif rise16 then "RoadSlopeSteep" elseif flat and raisedOrCut then "RoadStraight" else nil
+	end
+	return nil
+end
+
+-- Kinds that name a cable station model: that piece is the station's own ramp when it exists.
+local STATIONS = { CableStationLow = true, CableStationHigh = true }
+
+-- Rails with the cart-drop gap, the gap marker and trestles; over Raea's RoadBridge (tile) only
+-- the rails, as invisible walls (its railings are low) with the same gap as its own.
+local function BridgeRails(s: Segment, right: Vector3, parent: Instance, gapFolder: Instance, tile: boolean)
 	local up = Vector3.new(0, s.Lift, 0)
 	local run = Flat(s.B - s.A).Magnitude
 	-- Gap on the downstream (+Z) side over the middle of the ravine.
@@ -540,13 +701,18 @@ local function BridgeRails(s: Segment, right: Vector3, parent: Instance, gapFold
 		local inset = right * side * (HALF - BARRIER / 2)
 		local a, b = s.A + up + inset, s.B + up + inset
 		if side == gapSide then
-			BarrierBox("BridgeRail", a, a:Lerp(b, g0), parent)
-			BarrierBox("BridgeRail", a:Lerp(b, g1), b, parent)
-			local at = a:Lerp(b, tMid)
-			Marker("Gap1", CFrame.lookAt(at, b) * CFrame.new(0, 2, 0), Vector3.new(BARRIER, 4, 12), gapFolder)
+			BarrierBox("BridgeRail", a, a:Lerp(b, g0), parent, tile)
+			BarrierBox("BridgeRail", a:Lerp(b, g1), b, parent, tile)
+			if not tile then
+				local at = a:Lerp(b, tMid)
+				Marker("Gap1", CFrame.lookAt(at, b) * CFrame.new(0, 2, 0), Vector3.new(BARRIER, 4, 12), gapFolder)
+			end
 		else
-			BarrierBox("BridgeRail", a, b, parent)
+			BarrierBox("BridgeRail", a, b, parent, tile)
 		end
+	end
+	if tile then
+		return
 	end
 	-- Trestles under the deck edges, standing on the ravine floor.
 	for _, x in { RAVINE.X0 + 16, RAVINE.X1 - 16 } do
@@ -578,17 +744,65 @@ local function BuildSegment(s: Segment, roads: Instance, barriers: Instance, gap
 	local grade = math.abs(s.B.Y - s.A.Y) / run
 	local color = if s.Kind == "Bridge" then WOOD else palette.Road
 
+	-- The bridge: one RoadBridge over the whole flat 2-cell span, entered from the end that puts
+	-- its right railing (the cart-drop gap) downstream (+Z).
+	local bridgeTile: Model? = nil
+	if s.Kind == "Bridge" and math.abs(s.B.Y - s.A.Y) < 0.01 and math.abs(run - 2 * CELL) < 0.5 then
+		local look = if right.Z > 0 then flatDir else -flatDir
+		local entry = if right.Z > 0 then s.A else s.B
+		local at = entry + look * CELL / 2 + up
+		local root = CFrame.lookAt(at, at + look)
+		bridgeTile = PlaceTile("RoadBridge", root, roads)
+		if bridgeTile then
+			Expect(bridgeTile, "RoadOut", root * Vector3.new(0, 0, -3 * CELL / 2))
+			local gap = bridgeTile:FindFirstChild("CartFallGap")
+			if gap and gap:IsA("BasePart") then
+				Marker("Gap1", gap.CFrame, gap.Size, gapFolder)
+			else
+				warn("[NightThief] HillMap: RoadBridge has no CartFallGap marker")
+			end
+		end
+	end
+	local noRoad = bridgeTile ~= nil or (s.Kind ~= nil and STATIONS[s.Kind] == true and Assets.Has(s.Kind))
+
+	local tiles, slopeTiles, tunnelTile = 0, 0, false
 	local cuts = CellCuts(s.A, s.B)
 	for i = 1, #cuts - 1 do
 		local p0, p1 = s.A:Lerp(s.B, cuts[i]), s.A:Lerp(s.B, cuts[i + 1])
 		local length = (p1 - p0).Magnitude
-		if length > 0.05 then
-			local top = (p0 + p1) / 2 + up
+		local mid = (p0 + p1) / 2
+		if length > 0.05 and not noRoad and not ClaimAt(mid) then
 			local whole = math.abs((cuts[i + 1] - cuts[i]) * run - CELL) < 0.5
-			Tile(TileName(s.Kind, grade), CFrame.lookAt(top, top + dir), Vector3.new(s.Width, ROAD_THICKNESS, length), color, roads, whole)
+			local rise = math.abs(p1.Y - p0.Y)
+			local name = if whole and cellUse[CellKey(mid)] == 1 then CellTile(s, rise, NeedsGround(p0, p1)) else nil
+			local model: Model? = nil
+			if name then
+				local low = if p1.Y < p0.Y then p1 else p0
+				local high = if p1.Y < p0.Y then p0 else p1
+				local at = Vector3.new(mid.X, low.Y + s.Lift, mid.Z)
+				local root = CFrame.lookAt(at, at + Flat(high - low).Unit)
+				model = PlaceTile(name, root, roads)
+				if model then
+					Expect(model, "RoadOut", root * Vector3.new(0, rise, -CELL / 2))
+					claims[CellKey(mid)] = { Kind = "Cell", Root = root, Rise = rise }
+					tiles += 1
+					tunnelTile = tunnelTile or name == "RoadTunnel"
+					if rise > 0 and s.Ops then
+						-- The eased surface dips up to EASE_DIP under the straight line: clear a slab
+						-- to SupportGap under that (the skirt hides it), and lower the support fill.
+						slopeTiles += 1
+						local bottom = s.Lift - EASE_DIP - H.SupportGap
+						table.insert(carves, { CFrame = CFrame.lookAt(mid, p1) * CFrame.new(0, (bottom + s.Lift + 2) / 2, 0), Size = Vector3.new(HillLayout.ROAD_WIDTH, s.Lift + 2 - bottom, length) })
+					end
+				end
+			end
+			if not model then
+				local top = mid + up
+				RoadBlock(TileName(s.Kind, grade), CFrame.lookAt(top, top + dir), Vector3.new(s.Width, ROAD_THICKNESS, length), color, roads)
+			end
 		end
 	end
-	if s.Kind == "Stair" then -- white step lines every 8 studs
+	if s.Kind == "Stair" and tiles == 0 then -- white step lines every 8 studs on the block ramp
 		local length = (s.B - s.A).Magnitude
 		for d = 4, length - 4, 8 do
 			local at = s.A + dir * d + up
@@ -615,15 +829,25 @@ local function BuildSegment(s: Segment, roads: Instance, barriers: Instance, gap
 		table.insert(carves, { CFrame = frame * CFrame.new(0, s.Lift + h / 2, 0), Size = Vector3.new(width, h, length) })
 		if s.Kind ~= "Bridge" then
 			local depth = H.SupportDepth
-			table.insert(supports, { CFrame = frame * CFrame.new(0, s.Lift - H.SupportGap - depth / 2, 0), Size = Vector3.new(CELL, depth, length) })
+			local dip = if slopeTiles > 0 then EASE_DIP else 0
+			table.insert(supports, { CFrame = frame * CFrame.new(0, s.Lift - dip - H.SupportGap - depth / 2, 0), Size = Vector3.new(CELL, depth, length) })
 		end
 	end
 
 	if s.Kind == "Bridge" then
-		BridgeRails(s, right, barriers, gapFolder)
+		BridgeRails(s, right, barriers, gapFolder, bridgeTile ~= nil)
 	elseif s.Kind == "Tunnel" then
-		TunnelPortal(s.A + up, dir, roads)
-		TunnelPortal(s.B + up, -dir, roads)
+		-- Portals only where the bore meets open ground (a tunnel can be several segments), and
+		-- none on a segment where Raea's RoadTunnel brings its own.
+		if not tunnelTile then
+			local before, after = s.A - flatDir * 2, s.B + flatDir * 2
+			if GroundAt(before.X, before.Z) ~= OUTCROP.Top then
+				TunnelPortal(s.A + up, dir, roads)
+			end
+			if GroundAt(after.X, after.Z) ~= OUTCROP.Top then
+				TunnelPortal(s.B + up, -dir, roads)
+			end
+		end
 	elseif s.Ops then
 		local a, b = s.A:Lerp(s.B, s.TrimA / run) + up, s.A:Lerp(s.B, 1 - s.TrimB / run) + up
 		for _, side in { -1, 1 } do
@@ -633,11 +857,74 @@ local function BuildSegment(s: Segment, roads: Instance, barriers: Instance, gap
 	end
 end
 
+-- Corner tiles, before the segments so their pieces in these cells are skipped: the two
+-- hairpins, then every raised 90-degree corner that is the only road in its cell.
+-- Invisible 3.5-stud walls on both barrier lines (13 either side of the centreline) of a curved
+-- tile: its own barrier boxes are 1.5 tall, under the cars' StepLimit.
+local function PathWalls(path: { Vector3 }, parent: Instance)
+	local function Right(i: number): Vector3
+		local a, b = path[math.max(i - 1, 1)], path[math.min(i + 1, #path)]
+		return Flat(b - a).Unit:Cross(Vector3.yAxis) * (HALF - BARRIER / 2)
+	end
+	for _, side in { -1, 1 } do
+		for i = 1, #path - 1 do
+			BarrierBox("Barrier", path[i] + Right(i) * side, path[i + 1] + Right(i + 1) * side, parent, true)
+		end
+	end
+end
+
+local function BuildCornerTiles(roads: Instance, barriers: Instance)
+	local lift = Vector3.new(0, LIFT, 0)
+	for _, at in HAIRPIN_TILES do
+		local root = CFrame.lookAt(at + lift, at + lift - Vector3.zAxis)
+		local model = PlaceTile("RoadHairpin", root, roads)
+		if model then
+			Expect(model, "RoadOut", root * Vector3.new(CELL, HAIRPIN_RISE, CELL / 2))
+			local claim: Claim = { Kind = "Hairpin", Root = root, Rise = 0, Path = HairpinPath(root) }
+			for _, offset in { Vector3.zero, Vector3.new(CELL, 0, 0), Vector3.new(0, 0, -CELL), Vector3.new(CELL, 0, -CELL) } do
+				claims[CellKey(root * offset)] = claim
+			end
+			PathWalls(claim.Path :: { Vector3 }, barriers)
+			-- The island between the legs: closed where it meets the high leg's terrace.
+			BarrierBox("Barrier", root * Vector3.new(HALF - 1, HAIRPIN_RISE, CELL / 2), root * Vector3.new(CELL - HALF + 1, HAIRPIN_RISE, CELL / 2), barriers, true)
+			-- After the supports (laid for the block geometry), SupportGap under the surface: the
+			-- low leg's raised half whole; on the high leg's (cut) side only inside the outer
+			-- barrier (the arc's radius-46 disc and the straight leg), so no pit opens outside it.
+			local h, gap = H.CarveHeight, H.SupportGap
+			table.insert(lateCarves, { CFrame = root * CFrame.new(0, h / 2 - gap, -CELL / 2), Size = Vector3.new(CELL, h, 2 * CELL) })
+			table.insert(lateCarves, { CFrame = root * CFrame.new(32, h / 2 + HAIRPIN_RISE / 2 - gap, -40), Size = Vector3.new(h, 2 * (HALF + 32), 2 * (HALF + 32)), Cylinder = true })
+			table.insert(lateCarves, { CFrame = root * CFrame.new(CELL, h / 2 + HAIRPIN_RISE * 0.7 - gap, -4), Size = Vector3.new(2 * HALF, h, 72) })
+		end
+	end
+	for _, pad in pads do
+		local a, b = pad.In, pad.Out
+		if a and b and pad.Ops and not pad.Hairpin and math.abs(a:Dot(b)) < 0.01 and cellUse[CellKey(pad.At)] == 3 and not ClaimAt(pad.At) then
+			-- RoadCurve90 turns right; a left turn is the same tile entered from the way out.
+			local look = if a:Cross(Vector3.yAxis):Dot(b) > 0 then a else -b
+			local at = pad.At + Vector3.new(0, pad.Lift, 0)
+			local root = CFrame.lookAt(at, at + look)
+			local model = PlaceTile("RoadCurve90", root, roads)
+			if model then
+				Expect(model, "RoadOut", root * Vector3.new(CELL / 2, 0, 0))
+				local path = {} -- the centreline: radius 32 about Root-space (32, 0, 32)
+				for k = 0, 6 do
+					local angle = k * math.pi / 12
+					path[k + 1] = root * Vector3.new(32 - 32 * math.cos(angle), 0, 32 - 32 * math.sin(angle))
+				end
+				claims[CellKey(pad.At)] = { Kind = "Curve", Root = root, Rise = 0, Path = path }
+				PathWalls(path, barriers)
+			end
+		end
+	end
+end
+
 local function BuildPad(pad: Pad, roads: Instance, barriers: Instance)
-	local top = pad.At + Vector3.new(0, pad.Lift + 0.03, 0) -- a hair above the roads it joins
-	local facing = if pad.Out then CFrame.lookAt(top, top + pad.Out) else CFrame.new(top)
-	local name = if pad.Hairpin then "RoadHairpin" elseif pad.In then "RoadCorner" else "RoadJunction"
-	Tile(name, facing, Vector3.new(HillLayout.ROAD_WIDTH, ROAD_THICKNESS, HillLayout.ROAD_WIDTH), palette.Road, roads, false)
+	if not ClaimAt(pad.At) then
+		local top = pad.At + Vector3.new(0, pad.Lift + 0.03, 0) -- a hair above the roads it joins
+		local facing = if pad.Out then CFrame.lookAt(top, top + pad.Out) else CFrame.new(top)
+		local name = if pad.Hairpin then "RoadHairpin" elseif pad.In then "RoadCorner" else "RoadJunction"
+		RoadBlock(name, facing, Vector3.new(HillLayout.ROAD_WIDTH, ROAD_THICKNESS, HillLayout.ROAD_WIDTH), palette.Road, roads)
+	end
 	if not pad.Ops then
 		return
 	end
@@ -676,8 +963,14 @@ local function Resample(points: { Vector3 }, spacing: number): { { At: Vector3, 
 end
 
 -- Numbered markers prefix1..N along a polyline, each facing the way to the next.
-local function PathMarkers(prefix: string, points: { Vector3 }, spacing: number, parent: Instance, tag: ((at: Vector3, piece: number, part: BasePart) -> ())?)
+-- onRoad: each point moved onto the road surface (OnSurface).
+local function PathMarkers(prefix: string, points: { Vector3 }, spacing: number, parent: Instance, onRoad: boolean, tag: ((at: Vector3, piece: number, part: BasePart) -> ())?)
 	local list = Resample(points, spacing)
+	if onRoad then
+		for _, item in list do
+			item.At = OnSurface(item.At)
+		end
+	end
 	for i, item in list do
 		local nextAt = if i < #list then list[i + 1].At else item.At + (item.At - list[i - 1].At)
 		local part = Marker(prefix .. i, CFrame.lookAt(item.At, nextAt), SPOT_SIZE, parent)
@@ -686,6 +979,33 @@ local function PathMarkers(prefix: string, points: { Vector3 }, spacing: number,
 		end
 	end
 	return list
+end
+
+-- A route as the truck drives it: through a curve or hairpin tile it follows the tile's arc
+-- instead of the block road's square corners. kinds[i]: the kind of the piece from point i.
+local function Driven(points: { Vector3 }, kinds: { string? }): ({ Vector3 }, { string? })
+	local out: { Vector3 }, outKinds: { string? } = {}, {}
+	local current: Claim? = nil
+	for i, p in points do
+		local claim = ClaimAt(p)
+		local path = claim and claim.Path
+		if claim and path then
+			if claim ~= current then
+				local last = out[#out]
+				local reverse = last ~= nil and (last - path[#path]).Magnitude < (last - path[1]).Magnitude
+				for k = 1, #path do
+					table.insert(out, path[if reverse then #path + 1 - k else k])
+					outKinds[#out] = nil
+				end
+				current = claim
+			end
+		else
+			current = nil
+			table.insert(out, p)
+			outKinds[#out] = kinds[i]
+		end
+	end
+	return out, outKinds
 end
 
 ---------------------------------------------------------------------------
@@ -710,6 +1030,24 @@ local function Windmill(parent: Instance)
 	end
 end
 
+-- Blinks a lamp's lit twin (hidden at Transparency 1, real value in ShowTransparency): one
+-- property change a beat, so it replicates cheaply.
+local function BlinkLamp(lamp: Instance?)
+	if not (lamp and lamp:IsA("BasePart")) then
+		return
+	end
+	local shown = lamp:GetAttribute("ShowTransparency")
+	local lit = if type(shown) == "number" then shown else 0
+	task.spawn(function()
+		local on = false
+		while lamp.Parent do
+			on = not on
+			lamp.Transparency = if on then lit else 1
+			task.wait(H.MastBlinkSeconds)
+		end
+	end)
+end
+
 local function RadioMast(parent: Instance)
 	local base = MAST
 	NewPart({ Name = "MastHut", Size = Vector3.new(10, 8, 10), Position = base + Vector3.new(0, 4, 0), Color = palette.Blue, Parent = parent })
@@ -732,6 +1070,7 @@ function HillMap.Build(world: Instance, kit): { [string]: number }
 	local props = NewFolder("Props", hill)
 	local gapFolder = NewFolder("CartFallGap", hill)
 
+	BuildCornerTiles(roads, barriers)
 	for _, s in segments do
 		BuildSegment(s, roads, barriers, gapFolder)
 	end
@@ -743,9 +1082,13 @@ function HillMap.Build(world: Instance, kit): { [string]: number }
 	for i = 1, #SHELVES - 1 do
 		local upper = SHELVES[i + 1]
 		local w = SHELVES[i].X1
-		local name = if table.find(HillLayout.GARAGE_SHELVES, i + 1) then "TerraceWall" else "Barrier"
+		-- The garage terraces' lips: Raea's TerraceBarrier (front toward the shelf, its back 1.95
+		-- behind Root, so Root 2 in from the lip), the other shelves plain blocks.
+		local garage = table.find(HillLayout.GARAGE_SHELVES, i + 1) ~= nil
+		local name = if garage then "TerraceBarrier" else "Barrier"
+		local x = w + (if garage then 2 else BARRIER / 2)
 		local zEnd = if w == RAVINE.X0 then RAVINE.Z0 else STREAM_Z0
-		EdgeBarrier(name, w + BARRIER / 2, -EXTENT, w + BARRIER / 2, zEnd, upper.Top, barriers)
+		EdgeBarrier(name, x, -EXTENT, x, zEnd, upper.Top, barriers)
 	end
 	EdgeBarrier("Barrier", RAVINE.X0 - BARRIER / 2, RAVINE.Z0, RAVINE.X0 - BARRIER / 2, STREAM_Z0, SHELVES[5].Top, barriers)
 	EdgeBarrier("Barrier", RAVINE.X1 + BARRIER / 2, RAVINE.Z0, RAVINE.X1 + BARRIER / 2, EXTENT, SHELVES[6].Top, barriers)
@@ -785,16 +1128,43 @@ function HillMap.Build(world: Instance, kit): { [string]: number }
 		}, "WedgePart")
 	end
 
-	-- Summit depot, windmill, radio mast; cable car docks.
+	-- Summit depot, windmill, radio mast; cable car docks; route signs.
 	local depot = NewFolder("Depot", hill)
-	NewPart({ Name = "DepotYard", Size = Vector3.new(CELL, 0.4, CELL), Position = DEPOT + Vector3.new(0, 0.2, 0), Color = palette.Floor, Parent = props })
-	NewPart({ Name = "DepotShed", Size = Vector3.new(20, 14, 30), Position = DEPOT + Vector3.new(16, 7, 64), Color = palette.Orange, Parent = props })
-	Marker("TruckStart", CFrame.lookAt(DEPOT + Vector3.new(0, LIFT, 0), DEPOT + Vector3.new(-1, LIFT, 0)), SPOT_SIZE, depot)
+	local truckStart = Marker("TruckStart", CFrame.lookAt(DEPOT + Vector3.new(0, LIFT, 0), DEPOT + Vector3.new(-1, LIFT, 0)), SPOT_SIZE, depot)
 	Marker("TruckEnd", CFrame.lookAt(TRUCK_END + Vector3.new(0, LIFT, 0), TRUCK_END + Vector3.new(0, LIFT, -1)), SPOT_SIZE, depot)
-	Windmill(props)
-	RadioMast(props)
-	for _, at in { LOW_DOCK, HIGH_DOCK } do
-		NewPart({ Name = "CableDock", Size = Vector3.new(40, 0.4, 40), Position = at + Vector3.new(0, LIFT + 0.05 - 0.2, 0), Color = palette.Floor, Parent = props })
+	-- Raea's DepotGate (static, door shut; Truck.server works its RollerDoor and lamps): its own
+	-- TruckStart marker 15 in front of Root, on Hill.Depot.TruckStart. Behind it the carts of a
+	-- long train wait in a bore into the rim (BuildTerrain). Else the old block yard and shed.
+	local gate = PlaceTile("DepotGate", truckStart.CFrame * CFrame.new(0, 0, 15), depot)
+	if gate then
+		Expect(gate, "TruckStart", truckStart.Position)
+		NewPart({ Name = "DepotYard", Size = Vector3.new(CELL / 2, 0.4, CELL), Position = DEPOT + Vector3.new(-CELL / 4, 0.2, 0), Color = palette.Floor, Parent = props })
+	else
+		NewPart({ Name = "DepotYard", Size = Vector3.new(CELL, 0.4, CELL), Position = DEPOT + Vector3.new(0, 0.2, 0), Color = palette.Floor, Parent = props })
+		NewPart({ Name = "DepotShed", Size = Vector3.new(20, 14, 30), Position = DEPOT + Vector3.new(16, 7, 64), Color = palette.Orange, Parent = props })
+	end
+	if not PlaceTile("Windmill", CFrame.lookAt(WINDMILL, WINDMILL - Vector3.xAxis), props) then -- sails face downhill
+		Windmill(props)
+	end
+	local mast = PlaceTile("RadioMast", CFrame.lookAt(MAST, MAST - Vector3.xAxis), props)
+	if mast then
+		BlinkLamp(mast:FindFirstChild("MastLamp_On", true))
+	else
+		RadioMast(props)
+	end
+	-- The station models (HillRides) bring their own deck and entry ramp.
+	for name, at in { CableStationLow = LOW_DOCK, CableStationHigh = HIGH_DOCK } do
+		if not Assets.Has(name) then
+			NewPart({ Name = "CableDock", Size = Vector3.new(40, 0.4, 40), Position = at + Vector3.new(0, LIFT + 0.05 - 0.2, 0), Color = palette.Floor, Parent = props })
+		end
+	end
+	for _, sign in ROUTE_SIGNS do
+		local name, at, facing = sign[1] :: string, sign[2] :: Vector3, sign[3] :: Vector3
+		local cf = CFrame.lookAt(at, at + facing)
+		if not PlaceTile(name, cf, props) then
+			NewPart({ Name = name, Size = Vector3.new(0.6, 9, 0.6), CFrame = cf * CFrame.new(0, 4.5, 0), Color = palette.White, Parent = props })
+			NewPart({ Name = name, Size = Vector3.new(5, 4, 0.4), CFrame = cf * CFrame.new(0, 8, -0.5), Color = palette.Green, CanCollide = false, Parent = props })
+		end
 	end
 
 	-- Highway paint: drag strip start and finish lines.
@@ -806,13 +1176,15 @@ function HillMap.Build(world: Instance, kit): { [string]: number }
 	local routes = NewFolder("Routes", hill)
 	for index, route in ROUTES do
 		local folder = NewFolder("Route" .. index, routes)
-		local points = {}
+		local points: { Vector3 }, kinds: { string? } = {}, {}
 		for i, point in route do
 			points[i] = point.At + Vector3.new(0, LIFT, 0)
+			kinds[i] = point.Kind
 		end
+		points, kinds = Driven(points, kinds)
 		local hairpins = hairpinsByRoute[index]
-		PathMarkers("P", points, ROUTE_SPACING, folder, function(at, piece, part)
-			local kind = route[piece].Kind
+		PathMarkers("P", points, ROUTE_SPACING, folder, true, function(at, piece, part)
+			local kind = kinds[piece]
 			local slow = kind == "Bridge" or kind == "Tunnel"
 			for _, corner in hairpins do
 				if (at - corner - Vector3.new(0, LIFT, 0)).Magnitude <= SLOW_RADIUS then
@@ -827,17 +1199,17 @@ function HillMap.Build(world: Instance, kit): { [string]: number }
 			end
 		end)
 	end
-	PathMarkers("R", RIVER_PATH, RIVER_SPACING, NewFolder("River", hill))
+	PathMarkers("R", RIVER_PATH, RIVER_SPACING, NewFolder("River", hill), false)
 	local winches = NewFolder("Winches", hill)
 	for index, path in WINCHES do
 		local folder = NewFolder("Winch" .. index, winches)
 		local points = {}
 		for i, at in path do
-			points[i] = at + Vector3.new(0, LIFT, 0)
+			points[i] = OnSurface(at + Vector3.new(0, LIFT, 0))
 		end
 		Marker("Foot", CFrame.lookAt(points[1], points[2]), SPOT_SIZE, folder)
 		Marker("Top", CFrame.lookAt(points[#points], points[#points] + (points[#points] - points[#points - 1])), SPOT_SIZE, folder)
-		PathMarkers("P", points, ROUTE_SPACING, folder)
+		PathMarkers("P", points, ROUTE_SPACING, folder, true)
 	end
 	local cable = NewFolder("CableCar", hill)
 	local cablePoints = table.clone(CABLE)
@@ -846,7 +1218,7 @@ function HillMap.Build(world: Instance, kit): { [string]: number }
 	local dir = Flat(HIGH_DOCK - LOW_DOCK).Unit
 	Marker("Low", CFrame.lookAt(cablePoints[1], cablePoints[1] + dir), SPOT_SIZE, cable)
 	Marker("High", CFrame.lookAt(cablePoints[#cablePoints], cablePoints[#cablePoints] + dir), SPOT_SIZE, cable)
-	PathMarkers("P", cablePoints, ROUTE_SPACING, cable)
+	PathMarkers("P", cablePoints, ROUTE_SPACING, cable, false)
 
 	-- Town: loot markers spread over the hill, then a few buildings and trees.
 	local town = Instance.new("Folder")
@@ -865,7 +1237,10 @@ function HillMap.Build(world: Instance, kit): { [string]: number }
 	local dressing = NewFolder("Dressing", town)
 	local ok, err = pcall(function()
 		for _, b in BUILDINGS do
-			kit.Building(Vector3.new(b[1], GroundAt(b[1], b[2]), b[2]), b[3], dressing)
+			local at = Vector3.new(b[1], GroundAt(b[1], b[2]), b[2])
+			if not PlaceTile(b[4], CFrame.lookAt(at, at + b[3]), dressing) then
+				kit.Building(at, b[3], dressing)
+			end
 		end
 		local k = 0
 		for _, x in { -288, -160, -32, 96, 224, 352, 544 } do -- the Forest track
@@ -885,6 +1260,12 @@ function HillMap.Build(world: Instance, kit): { [string]: number }
 
 	hill.Parent = world
 	town.Parent = world
+	local summary = {}
+	for name, n in placedCounts do
+		table.insert(summary, name .. " " .. n)
+	end
+	table.sort(summary)
+	print("[NightThief] HillMap models placed: " .. (if #summary > 0 then table.concat(summary, ", ") else "none (all blocks)"))
 	return counts
 end
 
@@ -967,6 +1348,16 @@ function HillMap.BuildTerrain()
 	for _, box in supports do
 		terrain:FillBlock(box.CFrame, box.Size, Enum.Material.Ground)
 	end
+	for _, box in lateCarves do
+		if box.Cylinder then
+			terrain:FillCylinder(box.CFrame, box.Size.X, box.Size.Y / 2, AIR)
+		else
+			terrain:FillBlock(box.CFrame, box.Size, AIR)
+		end
+	end
+	-- Room for a long train behind the depot gate: a bore from the gate's back into the rim.
+	local boreStart = DEPOT.X + 28
+	terrain:FillBlock(CFrame.new(boreStart + DEPOT_BORE_LENGTH / 2, DEPOT.Y + 8, DEPOT.Z), Vector3.new(DEPOT_BORE_LENGTH, 16, 30), AIR)
 	print(string.format("[NightThief] Hill terrain built in %.1f s", os.clock() - started))
 end
 

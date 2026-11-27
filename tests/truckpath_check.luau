@@ -89,6 +89,16 @@ local geo = { TruckLength = 16, CartLength = 9, CartGap = 3 }
 local d0 = 500
 assert(TruckPath.CartDistance(d0, 1, geo) == d0 - 12.5 - 3, "slot 1 offset")
 assert(TruckPath.CartDistance(d0, 1, geo) - TruckPath.CartDistance(d0, 2, geo) == 12, "slot spacing")
+-- Truck art (Truck.client's TruckPose): TowBar on cart 1's hitch point, which sits
+-- TruckLength / 2 + CartGap / 2 behind the truck; the rear bumper must stay clear of cart 1's body.
+-- { Config length, TowBar Z, rear bumper Z } from Raea's round 4 TruckPickup / TruckBox / TruckRoadTrain.
+for _, art in { { 14, 3.6, 3.5 }, { 18, 4.0, 4.2 }, { 22, 4.0, 5.06 } } do
+	local g = { TruckLength = art[1], CartLength = 9, CartGap = 3 }
+	local hitch = TruckPath.CartDistance(d0, 1, g) + g.CartLength / 2 + g.CartGap / 2 -- HITCH is CartLength/2 + CartGap/2 ahead
+	assert(math.abs(hitch - (d0 - g.TruckLength / 2 - g.CartGap / 2)) < 1e-9, "hitch point off")
+	local bumper = hitch + art[2] - art[3] -- Root (rear axle) = hitch + TowBar Z
+	assert(bumper - (TruckPath.CartDistance(d0, 1, g) + g.CartLength / 2) > 0.3, "truck " .. art[1] .. " overlaps cart 1")
+end
 local centre, look = TruckPath.Frame(path, 900, 9)
 assert(Gap(centre, (TruckPath.At(path, 900))) < 1, "frame centre off the path")
 assert(math.abs(math.sqrt(look.X ^ 2 + look.Y ^ 2 + look.Z ^ 2) - 1) < 1e-6, "frame heading not unit")

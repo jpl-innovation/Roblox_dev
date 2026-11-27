@@ -5,8 +5,13 @@
 -- never sends anything: ramming is decided on the server.
 --
 -- Art via Assets (block fallbacks otherwise): TruckPickup / TruckBox / TruckRoadTrain (the
--- tier's Model attribute), CrateCart (HitchGlow_On shown while attached, Hitch, CratePad),
--- CartCrate (Tint parts take the rarity colour). Bodies collide with your own car locally.
+-- tier's Model attribute; "<Model>_LOD" past Config.Truck.LodDistance from the camera), CrateCart
+-- (HitchGlow_On shown while attached, Hitch, CratePad, PaintSchemes picked by slot as on the
+-- server), CartCrate (Tint parts take the rarity colour). Bodies collide with your own car locally.
+-- Art trucks sit with their TowBar marker on the first cart's hitch point and their axles on the
+-- path; Wheel* parts (and hubs that follow them) spin by distance over radius, front wheels steer
+-- (SteerAxis). Lamps (every TickSeconds): Headlight*_On and cart TailLamp_On at night (the
+-- Config.Headlight hours), BrakeLight*_On while the truck slows, Beacon_On blinking.
 -- Also: a chevron trail on the road over the truck's next Config.Truck.TrailSeconds, the truck's
 -- root tagged "TrackedTarget" for Markers.client, and on the first easy truck this session a
 -- "RAM HERE" arrow over the last cart's hitch.
@@ -14,6 +19,8 @@ local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+
+local Lighting = game:GetService("Lighting")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
@@ -35,12 +42,24 @@ local BOX_HEIGHT = T.CartHeight + WHEEL_HEIGHT
 local HITCH = Vector3.new(0, 1.2, -(T.CartLength / 2 + T.CartGap / 2))
 local HIDDEN = CFrame.new(0, -5000, 0) -- chevrons past the end of the route
 local UP = Vector3.new(0, 0.25, 0) -- chevrons sit just above the road
+local TAU = 2 * math.pi
+local BRAKE_LOOK = 0.5 -- seconds back the brake lights compare the truck's speed with
 
 local holder = Instance.new("Folder")
 holder.Name = "NightThiefTruckView"
 holder.Parent = workspace
 
-type Piece = { Model: Instance, Parts: { BasePart }, Offsets: { CFrame } }
+type Wheel = { Pivot: CFrame, Local: CFrame, Axis: Vector3, SteerAxis: Vector3, SteerMax: number, Radius: number }
+type Lamp = { Part: BasePart, Shown: number, Kind: string }
+type Piece = {
+	Model: Instance,
+	Parts: { BasePart },
+	Offsets: { CFrame },
+	Wheels: { [number]: Wheel }, -- by index in Parts
+	Lamps: { Lamp },
+	Tow: number?, -- TowBar marker's Z (behind the Root, which is the rear axle)
+	Base: number, -- wheelbase: the front axle is this far ahead of the Root
+}
 type CartView = {
 	Folder: Instance,
 	Slot: number,
@@ -57,6 +76,11 @@ type View = {
 	Scale: number,
 	Geometry: TruckPath.Geometry,
 	Truck: Piece,
+	ModelName: string,
+	LodName: string?, -- nil without _LOD art
+	UsingLod: boolean,
+	NextTick: number,
+	LastPos: Vector3,
 	Carts: { CartView },
 	Chevrons: { BasePart },
 	Arrow: BillboardGui?,
@@ -101,18 +125,66 @@ local function Block(name: string, size: Vector3, cframe: CFrame, color: Color3,
 	return part
 end
 
--- Parts and their offsets from the build origin (everything is built at CFrame.identity).
+-- Parts and their offsets from the build origin (everything is built at CFrame.identity, so
+-- the art's Root space is world space here). Marker helpers stay put (only Root and Collider move).
 local function Capture(model: Instance): Piece
-	local parts, offsets = {}, {}
+	local piece: Piece = { Model = model, Parts = {}, Offsets = {}, Wheels = {}, Lamps = {}, Tow = nil, Base = 0 }
 	for _, part in model:GetDescendants() do
-		if part:IsA("BasePart") then
-			part.Anchored = true
-			part.CanTouch = false
-			table.insert(parts, part)
-			table.insert(offsets, part.CFrame)
+		if not part:IsA("BasePart") then
+			continue
+		end
+		if part:GetAttribute("NightThiefHelper") and part.Name ~= "Root" and part.Name ~= "Collider" then
+			if part.Name == "TowBar" then
+				piece.Tow = part.Position.Z
+			end
+			continue
+		end
+		part.Anchored = true
+		part.CanTouch = false
+		table.insert(piece.Parts, part)
+		table.insert(piece.Offsets, part.CFrame)
+		local host = part:GetAttribute("Follows")
+		local axis = part:GetAttribute("JointAxis")
+		if typeof(axis) == "Vector3" and string.match(if type(host) == "string" then host else part.Name, "^Wheel") then
+			local pivot = CFrame.new(part:GetPivot().Position)
+			local steerAxis = part:GetAttribute("SteerAxis")
+			local steerMax = part:GetAttribute("SteerMax")
+			piece.Wheels[#piece.Parts] = {
+				Pivot = pivot,
+				Local = pivot:Inverse() * part.CFrame,
+				Axis = axis,
+				SteerAxis = if typeof(steerAxis) == "Vector3" then steerAxis else Vector3.yAxis,
+				SteerMax = if type(steerMax) == "number" then math.rad(steerMax) else 0,
+				Radius = math.max(pivot.Y, 0.2), -- the art stands on y = 0
+			}
+			piece.Base = math.max(piece.Base, -pivot.Z)
+		end
+		local kind = string.match(part.Name, "^(.-)[LR]?_On$")
+		if kind == "Headlight" or kind == "BrakeLight" or kind == "Beacon" or kind == "TailLamp" then
+			local shown = part:GetAttribute("ShowTransparency")
+			table.insert(piece.Lamps, { Part = part, Shown = if type(shown) == "number" then shown else 0, Kind = kind :: string })
 		end
 	end
-	return { Model = model, Parts = parts, Offsets = offsets }
+	return piece
+end
+
+-- PaintSchemes "r,g,b;r,g,b;..." (a Model attribute): one scheme per slot, the same on the server.
+local function PaintCart(model: Instance, slot: number)
+	local text = model:GetAttribute("PaintSchemes")
+	if type(text) ~= "string" then
+		return
+	end
+	local schemes = string.split(text, ";")
+	local r, g, b = string.match(schemes[(slot - 1) % #schemes + 1], "(%d+),%s*(%d+),%s*(%d+)")
+	if not (r and g and b) then
+		return
+	end
+	local color = Color3.fromRGB(tonumber(r) :: number, tonumber(g) :: number, tonumber(b) :: number)
+	for _, part in model:GetDescendants() do
+		if part:IsA("BasePart") and part:GetAttribute("Paint") then
+			part.Color = color
+		end
+	end
 end
 
 local function Wheels(model: Instance, width: number, zs: { number })
@@ -143,9 +215,10 @@ local function BuildTruck(modelName: string, length: number): (Piece, BasePart)
 	return Capture(model), cab
 end
 
-local function BuildCart(): (Piece, CFrame, BasePart?)
+local function BuildCart(slot: number): (Piece, CFrame, BasePart?)
 	local art = Assets.Place("CrateCart", CFrame.identity, holder)
 	if art then
+		PaintCart(art, slot)
 		local padTop = CFrame.new(0, BOX_HEIGHT, 0)
 		local pad = art:FindFirstChild("CratePad", true)
 		if pad and pad:IsA("BasePart") then
@@ -277,12 +350,82 @@ local function Pose(path: TruckPath.Path, distance: number, length: number): CFr
 	return CFrame.lookAt(centre, centre + look)
 end
 
+-- The truck's Root CFrame, the distance its wheels have rolled and the front wheels' steer.
+-- Art: TowBar on the first cart's hitch point (TruckLength / 2 + CartGap / 2 behind the truck's
+-- path distance, as TruckPath.CartDistance spaces the carts), axles on the path. Blocks: centred.
+local function TruckPose(view: View, distance: number): (CFrame, number, number)
+	local piece, path = view.Truck, view.Path
+	local tow = piece.Tow
+	if not tow or piece.Base <= 0 then
+		return Pose(path, distance, view.Geometry.TruckLength), distance, 0
+	end
+	local rear = distance - view.Geometry.TruckLength / 2 - T.CartGap / 2 + tow
+	local centre, look = TruckPath.Frame(path, rear + piece.Base / 2, piece.Base)
+	local _, ahead = TruckPath.At(path, rear + piece.Base)
+	-- the path turns about twice as far over the wheelbase as the chord does
+	local steer = 2 * math.atan2(look:Cross(ahead).Y, look:Dot(ahead))
+	return CFrame.lookAt(centre, centre + look) * CFrame.new(0, 0, piece.Base / 2), rear, steer
+end
+
 local parts: { BasePart } = {}
 local cframes: { CFrame } = {}
-local function Add(piece: Piece, base: CFrame)
+local function Add(piece: Piece, base: CFrame, rolled: number, steer: number)
 	for i, part in piece.Parts do
 		table.insert(parts, part)
-		table.insert(cframes, base * piece.Offsets[i])
+		local wheel = piece.Wheels[i]
+		if wheel then
+			local turn = CFrame.fromAxisAngle(wheel.Axis, (rolled / wheel.Radius) % TAU)
+			if wheel.SteerMax > 0 then
+				turn = CFrame.fromAxisAngle(wheel.SteerAxis, math.clamp(steer, -wheel.SteerMax, wheel.SteerMax)) * turn
+			end
+			table.insert(cframes, base * wheel.Pivot * turn * wheel.Local)
+		else
+			table.insert(cframes, base * piece.Offsets[i])
+		end
+	end
+end
+
+local function SetLamp(lamp: Lamp, on: boolean)
+	lamp.Part.Transparency = if on then lamp.Shown else 1
+end
+
+local function Tag(root: BasePart)
+	root:SetAttribute("Label", "Delivery truck")
+	root:SetAttribute("Color", T.MarkerColor)
+	CollectionService:AddTag(root, "TrackedTarget")
+end
+
+local function SwapTruck(view: View, lod: boolean)
+	local piece, root = BuildTruck(if lod then view.LodName or view.ModelName else view.ModelName, view.Geometry.TruckLength)
+	Tag(root)
+	view.Truck.Model:Destroy()
+	view.Truck = piece
+	view.UsingLod = lod
+end
+
+-- A few times a second: LOD swap (with hysteresis) and lamps.
+local function Tick(view: View, elapsed: number)
+	local camera = workspace.CurrentCamera
+	if view.LodName and camera then
+		local far = (camera.CFrame.Position - view.LastPos).Magnitude
+		local want = far > T.LodDistance - (if view.UsingLod then T.LodHysteresis else 0)
+		if want ~= view.UsingLod then
+			SwapTruck(view, want)
+		end
+	end
+	local clock = Lighting.ClockTime
+	local night = clock < Config.Headlight.OnBefore or clock > Config.Headlight.OnAfter
+	local braking = TruckPath.SpeedAt(view.Path, elapsed) < TruckPath.SpeedAt(view.Path, elapsed - BRAKE_LOOK) - 0.5
+	local blink = os.clock() % (2 * T.BeaconBlink) < T.BeaconBlink
+	for _, lamp in view.Truck.Lamps do
+		SetLamp(lamp, if lamp.Kind == "Headlight" then night elseif lamp.Kind == "BrakeLight" then braking else blink)
+	end
+	for _, cart in view.Carts do
+		if cart.Attached then
+			for _, lamp in cart.Body.Lamps do
+				SetLamp(lamp, night)
+			end
+		end
 	end
 end
 
@@ -290,14 +433,21 @@ local function Update(view: View, now: number)
 	local path = view.Path
 	local elapsed = (now - view.Start) * view.Scale
 	local distance = TruckPath.DistanceAt(path, elapsed)
-	Add(view.Truck, Pose(path, distance, view.Geometry.TruckLength))
+	if now >= view.NextTick then
+		view.NextTick = now + T.TickSeconds
+		Tick(view, elapsed) -- before posing, so a swapped-in model is placed this same frame
+	end
+	local base, rolled, steer = TruckPose(view, distance)
+	view.LastPos = base.Position
+	Add(view.Truck, base, rolled, steer)
 	local last: CartView? = nil
 	for _, cart in view.Carts do
 		if cart.Attached then
-			local base = Pose(path, TruckPath.CartDistance(distance, cart.Slot, view.Geometry), T.CartLength)
-			Add(cart.Body, base)
+			local cartDistance = TruckPath.CartDistance(distance, cart.Slot, view.Geometry)
+			local cartBase = Pose(path, cartDistance, T.CartLength)
+			Add(cart.Body, cartBase, cartDistance, 0)
 			for _, crate in cart.Crates do
-				Add(crate, base)
+				Add(crate, cartBase, 0, 0)
 			end
 			last = cart
 		end
@@ -370,11 +520,10 @@ local function Show(folder: Instance)
 		return
 	end
 	local scale = folder:GetAttribute("Scale")
-	local modelName = folder:GetAttribute("Model")
-	local truckPiece, root = BuildTruck(if type(modelName) == "string" then modelName else "TruckPickup", length)
-	root:SetAttribute("Label", "Delivery truck")
-	root:SetAttribute("Color", T.MarkerColor)
-	CollectionService:AddTag(root, "TrackedTarget")
+	local modelAttr = folder:GetAttribute("Model")
+	local modelName = if type(modelAttr) == "string" then modelAttr else "TruckPickup"
+	local truckPiece, root = BuildTruck(modelName, length)
+	Tag(root)
 	local view: View = {
 		Folder = folder,
 		Path = path,
@@ -382,6 +531,11 @@ local function Show(folder: Instance)
 		Scale = if type(scale) == "number" then scale else 1,
 		Geometry = { TruckLength = length, CartLength = T.CartLength, CartGap = T.CartGap },
 		Truck = truckPiece,
+		ModelName = modelName,
+		LodName = if Assets.Has(modelName) and Assets.Has(modelName .. "_LOD") then modelName .. "_LOD" else nil,
+		UsingLod = false,
+		NextTick = workspace:GetServerTimeNow() + T.TickSeconds, -- LastPos is real by then
+		LastPos = root.Position,
 		Carts = {},
 		Chevrons = Chevrons(),
 		Arrow = nil,
@@ -392,7 +546,7 @@ local function Show(folder: Instance)
 		if type(slot) ~= "number" then
 			continue
 		end
-		local body, padTop, hitch = BuildCart()
+		local body, padTop, hitch = BuildCart(slot)
 		local cart: CartView = { Folder = cartFolder, Slot = slot, Attached = true, Body = body, Crates = {}, PadTop = padTop, Hitch = hitch }
 		table.insert(view.Carts, cart)
 		if cartFolder:GetAttribute("Attached") == false then
