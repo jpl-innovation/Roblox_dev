@@ -159,6 +159,7 @@ Config.PhotoTour = {
 	Key = Enum.KeyCode.P,
 	HoldSeconds = 4,
 	SettleSeconds = 1.5, -- the "Photo:" line prints this long into each stop
+	TruckWaitSeconds = 30, -- the truck stop waits this long for a truck between runs
 	Stops = {
 		{ Name = "garage", From = "Home", Eye = Vector3.new(9, 8, -30), Target = Vector3.new(0, 4, 8) },
 		{ Name = "street", From = "Home", Eye = Vector3.new(45, 32, -85), Target = Vector3.new(0, 2, -20) },
