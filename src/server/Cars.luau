@@ -656,6 +656,7 @@ function Cars.Spawn(player: Player, at: CFrame, stats: Stats?, color: Color3?): 
 	}
 
 	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name = "GetIn" -- Tidy.client hides it for whoever is already seated in this car
 	prompt.ActionText = "Get in"
 	prompt.ObjectText = player.DisplayName .. "'s car"
 	prompt.RequiresLineOfSight = false
