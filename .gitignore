@@ -1,0 +1,8 @@
+*.rbxl.lock
+*.rbxlx.lock
+sourcemap.json
+*.rbxl
+*.rbxlx
+.claude/settings.local.json
+.env
+__pycache__/
