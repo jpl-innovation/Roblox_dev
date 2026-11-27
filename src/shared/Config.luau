@@ -615,7 +615,7 @@ Config.Hill = {
 	Kicker = { Height = 4, Length = 18, Width = 14 }, -- the jump over the switchbacks (about 12 degrees)
 	GravelWidth = 24, -- the slide-down-only slope (Effect = "Gravel"), 32 down over 64 (27 degrees)
 	-- Terrain colours from Raea's round 4 (PARTS.md "Terrain colours"; Ground is her gravel/dirt,
-	-- Sand the river floor). No grass blades: Decoration is off for phones.
+	-- Sand the river floor). Grass blades: scripts cannot turn Terrain.Decoration off; untick it in Studio (Terrain properties) for phones.
 	TerrainColors = {
 		{ Material = Enum.Material.Grass, Color = Color3.fromRGB(98, 178, 84) },
 		{ Material = Enum.Material.Rock, Color = Color3.fromRGB(128, 122, 116) },

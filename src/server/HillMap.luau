@@ -1298,7 +1298,6 @@ end
 function HillMap.BuildTerrain()
 	local started = os.clock()
 	local terrain = workspace.Terrain
-	terrain.Decoration = false
 	for _, entry in H.TerrainColors do
 		terrain:SetMaterialColor(entry.Material, entry.Color)
 	end
