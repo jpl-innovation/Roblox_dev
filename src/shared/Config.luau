@@ -478,6 +478,12 @@ Config.GarageArt = {
 	-- display (block lift and toy car at the workshop centre). 6 toward the street clears the display,
 	-- the pit, the bench and GarageSpawn (Root-space (3, 0, -17)).
 	ChuteShift = Vector3.new(0, 0, -6),
+	-- Root-space moves of named parts in one art model (Garages.PlaceArt). GarageDress1's lantern
+	-- hung at Root (-8, 9, -14), right in front of Lot's decade board (Root (-8, 9, -3.7)) as seen
+	-- from the street: now just in front of the board and above it, its cord up into the roof.
+	ArtMoves = {
+		GarageDress1 = { Parts = { "LanternCord", "LanternFrame", "Glow", "Glow_On" }, Shift = Vector3.new(0, 2.3, 9) },
+	} :: { [string]: { Parts: { string }, Shift: Vector3 } },
 	LiftRiseTime = 2.5, -- seconds, Platform and arms 0..5 up (PARTS.md)
 	LiftSwingTime = 0.8, -- seconds, arms swing 0..60 in under the car
 	GrateTime = 0.7, -- StationPit grates flip up while the Pit holds parts
@@ -492,14 +498,16 @@ Config.GarageArt = {
 		SparkRate = 40, -- per second, capped for phones (about 15 alive at once)
 		SparkColor = Color3.fromRGB(255, 170, 60),
 		SellSignSize = Vector3.new(4, 1.4, 0.2), -- dark plate over the chute's DropIn, "SELL" on both faces
-		SellSignRise = 1.6, -- studs from DropIn up to the plate's centre
+		SellSignRise = 2.4, -- studs from DropIn up to the plate's centre (clear of the open Flap)
+		SellSignTurn = 45, -- degrees from facing the street toward the bay: the front reads from the
+		-- street and the drive-in, the back from the shelf
 		SellOnColor = Color3.fromRGB(255, 205, 70), -- text while the shelf has something to sell
 		SellOffColor = Color3.fromRGB(95, 85, 60), -- text otherwise
 		SignPlateColor = Color3.fromRGB(30, 30, 38),
 		CoinSeconds = 0.3, -- coin emitter on the chute's SellSpot is enabled this long per sale
 		CoinRate = 50,
-		PosterSize = Vector3.new(5, 3, 0.2), -- next-decade poster beside Lot's decade board
-		PosterGap = 0.5, -- studs between the board and the poster
+		PosterSize = Vector3.new(7, 4, 0.2), -- next-decade poster on the bay's back wall, facing the drive-in
+		PosterGap = 0.5, -- studs between the board and the poster when there is no CarSpawn marker
 		PitLightRange = 8, -- PointLight in StationPit's Glow_On, lit with it
 		PitLightBrightness = 1,
 		PitLightColor = Color3.fromRGB(255, 220, 150),
@@ -529,6 +537,12 @@ Config.CableCar = {
 	MarkerWaitSeconds = 60, -- for the hill's markers; without them there is no cable car
 	HangerHeight = 14, -- block cabin: floor to cable (Raea's cabin uses its Grip marker)
 	TowerSpacing = 80, -- along the cable between towers
+	-- Raea's CableTower is scaled uniformly up to this, its CableTop on the cable; below its feet a
+	-- braced trestle (two legs, a brace every TowerBraceStep) reaches the ground.
+	TowerMaxScale = 1.4,
+	TowerBraceStep = 14,
+	TowerLegShare = 11.5 / 15, -- its legs stand this share of the CableTop height either side
+	TowerLegThickness = 1.6 / 15, -- and are this thick (same share)
 	TowerArmOffset = 12, -- block tower: post this far beside the cable, clear of the cabin
 	CableWidth = 0.5,
 }
@@ -564,6 +578,8 @@ Config.Truck = {
 	IntervalJitter = 10, -- ...plus or minus up to this
 	FirstDelay = 20, -- seconds after the server starts until the first truck
 	MarkerWait = 60, -- seconds to wait for Hill.Routes before using the built-in test route
+	HintRange = 120, -- studs: driving this close to the truck shows HintText (Loot.client)
+	HintText = "Ram a cart's side to knock a crate off. Hit the hitch between carts to set one loose!",
 	-- Speed along the route (TruckPath.Tuning). Cars top out at Config.Cars.TopSpeed (70).
 	Speed = 40, -- studs/s on the level
 	SlowSpeed = 20, -- on Slow points (hairpins, the bridge, the tunnel climb)
@@ -694,21 +710,37 @@ Config.Hill = {
 	BarrierThickness = 2,
 	CarveHeight = 44, -- air cleared above every road (and a cut road's cutting); tests/hillcheck.py
 	-- fails a road cut deeper than this into the natural ground
-	TunnelHeight = 18, -- inside the tunnel (rock stays above)
+	TunnelHeight = 18, -- inside the tunnel (rock stays above); the block fallback's portal
+	-- With Raea's RoadTunnel tile (48 wide, 24.8 tall over the road): the bore is cut inside its
+	-- frame and wider than its opening, so the terrain never shows in the arch; a rock collar
+	-- stands proud of the face round the frame (hole a little bigger than the frame) with a few
+	-- boulders on top, and the tile's lamps are lit (TunnelLight on the middle one of each tile).
+	TunnelBore = { Width = 44, Height = 23 },
+	TunnelCollar = { Width = 84, Height = 46, Depth = 6, HoleWidth = 52, HoleHeight = 27 },
+	TunnelLight = { Brightness = 1.2, Range = 26, Color = Color3.fromRGB(255, 214, 150) },
 	SupportGap = 3, -- the ground under a road sits this far below its surface (1.2 more on a slope,
 	-- for the eased tiles), so Terrain never pokes through; supports reach down to y = 0
 	PadCarve = 80, -- air cleared above every flat pad (garages, buildings, docks, lookouts)
-	GrassClear = 12, -- no Grass this close to any road, pad, garage, building or the Scrapyard
+	GrassClear = 4, -- no Grass this close to any road, pad, garage, building or the Scrapyard
 	VergeMaterial = Enum.Material.Ground, -- what Grass there becomes (grass blades poke through floors)
+	-- Past that, a ragged strip of short grass (no blades) between the verge and the Grass: each
+	-- Step-long piece of a clearing's edge reaches Min..Max further out (fixed noise).
+	VergeEdge = { Material = Enum.Material.LeafyGrass, Min = 2, Max = 12, Step = 16 },
 	PadMaterial = Enum.Material.Pavement, -- the ground under garages and the Scrapyard
+	-- Where a garage, building or Scrapyard pad is cut into higher ground, the bank steps back
+	-- Step up per Step / Grade out (terraces a voxel apart; the terrain smooths them to a slope).
+	PadBatter = { Step = 4, Grade = 1 },
 	Kicker = { Height = 4, Length = 18, Width = 14 }, -- the jump in the south field (about 12 degrees)
 	GravelWidth = 24, -- the slide-down-only chute (Effect = "Gravel") between two EastClimb legs
 	-- Terrain colours from Raea's round 4 (PARTS.md "Terrain colours"; Ground is her gravel/dirt,
 	-- Sand the river floor). Grass blades: scripts cannot turn Terrain.Decoration off; untick it in Studio (Terrain properties) for phones.
 	TerrainColors = {
 		{ Material = Enum.Material.Grass, Color = Color3.fromRGB(98, 178, 84) },
-		{ Material = Enum.Material.Rock, Color = Color3.fromRGB(128, 122, 116) },
-		{ Material = Enum.Material.Ground, Color = Color3.fromRGB(196, 164, 118) },
+		-- Warm sandstone, not Raea's grey: the grey read cold blue in shade against the toy palette.
+		{ Material = Enum.Material.Rock, Color = Color3.fromRGB(184, 140, 100) },
+		-- Light gravel verge (was a dead brown dirt next to every road and pad).
+		{ Material = Enum.Material.Ground, Color = Color3.fromRGB(204, 190, 156) },
+		{ Material = Enum.Material.LeafyGrass, Color = Color3.fromRGB(128, 184, 84) },
 		{ Material = Enum.Material.Sand, Color = Color3.fromRGB(240, 220, 160) },
 		{ Material = Enum.Material.Pavement, Color = Color3.fromRGB(168, 164, 156) },
 	},

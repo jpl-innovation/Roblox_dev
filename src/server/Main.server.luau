@@ -147,34 +147,12 @@ end
 -- Size.Y == Size.Z and balls a uniform Size.
 local UPRIGHT = CFrame.Angles(0, 0, math.pi / 2)
 
-local function makeCylinder(name, size, cframe, parent, color)
-	return makePart({
-		Name = name,
-		Shape = Enum.PartType.Cylinder,
-		Size = size,
-		CFrame = cframe,
-		Color = color,
-		CanCollide = false,
-		Parent = parent,
-	})
-end
-
 -- Runs a purely decorative builder; a mistake in it is reported but cannot stop
 -- garages, markers or players from loading.
 local function buildSafely(name, builder)
 	local ok, err = pcall(builder)
 	if not ok then
 		warn(string.format("[NightThief] %s failed to build: %s", name, tostring(err)))
-	end
-end
-
--- Recolours the parts an asset model marks as its main colour.
-local function tint(model, color, material)
-	for _, part in ipairs(model:GetDescendants()) do
-		if part.Name == "Tint" and part:IsA("BasePart") then
-			part.Color = color
-			part.Material = material or part.Material
-		end
 	end
 end
 
@@ -689,51 +667,9 @@ for index = 1, 8 do
 		Color = palette.White,
 		Parent = folder,
 	})
-	-- The ToyCar asset sits on the lift (both front -Z, not mirrored) and fills the lift's
-	-- footprint; the frame then only carries the label.
-	local toyCar = Assets.Place(
-		"ToyCar",
-		CFrame.new(lift.Position + Vector3.new(0, lift.Size.Y / 2, 0)),
-		folder,
-		Vector2.new(lift.Size.X, lift.Size.Z)
-	)
-	if toyCar then
-		frame.Transparency = 1
-		frame.CanCollide = false
-		tint(toyCar, wallColor)
-	else
-		-- Toy car around the slot markers: bumpers, an open cabin outline (bars only, so
-		-- the markers stay visible) and a rear spoiler. Front of the car is -Z (Engine).
-		local function carPart(name, size, offset, color)
-			return makePart({
-				Name = name,
-				Size = size,
-				Position = frame.Position + offset,
-				Color = color,
-				CanCollide = false,
-				CastShadow = false,
-				Parent = folder,
-			})
-		end
-		for _, sz in ipairs({ -1, 1 }) do
-			carPart("Bumper", Vector3.new(5.6, 0.8, 0.8), Vector3.new(0, 0, sz * 6.4), palette.Dark)
-			for _, sx in ipairs({ -1, 1 }) do
-				carPart("CabinPillar", Vector3.new(0.4, 2.6, 0.4), Vector3.new(sx * 2.7, 1.8, sz * 2.6), wallColor)
-			end
-			carPart("CabinBar", Vector3.new(5.8, 0.4, 0.4), Vector3.new(0, 3.3, sz * 2.6), wallColor)
-		end
-		for _, sx in ipairs({ -1, 1 }) do
-			carPart("CabinRail", Vector3.new(0.4, 0.4, 5.6), Vector3.new(sx * 2.7, 3.3, 0), wallColor)
-			carPart("SpoilerPost", Vector3.new(0.4, 1.6, 0.4), Vector3.new(sx * 2, 1.3, 6), wallColor)
-		end
-		carPart("Spoiler", Vector3.new(5.6, 0.4, 1.4), Vector3.new(0, 2.3, 6.3), wallColor)
-		-- Wheels sit on the lift at the frame corners, clear of the slot markers.
-		for _, wx in ipairs({ -3.6, 3.6 }) do
-			for _, wz in ipairs({ -6.2, 6.2 }) do
-				makeCylinder("Wheel", Vector3.new(1.4, 2.4, 2.4), CFrame.new(frame.Position + Vector3.new(wx, 0.5, wz)), folder, palette.Dark)
-			end
-		end
-	end
+	-- No car is built on the lift: the artist retired ToyCar, and the old block toy car read as
+	-- loose lumps beside StationLift. The slot markers below still show what is bolted on.
+	local toyCar: Model? = nil
 
 	-- Garages paints each slot's marker. On the ToyCar that is its child named after the slot
 	-- (a Model's PrimaryPart or first part); a slot the car lacks gets a block marker.

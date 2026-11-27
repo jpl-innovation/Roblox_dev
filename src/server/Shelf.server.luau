@@ -8,9 +8,9 @@
 -- multiplier. While a garage owner carries a part, a green ▲ (better than the part in that slot, or
 -- the slot is empty) or red ▼ floats above it.
 -- Round 4 art (visual only, each optional): a TagSwing with the grade hangs on every shelf part;
--- StationScrapChute's Glow_On is lit while the shelf has something to sell, and a sale works its
--- Flap and Needle (selling itself stays the Sell prompt on the part). A code-built "SELL" plate over
--- the chute's DropIn follows the same rule (text bright or dim), and each sale bursts coins at its
+-- a sale works StationScrapChute's Flap and Needle and lights its meter face (Glow_On) while the
+-- needle is up (selling itself stays the Sell prompt on the part). A code-built "SELL" plate over
+-- the chute's DropIn is bright while the shelf has something to sell, and each sale bursts coins at its
 -- SellSpot (the emitter is enabled for Config.GarageArt.Accents.CoinSeconds: Emit would not replicate).
 -- Garages holds the shelf data, PlayerData the money.
 local Players = game:GetService("Players")
@@ -156,8 +156,10 @@ local function ChuteSale(garage: Garages.Garage, price: number)
 		Garages.Pose(flap, math.min(1, at * art.ChuteNeedleTime / art.ChuteFlapTime))
 		Garages.Pose(needle, at * size)
 	end
+	Garages.Light(chute, "Glow_On", true) -- the meter face lights only while it shows a sale
 	Garages.Drive(chute, 1, art.ChuteNeedleTime, Pose)
 	task.delay(art.ChuteNeedleTime + art.ChuteHoldTime, function()
+		Garages.Light(chute, "Glow_On", false)
 		Garages.Drive(chute, 0, art.ChuteNeedleTime, Pose)
 	end)
 end
@@ -170,11 +172,14 @@ local function ChuteAccents(garage: Garages.Garage)
 	local sellSpot = chute and chute:FindFirstChild("SellSpot", true)
 	if dropIn and dropIn:IsA("BasePart") then
 		local at = dropIn.Position + Vector3.new(0, accents.SellSignRise, 0)
-		local facing = if sellSpot and sellSpot:IsA("BasePart") then Vector3.new(sellSpot.Position.X, at.Y, sellSpot.Position.Z) else at - Vector3.zAxis
+		-- Root -Z is the street, +X the bay (both garage sides): turned between them.
+		local root = if chute and chute:IsA("Model") then chute.PrimaryPart else nil
+		local turn = math.rad(accents.SellSignTurn)
+		local facing = if root then root.CFrame:VectorToWorldSpace(Vector3.new(math.sin(turn), 0, -math.cos(turn))) else -Vector3.zAxis
 		local plate = Instance.new("Part")
 		plate.Name = "SellSign"
 		plate.Size = accents.SellSignSize
-		plate.CFrame = CFrame.lookAt(at, facing)
+		plate.CFrame = CFrame.lookAt(at, at + facing)
 		plate.Color = accents.SignPlateColor
 		plate.Material = Enum.Material.SmoothPlastic
 		plate.Anchored = true
@@ -265,7 +270,6 @@ local function DrawShelf(garage: Garages.Garage)
 	table.clear(list)
 	local owner = garage.Owner
 	local shelf: { Garages.Part } = if owner then Garages.GetShelf(owner) else {}
-	Garages.Light(garage.Folder:FindFirstChild("StationScrapChute"), "Glow_On", #shelf > 0) -- something to sell
 	local labels: { TextLabel } = sellText[garage] or {}
 	for _, label in labels do
 		label.TextColor3 = if #shelf > 0 then accents.SellOnColor else accents.SellOffColor

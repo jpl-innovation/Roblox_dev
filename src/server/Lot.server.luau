@@ -15,7 +15,7 @@
 -- Round 4: Redraw also swaps DecadeSign<N> / GarageDress<N>, puts LotBay (LotBayLocked on the spaces
 -- the next decade opens) on the Lot markers with the car's name on the plate, and lights the sign,
 -- dressing and StationPit (grates up while the Pit holds parts; a PointLight in its Glow_On lights
--- the stands with it). A code-built poster beside the decade board shows the next Garage Decade and
+-- the stands with it). A code-built poster on the bay's back wall shows the next Garage Decade and
 -- what moves the garage there (signed cars and Cash), or "TOP DECADE" at the last one.
 local Debris = game:GetService("Debris")
 local Players = game:GetService("Players")
@@ -565,12 +565,13 @@ local function Redraw(garage: Garages.Garage)
 		state.CrushPrompt.Enabled = false
 	end
 
-	-- Round 4 art (each model may be missing): the decade sign lit with the owner's name in the
-	-- garage colour, the dressing lit while owned, the pit lit with its grates up while it holds parts.
+	-- Round 4 art (each model may be missing): the decade sign lit with the owner's name (the decade
+	-- name while nobody owns the garage) in the garage colour, the dressing lit while owned, the pit
+	-- lit with its grates up while it holds parts.
 	local folder = garage.Folder
 	local sign = folder:FindFirstChild(art.SignName)
 	Garages.Light(sign, "Glow_On", owner ~= nil)
-	Garages.Label(sign, if owner then owner.DisplayName else "", (palette :: any)[Config.GarageColors[garage.Index]] or Config.Ui.TextColor)
+	Garages.Label(sign, if owner then owner.DisplayName else Config.Decades[decade].Name,(palette :: any)[Config.GarageColors[garage.Index]] or Config.Ui.TextColor)
 	Garages.Light(folder:FindFirstChild(art.DressName), "Glow_On", owner ~= nil)
 	local pitArt = folder:FindFirstChild("StationPit")
 	local pitGlow = pitArt and pitArt:FindFirstChild("Glow_On", true)
@@ -802,12 +803,13 @@ local function Ensure(garage: Garages.Garage)
 	local decadePrompt = NewPrompt(attachment, "Next decade", "", DECADE_HOLD)
 	decadePrompt.Enabled = false
 
-	-- Next-decade poster on the same wall beside the board, on the bench's side (the shelf is on the
-	-- other), level with the board: clear of the decade prompt below it.
-	local benchTop = garage.Folder:FindFirstChild("BenchTop")
-	local toward = if benchTop and benchTop:IsA("BasePart") and (benchTop.Position - board.Position):Dot(board.CFrame.RightVector) < 0 then -1 else 1
+	-- Next-decade poster level with the board on the same back wall, but across the drive-in bay
+	-- (Main's CarSpawn is the bay centre), so a car driving in faces it between the lift posts.
+	-- Without the marker it hangs beside the board.
+	local bay = garage.Folder:FindFirstChild("CarSpawn")
 	local posterSize = accents.PosterSize
-	local poster = NewPart("DecadePoster", posterSize, board.CFrame * CFrame.new(toward * (board.Size.X / 2 + accents.PosterGap + posterSize.X / 2), 0, 0), accents.SignPlateColor, garage.Folder)
+	local along = if bay and bay:IsA("BasePart") then (bay.Position - board.Position):Dot(board.CFrame.RightVector) else board.Size.X / 2 + accents.PosterGap + posterSize.X / 2
+	local poster = NewPart("DecadePoster", posterSize, board.CFrame * CFrame.new(along, 0, 0), accents.SignPlateColor, garage.Folder)
 	poster.CanQuery, poster.CanTouch = false, false
 	local posterGui = Instance.new("SurfaceGui")
 	posterGui.Face = Enum.NormalId.Front

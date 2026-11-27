@@ -80,9 +80,11 @@ HillLayout.CRESTS = {
 HillLayout.END_GRADE = 1.5
 HillLayout.END_RISE = 160
 
--- The spur: a rock ridge off the east range, flat-topped, with vertical faces at Z0 and Z1
--- (the RailCutting tunnel's portals) and its tip sloping down to the floor from X0 to TIP_X.
-HillLayout.SPUR = { TIP_X = 64, X0 = 128, X1 = 544, Z0 = 320, Z1 = 448, TOP = 120 }
+-- The spur: a rock ridge off the east range, flat-topped between Z0 and Z1, its tip sloping down
+-- to the floor from X0 to TIP_X. Its two sides fall SLOPE per stud from the top's edge (at Z0 and
+-- Z1) to DIP below the floor (under it from there), except in the notch NOTCH_X0..NOTCH_X1: there
+-- the faces stand vertical round the RailCutting tunnel's portals (the east road's cutting).
+HillLayout.SPUR = { TIP_X = 64, X0 = 128, X1 = 544, Z0 = 320, Z1 = 448, TOP = 120, SLOPE = 1.25, DIP = 8, NOTCH_X0 = 192, NOTCH_X1 = 256 }
 
 -- The river along the west of the valley, from a spring pond at its head down to the low end.
 -- Bed RIVER_DEPTH below the floor, water surface RIVER_WATER below the floor.
@@ -108,10 +110,10 @@ HillLayout.GARAGE_SPOTS = {
 	{ X = -40, Y = 48, Z = 164, Side = -1 }, -- west of the main road
 	{ X = 120, Y = 64, Z = 592, Side = 1 }, -- near the depot, east of the main road
 	{ X = 120, Y = 40, Z = -28, Side = -1 }, -- facing the east road
-	{ X = 360, Y = 48, Z = 28, Side = 1 }, -- on a ledge up the east foot
+	{ X = 360, Y = 40, Z = 28, Side = 1 }, -- at the east foot (its back cut into the foot)
 	{ X = 110, Y = 24, Z = -360, Side = 1 }, -- east of the main road, low
 	{ X = -53, Y = 24, Z = -400, Side = -1 }, -- west of the main road, low
-	{ X = -440, Y = 40, Z = -210, Side = -1 }, -- on a ledge up the west foot
+	{ X = -60, Y = 16, Z = -700, Side = -1 }, -- west of the main road, at the low end
 	{ X = -23, Y = 56, Z = 360, Side = -1 }, -- west of the main road, by the pond
 }
 
@@ -185,8 +187,17 @@ function HillLayout.Natural(x: number, z: number): number
 		g = math.max(g, f + math.min(L.END_RISE, over * L.END_GRADE))
 	end
 	local s = L.SPUR
-	if z >= s.Z0 and z < s.Z1 and x >= s.TIP_X and x < s.X1 then
-		g = math.max(g, if x < s.X0 then Lerp(f, s.TOP, (x - s.TIP_X) / (s.X0 - s.TIP_X)) else s.TOP)
+	if x >= s.TIP_X and x < s.X1 then
+		-- The top's height at x over a floor fl (the tip ramps up from the floor).
+		local function Top(fl: number): number
+			return if x < s.X0 then Lerp(fl, s.TOP, (x - s.TIP_X) / (s.X0 - s.TIP_X)) else s.TOP
+		end
+		if z >= s.Z0 and z < s.Z1 then
+			g = math.max(g, Top(f))
+		elseif x < s.NOTCH_X0 or x >= s.NOTCH_X1 then
+			local face = if z < s.Z0 then s.Z0 else s.Z1
+			g = math.max(g, Top(L.FloorAt(face)) - math.abs(z - face) * s.SLOPE)
+		end
 	end
 	return g
 end

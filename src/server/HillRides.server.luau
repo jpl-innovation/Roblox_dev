@@ -333,20 +333,50 @@ do
 			local dir = Flat(PointAt(d + 4) - PointAt(d - 4)) or forward
 			local model = Assets.Place("CableTower", CFrame.lookAt(ground, ground + dir), folder)
 			if model then
+				-- Scaled uniformly, at most TowerMaxScale (stretching it to the cable made giant
+				-- pillars), its top on the cable; the rest of the way down is a braced trestle.
 				local top = model:FindFirstChild("CableTop", true)
-				if top and top:IsA("BasePart") then -- exact: the wheel tops (CableTop) carry the cable
-					model:ScaleTo(model:GetScale() * height / math.max(top.Position.Y - ground.Y, 1))
-					model:PivotTo(model:GetPivot() + (cable - top.Position))
-				else
-					local size = model:GetExtentsSize()
-					if size.Y > 0 then
-						model:ScaleTo(model:GetScale() * (height + 1) / size.Y)
-						local box, boxSize = model:GetBoundingBox()
-						model:PivotTo(model:GetPivot() + (ground - (box.Position - UP * boxSize.Y / 2)))
+				local marker = if top and top:IsA("BasePart") then top else nil
+				local function TopHeight(): number -- base to the cable wheels (or the model's top)
+					if marker then
+						return marker.Position.Y - model:GetPivot().Y
 					end
+					local box, boxSize = model:GetBoundingBox()
+					return box.Position.Y + boxSize.Y / 2 - model:GetPivot().Y
 				end
+				model:ScaleTo(model:GetScale() * math.min(height / math.max(TopHeight(), 1), CC.TowerMaxScale))
+				model:PivotTo(model:GetPivot() + UP * (height - TopHeight()))
 				Decor(model)
 				Light(PartsNamed(model, "^TowerLamp.*_On$"), true)
+				local lift = height - TopHeight()
+				if lift > 0.5 then
+					local base = model:GetPivot()
+					local legs = PartsNamed(model, "^Legs")
+					local beams = PartsNamed(model, "^Beam")
+					for _, footing in PartsNamed(model, "^Footings") do -- they belong on the ground
+						footing.Transparency = 1
+					end
+					local span, thick = TopHeight() * CC.TowerLegShare, TopHeight() * CC.TowerLegThickness
+					local feet = {}
+					for i, sideX in { -1, 1 } do
+						local legTop = base * Vector3.new(sideX * span, 0, 0)
+						local foot = Ground(legTop, lift + 50) or (legTop - UP * lift)
+						local length = legTop.Y - foot.Y + 2
+						Block(folder, Vector3.new(thick, length, thick), CFrame.lookAt(legTop, legTop + dir) - UP * length / 2, if legs[1] then legs[1].Color else palette.Dark)
+						feet[i] = legTop
+					end
+					-- Cross braces down the trestle (alternating diagonals with a bar under each).
+					local braceColor = if beams[1] then beams[1].Color else palette.Red
+					local bay = 1
+					while bay * CC.TowerBraceStep < lift - 2 do
+						local y0, y1 = bay * CC.TowerBraceStep, math.min((bay + 1) * CC.TowerBraceStep, lift)
+						local a, b = feet[1] - UP * y0, feet[2] - UP * y0
+						Block(folder, Vector3.new(thick * 0.5, thick * 0.5, (b - a).Magnitude), CFrame.lookAt((a + b) / 2, b), braceColor)
+						local c, e = if bay % 2 == 1 then a else b, (if bay % 2 == 1 then feet[2] else feet[1]) - UP * y1
+						Block(folder, Vector3.new(thick * 0.4, thick * 0.4, (e - c).Magnitude), CFrame.lookAt((c + e) / 2, e), braceColor)
+						bay += 1
+					end
+				end
 			else
 				-- A post beside the path (clear of the cabin) and an arm over the cable.
 				local side = dir:Cross(UP)

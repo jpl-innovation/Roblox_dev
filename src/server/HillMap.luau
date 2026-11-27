@@ -10,8 +10,9 @@
 --     rock face to the crest at |x| = 704 (peaks and saddles 175..285), back beyond. Both ends
 --     close in rock walls past |z| = 768.
 --   Main road x = 32 the whole length: depot (32, 64, 736) down to the truck end (32, 16, -736).
---   East road x = 224, z 672..-544; through the spur (x 128..544, z 320..448, top 120) in the
---     RailCutting tunnel. West (river) road x = -352, z 544..-608, beside the river.
+--   East road x = 224, z 672..-544; through the spur (x 128..544, z 320..448, top 120, its sides
+--     sloping back except in the notch round the portals) in the RailCutting tunnel. West (river)
+--     road x = -352, z 544..-608, beside the river.
 --   River x -256..-192 from the spring pond (z 416..480) down to the low end; the Quarry route
 --     crosses it on the bridge at z = -608 (x -288..-160).
 --   Truck routes (all from the depot to the truck end, sharing points where they share road):
@@ -27,14 +28,16 @@
 --   Cable car: Low dock (-128, 44, 32) in the valley (road from the main road), High dock
 --     (-544, 172, 32) on the Shoulder (road from the west ladder's block hairpin); both 4 above the
 --     ground, on an invisible deck and ramp when the station models carry the look.
---   Garages on HillLayout.GARAGE_SPOTS, each on a flat pad with a driveway to its road.
+--   Garages on HillLayout.GARAGE_SPOTS, each on a flat pad at the ground's height (where higher
+--     ground is cut back, the bank steps back: Config.Hill.PadBatter) with a driveway to its road.
 --     Scrapyard on the floor by the main road (HillLayout.SCRAPYARD).
 --   Gravel chute (Effect = "Gravel") from the east ladder's second leg down to its first.
 -- Ground: Terrain is the natural shape (HillLayout.Natural), then flats (pads under garages,
--- buildings, the Scrapyard, docks, depot and lookouts: flat at their top), then every road:
--- under the road itself the ground is SupportGap below its surface (block or tile always
--- covers it), raised and cut roads get a cell-wide embankment or cutting. No Grass within
--- Config.Hill.GrassClear of any of it (grass blades poke through floors and roads).
+-- buildings, the Scrapyard, docks, depot and lookouts: flat at their top; garage, building and
+-- Scrapyard pads cut into higher ground get a stepped bank), then every road: under the road
+-- itself the ground is SupportGap below its surface (block or tile always covers it), raised and
+-- cut roads get a cell-wide embankment or cutting. No Grass within Config.Hill.GrassClear of any
+-- of it (grass blades poke through floors and roads), then a ragged short-grass edge (VergeEdge).
 -- Barriers: solid parts on every road edge that stands above the ground beside it (that
 -- ground counts the other roads and flats); never CanQuery, so the cars' ground rays never
 -- ride up on them.
@@ -42,7 +45,8 @@
 -- ENTRY cell on the entry road surface, the tile climbing toward its -Z. Slope tiles go on every
 -- whole sloped cell, flat RoadStraight only on raised or cut cells; raised 90-degree corners:
 -- RoadCurve90 (it only turns right, so a left turn is entered from the other end); the
--- hairpins: RoadHairpin (fixed in HAIRPIN_TILES); the bridge; the tunnel.
+-- hairpins: RoadHairpin (fixed in HAIRPIN_TILES); the bridge; the tunnel (its lamps lit, the bore
+-- cut inside its frame, a rock collar round it: Config.Hill.TunnelBore, TunnelCollar).
 -- A tiled cell gets no block road; its block barriers on a raised edge stay as invisible walls
 -- (the tile's own are 1.5 tall), none in curve and hairpin cells. Slopes ease over their first
 -- and last TILE_EASE studs, so route and winch markers follow that profile (OnSurface) and
@@ -207,7 +211,7 @@ local SPOTS = {
 	CrateSpot = {
 		{ -300, 640 }, { -200, 700 }, { -90, 650 }, { 150, 700 }, { 330, 700 }, { 300, 530 }, { -130, 340 }, { -300, 440 },
 		{ -140, 200 }, { 100, 150 }, { 120, 170 }, { 330, 200 }, { -120, -30 }, { 100, 50 }, { 300, 40 }, { -120, -180 },
-		{ -290, -150 }, { 130, -200 }, { 300, -220 }, { -150, -380 }, { -300, -360 }, { 185, -380 }, { -60, -700 }, { 300, -600 },
+		{ -290, -150 }, { 130, -200 }, { 300, -220 }, { -150, -380 }, { -300, -360 }, { 185, -380 }, { -170, -710 }, { 300, -600 },
 		{ -620, -10 }, { -580, -30 }, { 530, -100 }, { 590, -95 }, { 650, -60 }, { 744, -168 }, { -660, 70 }, { -740, 160 },
 	},
 	HeapSpot = {
@@ -218,7 +222,7 @@ local SPOTS = {
 		{ -140, 730 }, { 130, 740 }, { -150, 150 }, { -150, -230 }, { 160, -240 }, { -300, -260 }, { 120, -470 }, { -140, -660 },
 		{ -600, -30 }, { 690, -62 }, { -735, 64 },
 	},
-	DropZone = { { -120, 470 }, { -100, 280 }, { -100, -60 }, { -100, -300 }, { 100, 275 }, { 130, -110 }, { 100, -250 } },
+	DropZone = { { -120, 470 }, { -100, 280 }, { -100, -60 }, { -100, -300 }, { 150, 140 }, { 130, -110 }, { 100, -250 } },
 }
 
 local BUILDINGS = { -- Root (x, z), the way its front faces, Raea's model (else Main's block building)
@@ -232,7 +236,7 @@ local TREES = {
 	{ 188, 128 }, { 188, 96 }, { 188, -96 }, { 188, -128 }, { 188, -192 }, { 188, -240 }, { 188, -288 }, { 188, -440 },
 	{ 188, -480 }, { 272, 112 }, { 272, 80 }, { 272, -96 }, { 272, -240 }, { 272, -288 }, { 272, -464 },
 }
-local QUARRY_ROCKS = { { -300, -420 }, { -285, -470 }, { -310, -530 } }
+local QUARRY_ROCKS = { { -300, -420 }, { -285, -470 }, { -310, -530 } } -- Terrain boulders (BuildTerrain)
 
 -- Route signs where each way leaves the main road (or the climb leaves the east road), facing
 -- the traffic coming down toward them.
@@ -289,15 +293,27 @@ end
 -- tile's 1.5-tall barrier boxes are under Config.CarHill.StepLimit, so road tiles get HillMap's
 -- invisible 3.5-stud walls on the same lines). nil when the model is missing.
 local placedCounts: { [string]: number } = {}
+-- Raea's road kit paints its skirts and tunnel portals her terrain-rock grey: they take ours.
+local RAEA_ROCK = Color3.fromRGB(128, 122, 116):ToHex()
+local ROCK_COLOR = Color3.fromRGB(128, 122, 116)
+for _, entry in H.TerrainColors do
+	if entry.Material == Enum.Material.Rock then
+		ROCK_COLOR = entry.Color
+	end
+end
 local function PlaceTile(name: string, root: CFrame, parent: Instance): Model?
 	local model = Assets.Place(name, root, parent)
 	if not model then
 		return nil
 	end
 	placedCounts[name] = (placedCounts[name] or 0) + 1
+	local roadKit = string.match(name, "^Road") ~= nil or name == "StairRamp"
 	for _, part in model:GetDescendants() do
 		if part:IsA("BasePart") and not part:GetAttribute("NightThiefHelper") then
 			part.CanQuery = false
+			if roadKit and part.Color:ToHex() == RAEA_ROCK then -- skirts, portals: match the terrain rock
+				part.Color = ROCK_COLOR
+			end
 		end
 	end
 	return model
@@ -364,6 +380,41 @@ for _, b in BUILDINGS do
 	local deep = Vector3.new(math.abs(facing.X), 0, math.abs(facing.Z)) * BUILDING_PAD.Y / 2
 	local half = across + deep
 	table.insert(flats, { X0 = centre.X - half.X, X1 = centre.X + half.X, Z0 = centre.Z - half.Z, Z1 = centre.Z + half.Z, Top = top })
+end
+
+-- Pads cut into higher ground (garages, the Scrapyard, buildings; not the mountain ledges, whose
+-- banks are the next road's): how many PadBatter steps their bank needs, so the stepped slope
+-- overtakes the natural ground all round (BuildTerrain clears above each step).
+type Batter = { Flat: Flat, Steps: number }
+local batters: { Batter } = {}
+do
+	local step, run = H.PadBatter.Step, H.PadBatter.Step / H.PadBatter.Grade
+	for i = #FLATS + 1, #flats do
+		local f = flats[i]
+		local steps = 0
+		-- Is the natural ground anywhere just past expansion e above the current step?
+		local function Above(e: number): boolean
+			local x0, x1, z0, z1 = f.X0 - e - 2, f.X1 + e + 2, f.Z0 - e - 2, f.Z1 + e + 2
+			local limit = f.Top + steps * step + 0.5
+			for x = x0, x1, 4 do
+				if HillLayout.Natural(x, z0) > limit or HillLayout.Natural(x, z1) > limit then
+					return true
+				end
+			end
+			for z = z0, z1, 4 do
+				if HillLayout.Natural(x0, z) > limit or HillLayout.Natural(x1, z) > limit then
+					return true
+				end
+			end
+			return false
+		end
+		while steps < 40 and Above(steps * run) do
+			steps += 1
+		end
+		if steps > 0 then
+			table.insert(batters, { Flat = f, Steps = steps })
+		end
+	end
 end
 
 -- Driveways: from the road's centreline (under it) straight to each garage's Apron.
@@ -641,6 +692,8 @@ local supports: { { CFrame: CFrame, Size: Vector3 } } = {}
 local lateCarves: { { CFrame: CFrame, Size: Vector3, Cylinder: boolean? } } = {}
 -- Boxes (min, max corners) where Grass becomes Config.Hill.VergeMaterial.
 local clearings: { { Min: Vector3, Max: Vector3 } } = {}
+-- Tunnel mouths that meet open ground: road surface at the face, facing out (BuildTerrain's collar).
+local portals: { CFrame } = {}
 
 local function Clearing(x0: number, x1: number, y0: number, y1: number, z0: number, z1: number)
 	local c = H.GrassClear
@@ -766,6 +819,25 @@ local function TunnelPortal(at: Vector3, dir: Vector3, parent: Instance)
 	NewPart({ Name = "TunnelPortal", Size = Vector3.new(ROAD_WIDTH + 6, 3, 3), CFrame = cf * CFrame.new(0, h + 1.5, 0), Color = palette.Yellow, Parent = parent })
 end
 
+-- Raea's RoadTunnel lamps lit all day (their hidden _On twins), the middle one with a dim light.
+local function LightTunnel(model: Model)
+	for _, part in model:GetDescendants() do
+		local number = part:IsA("BasePart") and string.match(part.Name, "^TunnelLamp(%d+)_On$")
+		if number then
+			local lamp = part :: BasePart
+			lamp.Transparency = tonumber(lamp:GetAttribute("ShowTransparency")) or 0
+			if number == "2" then
+				local light = Instance.new("PointLight")
+				light.Brightness = H.TunnelLight.Brightness
+				light.Range = H.TunnelLight.Range
+				light.Color = H.TunnelLight.Color
+				light.Shadows = false
+				light.Parent = lamp
+			end
+		end
+	end
+end
+
 local function BuildSegment(s: Segment, roads: Instance, barriers: Instance, gapFolder: Instance)
 	local up = Vector3.new(0, s.Lift, 0)
 	local dir = (s.B - s.A).Unit
@@ -821,7 +893,10 @@ local function BuildSegment(s: Segment, roads: Instance, barriers: Instance, gap
 					Expect(model, "RoadOut", root * Vector3.new(0, rise, -CELL / 2))
 					claims[CellKey(mid)] = { Kind = "Cell", Root = root, Rise = rise }
 					tiles += 1
-					tunnelTile = tunnelTile or name == "RoadTunnel"
+					if name == "RoadTunnel" then
+						tunnelTile = true
+						LightTunnel(model)
+					end
 				end
 			end
 			if not model then
@@ -859,8 +934,13 @@ local function BuildSegment(s: Segment, roads: Instance, barriers: Instance, gap
 		local frame = CFrame.lookAt(mid, mid + dir)
 		local h = H.CarveHeight
 		if s.Kind == "Tunnel" then
-			local bore = H.TunnelHeight - s.Bed
-			table.insert(carves, { CFrame = frame * CFrame.new(0, s.Bed + bore / 2, 0), Size = Vector3.new(ROAD_WIDTH + 4, bore, length) })
+			-- Inside Raea's tile frame (wider and taller than its opening), else the block portal's.
+			local width, top = ROAD_WIDTH + 4, H.TunnelHeight
+			if tunnelTile then
+				width, top = H.TunnelBore.Width, H.TunnelBore.Height
+			end
+			local bore = top - s.Bed
+			table.insert(carves, { CFrame = frame * CFrame.new(0, s.Bed + bore / 2, 0), Size = Vector3.new(width, bore, length) })
 		else
 			table.insert(carves, { CFrame = frame * CFrame.new(0, s.Bed + (h - s.Bed) / 2, 0), Size = Vector3.new(s.Width, h - s.Bed, length) })
 			if s.Ops then
@@ -880,16 +960,17 @@ local function BuildSegment(s: Segment, roads: Instance, barriers: Instance, gap
 	elseif s.Kind == "Tunnel" then
 		-- Portals only where the bore meets open ground (a tunnel can be several segments), and
 		-- none on a segment where Raea's RoadTunnel brings its own.
-		if not tunnelTile then
-			local before, after = s.A - flatDir * 2, s.B + flatDir * 2
-			if HillLayout.Natural(before.X, before.Z) < s.A.Y + H.TunnelHeight then
-				TunnelPortal(s.A + up, dir, roads)
-			end
-			if HillLayout.Natural(after.X, after.Z) < s.B.Y + H.TunnelHeight then
-				TunnelPortal(s.B + up, -dir, roads)
+		local before, after = s.A - flatDir * 2, s.B + flatDir * 2
+		for _, mouth in { { s.A, before, -flatDir }, { s.B, after, flatDir } } do
+			local at, past, out = mouth[1] :: Vector3, mouth[2] :: Vector3, mouth[3] :: Vector3
+			if HillLayout.Natural(past.X, past.Z) < at.Y + H.TunnelHeight then
+				table.insert(portals, CFrame.lookAt(at + up, at + up + out))
+				if not tunnelTile then
+					TunnelPortal(at + up, -out, roads)
+				end
 			end
 		end
-	elseif s.Ops then
+	elseif s.Ops and s.Width == ROAD_WIDTH then -- not the driveways: they lie on the ground
 		local a, b = s.A:Lerp(s.B, s.TrimA / run) + up, s.A:Lerp(s.B, 1 - s.TrimB / run) + up
 		for _, side in { -1, 1 } do
 			local edge = right * side * s.Width / 2
@@ -1305,10 +1386,6 @@ function HillMap.Build(world: Instance, kit): { [string]: number }
 		for k, xz in TREES do
 			kit.Tree(Vector3.new(xz[1], FlatAt(xz[1], xz[2]), xz[2]), k, dressing)
 		end
-		for _, at in QUARRY_ROCKS do
-			local size = 10 + (math.abs(at[1]) % 7)
-			NewPart({ Name = "QuarryRock", Size = Vector3.one * size, Position = Vector3.new(at[1], FlatAt(at[1], at[2]) + size / 2 - 1, at[2]), Color = palette.Floor, Parent = dressing })
-		end
 	end)
 	if not ok then
 		warn("[NightThief] HillMap dressing failed to build: " .. tostring(err))
@@ -1442,11 +1519,25 @@ function HillMap.BuildTerrain()
 		Block(-E, E, f, f + L.END_RISE, z0, z1, ROCK)
 	end
 
-	-- The spur: a flat-topped rock ridge, its tip sloping to the floor.
+	-- The spur: a flat-topped rock ridge, its tip sloping to the floor; its sides slope back (in
+	-- ROW-wide columns, from DIP under the floor) except in the notch round the tunnel portals.
 	do
 		local f = L.FloorAt(SPUR.Z0)
 		Block(SPUR.X0, SPUR.X1, 0, SPUR.TOP, SPUR.Z0, SPUR.Z1, ROCK)
 		Wedge(SPUR.TIP_X, SPUR.X0, f, SPUR.TOP, SPUR.Z0, SPUR.Z1, Vector3.xAxis, ROCK)
+		for x = SPUR.TIP_X, SPUR.X1 - ROW, ROW do
+			local xc = x + ROW / 2
+			if xc < SPUR.NOTCH_X0 or xc >= SPUR.NOTCH_X1 then
+				for _, face in { { SPUR.Z0, -1 }, { SPUR.Z1, 1 } } do
+					local z, out = face[1], face[2]
+					local floor = L.FloorAt(z)
+					local top = if xc < SPUR.X0 then floor + (SPUR.TOP - floor) * (xc - SPUR.TIP_X) / (SPUR.X0 - SPUR.TIP_X) else SPUR.TOP
+					local bottom = floor - SPUR.DIP
+					local run = (top - bottom) / SPUR.SLOPE
+					Wedge(x, x + ROW, bottom, top, math.min(z, z + out * run), math.max(z, z + out * run), Vector3.zAxis * -out, ROCK)
+				end
+			end
+		end
 	end
 
 	-- The river: per floor piece a channel (slabs tilted with the floor), sand bed, water; the pond.
@@ -1485,6 +1576,15 @@ function HillMap.BuildTerrain()
 		Block(f.X0, f.X1, 0, f.Top, f.Z0, f.Z1, f.Material or GROUND)
 		Block(f.X0, f.X1, f.Top, f.Top + H.PadCarve, f.Z0, f.Z1, AIR)
 	end
+	-- Pads cut into higher ground: the bank steps back, step k cleared from half a step under its
+	-- height out to k runs (before the roads, whose supports fill their own beds back).
+	for _, b in batters do
+		local f, step = b.Flat, H.PadBatter.Step
+		for k = 1, b.Steps do
+			local e = k * step / H.PadBatter.Grade
+			Block(f.X0 - e, f.X1 + e, f.Top + (k - 0.5) * step, f.Top + b.Steps * step + H.PadCarve, f.Z0 - e, f.Z1 + e, AIR)
+		end
+	end
 
 	-- Roads: clear the air above every road (and its cutting) first, then fill under every
 	-- raised one, then the hairpins' and the gravel chute's own clearances.
@@ -1508,11 +1608,51 @@ function HillMap.BuildTerrain()
 	local boreStart = DEPOT.Z + 28
 	terrain:FillBlock(CFrame.new(DEPOT.X, DEPOT.Y + 8, boreStart + DEPOT_BORE_LENGTH / 2), Vector3.new(30, 16, DEPOT_BORE_LENGTH), AIR)
 
-	-- No grass blades near roads, pads and buildings.
+	-- Tunnel mouths: a rock collar proud of the face round the tile's frame, a few boulders on
+	-- it, then the hole through it (a little bigger than the frame) and the air just in front.
+	local C = H.TunnelCollar
+	for _, cf in portals do
+		terrain:FillBlock(cf * CFrame.new(0, (C.Height - H.SupportGap) / 2, -C.Depth / 2), Vector3.new(C.Width, C.Height + H.SupportGap, C.Depth), ROCK)
+		for _, ball in { { -0.36, 0.9, 7 }, { 0.32, 0.95, 8 }, { 0, 1, 6 }, { -0.5, 0.45, 6 }, { 0.5, 0.5, 7 } } do
+			terrain:FillBall((cf * CFrame.new(ball[1] * C.Width, ball[2] * C.Height, -C.Depth / 2)).Position, ball[3], ROCK)
+		end
+		local depth = C.Depth + 12
+		terrain:FillBlock(cf * CFrame.new(0, (C.HoleHeight - H.SupportGap) / 2, -depth / 2), Vector3.new(C.HoleWidth, C.HoleHeight + H.SupportGap, depth), AIR)
+		Tick()
+	end
+	-- Quarry boulders by the river road, two thirds above the ground.
+	for _, at in QUARRY_ROCKS do
+		local r = 5 + (math.abs(at[1]) % 7) / 2
+		terrain:FillBall(Vector3.new(at[1], FlatAt(at[1], at[2]) + r / 3, at[2]), r, ROCK)
+	end
+
+	-- No grass blades near roads, pads and buildings: a gravel verge, then a ragged strip of short
+	-- grass (each Step of every edge reaching out by fixed noise) before the Grass.
 	for _, box in clearings do
 		local region = Region3.new(box.Min, box.Max):ExpandToGrid(4)
 		terrain:ReplaceMaterial(region, 4, GRASS, H.VergeMaterial)
 		Tick()
+	end
+	local V = H.VergeEdge
+	local function Reach(x: number, z: number): number
+		return V.Min + (V.Max - V.Min) * math.clamp(math.noise(x / 37.3, z / 37.3, 0.37) * 1.4 + 0.5, 0, 1)
+	end
+	local function Edge(x0: number, x1: number, y0: number, y1: number, z0: number, z1: number)
+		terrain:ReplaceMaterial(Region3.new(Vector3.new(x0, y0, z0), Vector3.new(x1, y1, z1)):ExpandToGrid(4), 4, GRASS, V.Material)
+		Tick()
+	end
+	for _, box in clearings do
+		local lo, hi = box.Min, box.Max
+		for x = lo.X - V.Max, hi.X + V.Max - 1, V.Step do
+			local xe = x + V.Step
+			Edge(x, xe, lo.Y, hi.Y, lo.Z - Reach(x, lo.Z), lo.Z)
+			Edge(x, xe, lo.Y, hi.Y, hi.Z, hi.Z + Reach(x, hi.Z))
+		end
+		for z = lo.Z, hi.Z - 1, V.Step do
+			local ze = z + V.Step
+			Edge(lo.X - Reach(lo.X, z), lo.X, lo.Y, hi.Y, z, ze)
+			Edge(hi.X, hi.X + Reach(hi.X, z), lo.Y, hi.Y, z, ze)
+		end
 	end
 	print(string.format("[NightThief] Valley terrain built in %.1f s (%d fills, %d grass clearings)", os.clock() - started, fills, #clearings))
 end

@@ -201,3 +201,29 @@ if player.Character then
 	task.spawn(OnCharacter, player.Character)
 end
 UpdatePrompts()
+
+---------------------------------------------------------------------------
+-- Truck hint: while you drive near the delivery truck, say how to get its crates.
+---------------------------------------------------------------------------
+local hint = Label(gui, Config.Truck.HintText)
+hint.AnchorPoint = Vector2.new(0.5, 0.5)
+hint.Position = UDim2.fromScale(0.5, 0.18)
+hint.Size = UDim2.fromScale(0.6, 0.05)
+hint.Visible = false
+
+task.spawn(function()
+	while true do
+		task.wait(0.5)
+		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+		local near = false
+		if root and Driving() then
+			for _, target in CollectionService:GetTagged("TrackedTarget") do
+				if target:IsA("BasePart") and target:GetAttribute("Label") == "Delivery truck"
+					and (target.Position - root.Position).Magnitude < Config.Truck.HintRange then
+					near = true
+				end
+			end
+		end
+		hint.Visible = near
+	end
+end)

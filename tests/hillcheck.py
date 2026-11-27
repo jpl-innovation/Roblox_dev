@@ -6,7 +6,9 @@ garages) and resolves the ground the way HillMap.BuildTerrain shapes it: the nat
 (support). Checks: road grades and corners, every road surface at least ROAD_LIFT above the
 ground under it (no terrain over a road), cuts no deeper than CarveHeight, the tunnel's rock
 roof, no road in the river, garage pads flat and 8 apart, spots clear and on level ground,
-the cable car clear of the ground, hairpin tiles meeting their roads, a triangle estimate.
+the cable car clear of the ground, hairpin tiles meeting their roads, a triangle estimate;
+pads at the ground's height (no drop off any garage, building or Scrapyard pad), driveways on the
+ground, and the stepped banks of pads cut into higher ground clear of other pads and spots.
 The Python copy of the ground maths is checked against the real HillLayout.luau when a
 standalone luau interpreter is given (third argument, $LUAU or `luau` on PATH).
 """
@@ -83,7 +85,10 @@ for side in ('East', 'West'):
     CRESTS[side] = [(float(z), float(h)) for z, h in re.findall(r'\{ %s, %s \}' % (NUM, NUM), part)]
 spots_block = block(lay, 'HillLayout.GARAGE_SPOTS = {', '\n}')
 GARAGES = [{k: float(v) for k, v in re.findall(r'(\w+) = ' + NUM, e)} for e in re.findall(r'\{ (X = [^}]*)\}', spots_block)]
-SUPPORT_GAP, CARVE, TUNNEL_H, PAD_CARVE = cnum('SupportGap'), cnum('CarveHeight'), cnum('TunnelHeight'), cnum('PadCarve')
+SUPPORT_GAP, CARVE, PAD_CARVE = cnum('SupportGap'), cnum('CarveHeight'), cnum('PadCarve')
+TUNNEL_H = max(cnum('TunnelHeight'), float(re.search(r'TunnelBore = \{[^}]*Height = ' + NUM, hill_cfg).group(1)))
+BATTER_STEP = float(re.search(r'PadBatter = \{ Step = ' + NUM, hill_cfg).group(1))
+BATTER_GRADE = float(re.search(r'PadBatter = \{[^}]*Grade = ' + NUM, hill_cfg).group(1))
 GRAVEL_WIDTH = cnum('GravelWidth')
 EASE_DIP, DRIVE_W, DRIVE_LIFT, PAD_MARGIN = hnum('EASE_DIP'), hnum('DRIVEWAY_WIDTH'), hnum('DRIVEWAY_LIFT'), hnum('PAD_MARGIN')
 BUILDING_PAD = tuple(float(v) for v in re.search(r'BUILDING_PAD = Vector2\.new\(%s, %s\)' % (NUM, NUM), src).groups())
@@ -129,8 +134,14 @@ def natural(x, z):
     over = abs(z) - EXTENT
     if over > 0:
         g = max(g, f + min(END_RISE, over * END_GRADE))
-    if SPUR['Z0'] <= z < SPUR['Z1'] and SPUR['TIP_X'] <= x < SPUR['X1']:
-        g = max(g, f + (SPUR['TOP'] - f) * (x - SPUR['TIP_X']) / (SPUR['X0'] - SPUR['TIP_X']) if x < SPUR['X0'] else SPUR['TOP'])
+    if SPUR['TIP_X'] <= x < SPUR['X1']:
+        def top(fl):
+            return fl + (SPUR['TOP'] - fl) * (x - SPUR['TIP_X']) / (SPUR['X0'] - SPUR['TIP_X']) if x < SPUR['X0'] else SPUR['TOP']
+        if SPUR['Z0'] <= z < SPUR['Z1']:
+            g = max(g, top(f))
+        elif x < SPUR['NOTCH_X0'] or x >= SPUR['NOTCH_X1']:
+            face = SPUR['Z0'] if z < SPUR['Z0'] else SPUR['Z1']
+            g = max(g, top(floor_at(face)) - abs(z - face) * SPUR['SLOPE'])
     return g
 
 
@@ -151,6 +162,14 @@ for i, g in enumerate(GARAGES):
 back = SCRAPYARD['X'] - SCRAPYARD['Facing'] * 52
 scrap_box = (min(SCRAPYARD['X'], back) - 4, max(SCRAPYARD['X'], back) + 4, SCRAPYARD['Z'] - 64, SCRAPYARD['Z'] + 64)
 flats.append({'box': scrap_box, 'top': SCRAPYARD['Y'], 'name': 'scrapyard'})
+
+
+def frange(a, b, step=4):
+    out, v = [], a
+    while v <= b:
+        out.append(v)
+        v += step
+    return out
 
 
 def inside(box, x, z, r=0.0):
@@ -415,6 +434,44 @@ for i, a in enumerate(flats):
         if A[0] < B[1] and B[0] < A[1] and A[2] < B[3] and B[2] < A[3] and a['top'] != b['top']:
             fail('FLATS OVERLAP AT DIFFERENT HEIGHTS', a['name'], b['name'])
 checked['flats'] = len(flats)
+# Garage, Scrapyard and building pads at the ground's height: never above the natural ground just
+# outside (a drop cars launch off). Where it is higher, HillMap steps the bank back (PadBatter):
+# the same steps here, and nothing else may stand in the ground they clear.
+n_fixed = len(re.findall(r'\{ (X0 = [^}]*)\}', block(src, 'local FLATS', '\n}')))
+batter_zones = []
+pad_points = 0
+for f in flats[n_fixed:]:
+    x0, x1, z0, z1 = f['box']
+    def ring(e):
+        a0, a1, b0, b1 = x0 - e - 2, x1 + e + 2, z0 - e - 2, z1 + e + 2
+        pts = [(a, b) for a in frange(a0, a1) for b in (b0, b1)] + [(a, b) for b in frange(b0, b1) for a in (a0, a1)]
+        return pts
+    for x, z in ring(0):
+        pad_points += 1
+        if natural(x, z) < f['top'] - 1:
+            fail('PAD ABOVE THE GROUND (a drop off its edge)', f['name'], (x, z), round(f['top'] - natural(x, z), 1))
+            break
+    steps = 0
+    while steps < 40 and any(natural(x, z) > f['top'] + steps * BATTER_STEP + 0.5 for x, z in ring(steps * BATTER_STEP / BATTER_GRADE)):
+        steps += 1
+    if steps:
+        e = steps * BATTER_STEP / BATTER_GRADE
+        batter_zones.append((f, (x0 - e, x1 + e, z0 - e, z1 + e), steps))
+checked['pad edge points'] = pad_points
+for f, zone, steps in batter_zones:
+    print('  %s cut into higher ground: bank %d steps (%g studs out)' % (f['name'], steps, steps * BATTER_STEP / BATTER_GRADE))
+    for g in flats:
+        B = g['box']
+        if g is not f and zone[0] < B[1] and B[0] < zone[1] and zone[2] < B[3] and B[2] < zone[3] and g['top'] > f['top'] + BATTER_STEP / 2:
+            fail('PAD BANK CUTS INTO', g['name'], 'from', f['name'])
+for name, pts in [(n, p) for n, p, _, _ in polys if n.startswith('Driveway')]:
+    a, b = pts[1], pts[2]
+    for i in range(9):
+        t = i / 8
+        x, y, z = (a[k] + (b[k] - a[k]) * t for k in range(3))
+        if abs(y - flat_at(x, z)) > 2:
+            fail('DRIVEWAY OFF THE GROUND (no barriers on driveways)', name, (round(x), round(z)), round(y - flat_at(x, z), 1))
+            break
 # Where a road comes onto a raised ledge or lookout at its height, no ditch between them.
 ditch_points = 0
 for f in flats:
@@ -505,8 +562,12 @@ for kind, r in [('CrateSpot', 1.5), ('HeapSpot', 6), ('WreckSpot', 10), ('DropZo
         for name, box in obstacles:
             if inside(box, x, z, r):
                 fail('SPOT IN', name, kind, s)
+        for f, zone, _ in batter_zones:
+            if inside(zone, x, z, r) and not inside(f['box'], x, z) and natural(x, z) > f['top'] + BATTER_STEP / 2:
+                fail('SPOT IN A PAD BANK', kind, s, f['name'])
         on_flat = [f for f in flat_boxes if inside(f['box'], x, z, -r)]
-        if not on_flat and not (abs(x) <= FOOT - r and not inside((SPUR['TIP_X'], SPUR['X1'], SPUR['Z0'], SPUR['Z1']), x, z, r)):
+        spur_run = (SPUR['TOP'] - min(floor_at(SPUR['Z0']), floor_at(SPUR['Z1']))) / SPUR['SLOPE']
+        if not on_flat and not (abs(x) <= FOOT - r and not inside((SPUR['TIP_X'], SPUR['X1'], SPUR['Z0'] - spur_run, SPUR['Z1'] + spur_run), x, z, r)):
             fail('SPOT ON A SLOPE (not on a flat or the valley floor)', kind, s)
         if not (-EXTENT + r < x < EXTENT - r and -EXTENT + r < z < EXTENT - r):
             fail('SPOT OUTSIDE THE MAP', kind, s)

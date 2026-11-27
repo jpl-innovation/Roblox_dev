@@ -191,8 +191,12 @@ function Garages.PlaceArt(name: string, cframe: CFrame, parent: Instance?): Mode
 	if not model then
 		return nil
 	end
+	local move = Config.GarageArt.ArtMoves[name]
 	for _, part in model:GetDescendants() do
 		if part:IsA("BasePart") then
+			if move and table.find(move.Parts, part.Name) then
+				part.CFrame += cframe:VectorToWorldSpace(move.Shift) -- cframe is the model's Root
+			end
 			part.Anchored = true
 			part.CanCollide, part.CanQuery, part.CanTouch = false, false, false
 			part.CastShadow = false -- phone budget: dressing casts no shadow
