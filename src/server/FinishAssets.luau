@@ -9,9 +9,87 @@
 -- Follows), anchors everything, parks the base at the origin and returns the Model (named as the asset).
 -- Parent it yourself. style "toy" swaps PBR for each part's flat palette colour.
 
-local FLIP_FRONT = true -- game copy: the first playtest showed the car nose at +Z -- set true if fronts come in facing +Z (check: GetawayCar's HeadlightL must be at its nose)
+local FLIP_FRONT = true -- the game loader check: with true, GetawayCar and PlayerCar face -Z
 
 local ASSETS: { [string]: any } = {
+	["BalloonCrate"] = {
+		["size"] = { 4.215, 6.7, 5.3 },
+		["center"] = { 0.0325, 3.35, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["BackEnd"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["Barrel"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["Chute"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 110, 190 },
+				["attrs"] = {
+					["FallsAway"] = true,
+				},
+			},
+			["Harness"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+				["attrs"] = {
+					["FallsAway"] = true,
+				},
+			},
+			["Hoops"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Lid"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["Tint"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "Contents",
+				["pos"] = { 0, 2.65, 0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 2.65, 0 },
+				["size"] = { 4.0, 4.8, 4.8 },
+			},
+		},
+		["joints"] = {
+			["Lid"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 2.1, 4.714, 0 },
+				["axis"] = { 0.0, 0.0, -1.0 },
+				["travel"] = { 0, 110 },
+				["secs"] = 0.5,
+				["ease"] = "Out",
+				["motion"] = "once",
+			},
+		},
+		["attrs"] = {
+			["RollRadius"] = 2.65,
+		},
+	},
 	["Bandit"] = {
 		["size"] = { 3.66, 5.6, 2.725 },
 		["center"] = { 0.0, 2.8, 0.0625 },
@@ -566,6 +644,1139 @@ local ASSETS: { [string]: any } = {
 		["joints"] = {
 		},
 	},
+	["CableCar"] = {
+		["size"] = { 13.22, 16.0362, 21.4 },
+		["center"] = { 0.0, 8.0181, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Bumpers"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["CabinLampL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["CabinLampL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["CabinLampR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["CabinLampR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["ControlBox"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 40, 165, 150 },
+			},
+			["ControlButtons"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["CornerPosts"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["Floor"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["FloorStuds"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["GateBack"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["GateFront"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["GripCarriage"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["GripWheels"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["Hanger"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Keel"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["MarkerLampBack"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 168, 30 },
+			},
+			["MarkerLampBack_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+				["hidden"] = true,
+			},
+			["MarkerLampFront"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 168, 30 },
+			},
+			["MarkerLampFront_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+				["hidden"] = true,
+			},
+			["NumberPanels"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["Railings"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["Roof"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["RoofStripe"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["TreadStrips"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelChocks"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "CarPad",
+				["pos"] = { 0, 0.8, 0 },
+				["size"] = { 7, 0.2, 13 },
+			},
+			{
+				["name"] = "Grip",
+				["pos"] = { 0, 14.8, 0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 0.4, 0 },
+				["size"] = { 12, 0.8, 20 },
+			},
+			{
+				["pos"] = { -5.8, 1.8, 0 },
+				["size"] = { 0.4, 2.0, 19.2 },
+			},
+			{
+				["pos"] = { 5.8, 1.8, 0 },
+				["size"] = { 0.4, 2.0, 19.2 },
+			},
+		},
+		["joints"] = {
+			["GateFront"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 0, 0.8, -9.85 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 90 },
+				["secs"] = 0.6,
+				["ease"] = "InOut",
+				["motion"] = "toggle",
+			},
+			["GateBack"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 0, 0.8, 9.85 },
+				["axis"] = { 1.0, 0.0, -0.0 },
+				["travel"] = { 0, 90 },
+				["secs"] = 0.6,
+				["ease"] = "InOut",
+				["motion"] = "toggle",
+			},
+		},
+		["attrs"] = {
+			["SwayPivot"] = "Grip",
+		},
+	},
+	["CableCar_LOD"] = {
+		["size"] = { 13.2047, 16.0612, 21.38 },
+		["center"] = { 0.0, 8.0306, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Bumpers"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["CabinLampL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["CabinLampL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["CabinLampR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["CabinLampR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["ControlBox"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 40, 165, 150 },
+			},
+			["ControlButtons"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["CornerPosts"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["Floor"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["FloorStuds"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["GateBack"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["GateFront"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["GripCarriage"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["GripWheels"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["Hanger"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Keel"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["MarkerLampBack"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 168, 30 },
+			},
+			["MarkerLampBack_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+				["hidden"] = true,
+			},
+			["MarkerLampFront"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 168, 30 },
+			},
+			["MarkerLampFront_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+				["hidden"] = true,
+			},
+			["NumberPanels"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["Railings"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["Roof"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["RoofStripe"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["TreadStrips"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelChocks"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "CarPad",
+				["pos"] = { 0, 0.8, 0 },
+				["size"] = { 7, 0.2, 13 },
+			},
+			{
+				["name"] = "Grip",
+				["pos"] = { 0, 14.8, 0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 0.4, 0 },
+				["size"] = { 12, 0.8, 20 },
+			},
+			{
+				["pos"] = { -5.8, 1.8, 0 },
+				["size"] = { 0.4, 2.0, 19.2 },
+			},
+			{
+				["pos"] = { 5.8, 1.8, 0 },
+				["size"] = { 0.4, 2.0, 19.2 },
+			},
+		},
+		["joints"] = {
+			["GateFront"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 0, 0.8, -9.85 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 90 },
+				["secs"] = 0.6,
+				["ease"] = "InOut",
+				["motion"] = "toggle",
+			},
+			["GateBack"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 0, 0.8, 9.85 },
+				["axis"] = { 1.0, 0.0, -0.0 },
+				["travel"] = { 0, 90 },
+				["secs"] = 0.6,
+				["ease"] = "InOut",
+				["motion"] = "toggle",
+			},
+		},
+		["attrs"] = {
+			["SwayPivot"] = "Grip",
+		},
+	},
+	["CableStationHigh"] = {
+		["size"] = { 20.4, 33.2, 44.0606 },
+		["center"] = { 0.0, 9.4, 8.0303 },
+		["rigged"] = false,
+		["parts"] = {
+			["BarrierArm"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["BarrierPost"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["BarrierStripes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+				["follows"] = "BarrierArm",
+			},
+			["BullWheel"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["Deck"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["EdgeDots"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["EntryRamp"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["FlagPole"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Frame"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 40, 60, 120 },
+			},
+			["Legs"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["Lookout"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["Pennant"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["RampKerbs"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["Roof"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["SnowCap"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["StationLamp"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["StationLamp_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["WheelShaft"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "Dock",
+				["pos"] = { 0, 0, 0 },
+				["size"] = { 7, 0.2, 13 },
+			},
+			{
+				["name"] = "CarPad",
+				["pos"] = { 0, 0, 0 },
+				["size"] = { 7, 0.2, 13 },
+			},
+			{
+				["name"] = "CableEnd",
+				["pos"] = { 0, 14, 10 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "RampFoot",
+				["pos"] = { 0, -4, 30 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, -0.6, 0 },
+				["size"] = { 18, 1.2, 28 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { 0, -2.4, 22 },
+				["size"] = { 12, 0.8, 16.4924 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9701, -0.2425, 0.0, 0.2425, 0.9701 },
+			},
+			{
+				["pos"] = { -8.4, 9, 19 },
+				["size"] = { 1.2, 18, 1.2 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { -8.4, 9, 3 },
+				["size"] = { 1.2, 18, 1.2 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { 8.4, 9, 19 },
+				["size"] = { 1.2, 18, 1.2 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { 8.4, 9, 3 },
+				["size"] = { 1.2, 18, 1.2 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+		},
+		["joints"] = {
+			["BullWheel"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 0, 14, 14 },
+				["axis"] = { 0.0, 1.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 4.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["BarrierArm"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -6.0, 1.4, 14.6 },
+				["axis"] = { 0.0, 0.0, 1.0 },
+				["travel"] = { 0, 85 },
+				["secs"] = 1.2,
+				["ease"] = "InOut",
+				["motion"] = "toggle",
+			},
+		},
+	},
+	["CableStationLow"] = {
+		["size"] = { 22.1925, 27.0, 44.0606 },
+		["center"] = { -1.0962, 6.3, 8.0303 },
+		["rigged"] = false,
+		["parts"] = {
+			["BarrierArm"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["BarrierPost"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["BarrierStripes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+				["follows"] = "BarrierArm",
+			},
+			["BoothRoof"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["BoothWindow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+			},
+			["BullWheel"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["Deck"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["EdgeDots"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["EntryRamp"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["Frame"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 40, 165, 150 },
+			},
+			["Legs"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["RampKerbs"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["Roof"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["StationLamp"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["StationLamp_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["TicketBooth"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 40, 165, 150 },
+			},
+			["WheelShaft"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "Dock",
+				["pos"] = { 0, 0, 0 },
+				["size"] = { 7, 0.2, 13 },
+			},
+			{
+				["name"] = "CarPad",
+				["pos"] = { 0, 0, 0 },
+				["size"] = { 7, 0.2, 13 },
+			},
+			{
+				["name"] = "CableEnd",
+				["pos"] = { 0, 14, 10 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "RampFoot",
+				["pos"] = { 0, -4, 30 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, -0.6, 0 },
+				["size"] = { 18, 1.2, 28 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { 0, -2.4, 22 },
+				["size"] = { 12, 0.8, 16.4924 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9701, -0.2425, 0.0, 0.2425, 0.9701 },
+			},
+			{
+				["pos"] = { -8.4, 9, 19 },
+				["size"] = { 1.2, 18, 1.2 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { -8.4, 9, 3 },
+				["size"] = { 1.2, 18, 1.2 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { 8.4, 9, 19 },
+				["size"] = { 1.2, 18, 1.2 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { 8.4, 9, 3 },
+				["size"] = { 1.2, 18, 1.2 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+		},
+		["joints"] = {
+			["BullWheel"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 0, 14, 14 },
+				["axis"] = { 0.0, 1.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 4.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["BarrierArm"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -6.0, 1.4, 14.6 },
+				["axis"] = { 0.0, 0.0, 1.0 },
+				["travel"] = { 0, 85 },
+				["secs"] = 1.2,
+				["ease"] = "InOut",
+				["motion"] = "toggle",
+			},
+		},
+	},
+	["CableTower"] = {
+		["size"] = { 26.0, 16.815, 3.6379 },
+		["center"] = { 0.0, 8.4075, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Beam"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["Footings"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["Legs"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["TowerLamp"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 232, 40, 44 },
+			},
+			["TowerLamp_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+				["hidden"] = true,
+			},
+			["WheelA"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["WheelB"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["WheelBrackets"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "CableTop",
+				["pos"] = { 0, 15.0, 0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { -11.5, 7.5, 0 },
+				["size"] = { 1.6, 15.0, 1.6 },
+			},
+			{
+				["pos"] = { 11.5, 7.5, 0 },
+				["size"] = { 1.6, 15.0, 1.6 },
+			},
+		},
+		["joints"] = {
+			["WheelA"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 0, 15.45, -1.0 },
+				["axis"] = { 1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelB"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 0, 15.45, 1.0 },
+				["axis"] = { 1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+		},
+	},
+	["CarWashTunnel"] = {
+		["size"] = { 34.4, 26.9, 64.0 },
+		["center"] = { 0.0, 5.45, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Surface"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 78, 82, 96 },
+			},
+			["Skirt"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["BarrierL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["BarrierR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["Dashes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["WashWalls"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 210, 230 },
+			},
+			["WashRoof"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["RoofStripe"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 110, 190 },
+			},
+			["BrushL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 70, 130, 255 },
+			},
+			["BrushR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 110, 190 },
+			},
+			["BrushTop"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["Axles"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["BubbleSign"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["SignPosts"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WashLamp1"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["WashLamp1_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 60, 210, 230 },
+				["hidden"] = true,
+			},
+			["WashLamp2"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["WashLamp2_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 60, 210, 230 },
+				["hidden"] = true,
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "RoadIn",
+				["pos"] = { 0.0, 0.0, 32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "RoadOut",
+				["pos"] = { 0.0, 0.0, -32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path1",
+				["pos"] = { 0.0, 0.0, 28.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path2",
+				["pos"] = { 0.0, 0.0, 20.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path3",
+				["pos"] = { 0.0, 0.0, 12.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path4",
+				["pos"] = { 0.0, 0.0, 4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path5",
+				["pos"] = { 0.0, 0.0, -4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path6",
+				["pos"] = { 0.0, 0.0, -12.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path7",
+				["pos"] = { 0.0, 0.0, -20.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path8",
+				["pos"] = { 0.0, 0.0, -28.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { -13.0, 0.75, 28.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, 20.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, 12.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, 4.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, -4.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, -12.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, -20.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, -28.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, 28.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, 20.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, 12.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, 4.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, -4.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, -12.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, -20.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, -28.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 28.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 20.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 12.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 4.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -4.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -12.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -20.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -28.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -15.25, 6, 0 },
+				["size"] = { 2.5, 12, 40 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { 15.25, 6, 0 },
+				["size"] = { 2.5, 12, 40 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { 0, 12.8, 0 },
+				["size"] = { 34, 1.6, 42 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+		},
+		["joints"] = {
+			["BrushL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -10.5, 4.6, 0 },
+				["axis"] = { 0.0, 1.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.2,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["BrushR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 10.5, 4.6, 0 },
+				["axis"] = { 0.0, 1.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.2,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["BrushTop"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 0, 8.6, -8 },
+				["axis"] = { 1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.2,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+		},
+	},
 	["CargoBox"] = {
 		["size"] = { 2.355, 1.4, 2.94 },
 		["center"] = { 0.0025, 0.7, -0.04 },
@@ -753,6 +1964,156 @@ local ASSETS: { [string]: any } = {
 			},
 		},
 	},
+	["CargoPlaneCrashed"] = {
+		["size"] = { 39.8377, 19.5914, 33.9723 },
+		["center"] = { -0.4178, 6.8326, 3.4003 },
+		["rigged"] = false,
+		["parts"] = {
+			["BoxBands"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 70, 130, 255 },
+			},
+			["Debris"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Furrow"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["Fuselage"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["Gingham"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["Hatch"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["NacelleL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["NacelleR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["NavLightL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 232, 40, 44 },
+			},
+			["NavLightL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+				["hidden"] = true,
+			},
+			["NavLightR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 80, 200, 90 },
+			},
+			["NavLightR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 80, 200, 90 },
+				["hidden"] = true,
+			},
+			["PropL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["PropR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["SpilledBoxes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 212, 172, 112 },
+			},
+			["Tail"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 70, 130, 255 },
+			},
+			["Windows"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+			},
+			["WingL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["WingR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "CarPad",
+				["pos"] = { 14, 0.4, -22 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "ChestSpot",
+				["pos"] = { -6.5963, 0.4, -14.987 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "LootSpot1",
+				["pos"] = { -24, 0.4, -6 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "LootSpot2",
+				["pos"] = { 22, 0.4, 6 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "LootSpot3",
+				["pos"] = { -4, 0.4, 24 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "LootSpot4",
+				["pos"] = { 20, 0.4, -10 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 1.869, 3.5, 4.4711 },
+				["size"] = { 8, 7, 30 },
+				["rot"] = { -0.866, 0.0, -0.5, 0.0, 1.0, 0.0, 0.5, 0.0, -0.866 },
+			},
+			{
+				["pos"] = { 0, 7, 0 },
+				["size"] = { 40, 1.0, 5 },
+				["rot"] = { -0.866, 0.0, -0.5, 0.0, 1.0, 0.0, 0.5, 0.0, -0.866 },
+			},
+		},
+		["joints"] = {
+		},
+	},
 	["Cart"] = {
 		["size"] = { 6.0179, 2.8, 7.6021 },
 		["center"] = { 0.0, 1.4, 0.0239 },
@@ -878,6 +2239,72 @@ local ASSETS: { [string]: any } = {
 			},
 		},
 	},
+	["CartCrate"] = {
+		["size"] = { 2.51, 2.33, 3.4709 },
+		["center"] = { 0.005, 1.135, 0.0531 },
+		["rigged"] = false,
+		["parts"] = {
+			["Cracks"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+				["hidden"] = true,
+			},
+			["Crate"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["Lid"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["Slats"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["Splinters"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+				["hidden"] = true,
+			},
+			["Tint"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "Contents",
+				["pos"] = { 0, 1.0, 0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 1.1, 0 },
+				["size"] = { 2.5, 2.2, 2.5 },
+			},
+		},
+		["joints"] = {
+			["Lid"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 0, 2.15, 1.25 },
+				["axis"] = { 1.0, 0.0, -0.0 },
+				["travel"] = { 0, 100 },
+				["secs"] = 0.4,
+				["ease"] = "Out",
+				["motion"] = "once",
+			},
+		},
+	},
 	["CashBag"] = {
 		["size"] = { 1.5464, 1.505, 1.2575 },
 		["center"] = { 0.0, 0.7525, -0.0 },
@@ -999,6 +2426,176 @@ local ASSETS: { [string]: any } = {
 		["joints"] = {
 		},
 	},
+	["CrateCart"] = {
+		["size"] = { 6.5034, 5.0, 12.52 },
+		["center"] = { 0.0, 2.5, -0.51 },
+		["rigged"] = false,
+		["parts"] = {
+			["Body"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["CouplerPlate"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["DeckSlats"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["Hitch"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["HitchGlow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 200, 40 },
+			},
+			["HitchGlow_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+				["hidden"] = true,
+			},
+			["HubFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "WheelFL",
+			},
+			["HubFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "WheelFR",
+			},
+			["HubRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "WheelRL",
+			},
+			["HubRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "WheelRR",
+			},
+			["Patches"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 40, 165, 150 },
+			},
+			["Rails"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["TailLamp"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 232, 40, 44 },
+			},
+			["TailLamp_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+				["hidden"] = true,
+			},
+			["WheelFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "HitchFront",
+				["pos"] = { 0, 1.2, -6.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "CouplerRear",
+				["pos"] = { 0, 1.2, 6.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "CratePad",
+				["pos"] = { 0, 3.9, 0 },
+				["size"] = { 3.2, 0.2, 3.2 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 2.5, 0 },
+				["size"] = { 6.0, 3.0, 9.0 },
+			},
+		},
+		["joints"] = {
+			["WheelFL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -2.7, 1.0, -3 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelFR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 2.7, 1.0, -3 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -2.7, 1.0, 3 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 2.7, 1.0, 3 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+		},
+		["attrs"] = {
+			["PaintSchemes"] = "255,150,40;70,130,255;80,200,90",
+		},
+	},
 	["Crusher"] = {
 		["size"] = { 11.2, 19.8385, 17.0 },
 		["center"] = { 0.0, 9.9193, -0.0 },
@@ -1107,6 +2704,324 @@ local ASSETS: { [string]: any } = {
 			{
 				["pos"] = { -0.4896, 3.5, 1.8919 },
 				["size"] = { 2.4, 7, 2.4 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["DecadeSign1"] = {
+		["size"] = { 11.0081, 6.4251, 2.6742 },
+		["center"] = { -8.0, 12.4875, -33.5621 },
+		["rigged"] = false,
+		["parts"] = {
+			["Glow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["Glow_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["Nails"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Planks"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["Ropes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 212, 172, 112 },
+			},
+			["SignArms"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["TextArea"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "Sign",
+				["pos"] = { -8, 11.0, -31.7 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { -8, 11.0, -32.4 },
+				["size"] = { 11, 4, 0.4 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["DecadeSign2"] = {
+		["size"] = { 14.94, 6.54, 0.67 },
+		["center"] = { -8.0, 11.3, -32.535 },
+		["rigged"] = false,
+		["parts"] = {
+			["Board"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 40, 165, 150 },
+			},
+			["Glow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 70, 70 },
+			},
+			["Glow_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+				["hidden"] = true,
+			},
+			["TextArea"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "Sign",
+				["pos"] = { -8, 11.0, -31.7 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { -8, 11.3, -32.4 },
+				["size"] = { 14, 5.4, 0.5 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["DecadeSign3"] = {
+		["size"] = { 13.0182, 5.9, 0.615 },
+		["center"] = { -8.0, 12.05, -32.5075 },
+		["rigged"] = false,
+		["parts"] = {
+			["Board"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+			},
+			["Glow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["Glow_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+				["hidden"] = true,
+			},
+			["Sunburst"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["TextArea"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "Sign",
+				["pos"] = { -8, 11.0, -31.7 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { -8, 11.8, -32.4 },
+				["size"] = { 13, 5.6, 0.5 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["DecadeSign4"] = {
+		["size"] = { 12.7754, 4.5, 0.88 },
+		["center"] = { -7.75, 11.0, -32.48 },
+		["rigged"] = false,
+		["parts"] = {
+			["Board"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["Bolts"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 210, 230 },
+			},
+			["Brackets"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["Glow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 110, 190 },
+			},
+			["Glow_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 110, 190 },
+				["hidden"] = true,
+			},
+			["TextArea"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 170, 80, 255 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "Sign",
+				["pos"] = { -8, 11.0, -31.7 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { -8, 11.0, -32.4 },
+				["size"] = { 12.6, 3.8, 0.5 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["DecadeSign5"] = {
+		["size"] = { 12.4, 4.39, 0.59 },
+		["center"] = { -8.0, 11.145, -32.445 },
+		["rigged"] = false,
+		["parts"] = {
+			["Board"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["Bolts"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Checker"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["ChromeTrim"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Glow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 150, 226, 60 },
+			},
+			["Glow_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 150, 226, 60 },
+				["hidden"] = true,
+			},
+			["TextArea"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "Sign",
+				["pos"] = { -8, 11.0, -31.7 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { -8, 11.0, -32.4 },
+				["size"] = { 12.4, 4.2, 0.5 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["DecadeSign6"] = {
+		["size"] = { 12.4, 4.96, 1.25 },
+		["center"] = { -8.0, 11.78, -32.425 },
+		["rigged"] = false,
+		["parts"] = {
+			["Caps"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Frame"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Glow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 245, 245, 250 },
+			},
+			["Glow_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+				["hidden"] = true,
+			},
+			["Hangers"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Screws"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["TextArea"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 40, 60, 120 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "Sign",
+				["pos"] = { -8, 11.0, -31.7 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { -8, 11.0, -32.4 },
+				["size"] = { 12.4, 3.4, 1.0 },
 			},
 		},
 		["joints"] = {
@@ -1500,6 +3415,429 @@ local ASSETS: { [string]: any } = {
 				["axis"] = { -1.0, 0.0, -0.0 },
 				["travel"] = { 0, 360 },
 			},
+		},
+	},
+	["DepotGate"] = {
+		["size"] = { 32.0, 16.2, 34.1 },
+		["center"] = { 0.0, 8.1, -3.05 },
+		["rigged"] = false,
+		["parts"] = {
+			["Cladding"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 40, 60, 120 },
+			},
+			["CornerRibs"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 40, 60, 120 },
+			},
+			["CrateLogo"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+			},
+			["CrateStack"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["Floor"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["Gantry"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["LampGreen"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 150, 156, 168 },
+			},
+			["LampGreen_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 80, 200, 90 },
+				["hidden"] = true,
+			},
+			["LampRed"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 150, 156, 168 },
+			},
+			["LampRed_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+				["hidden"] = true,
+			},
+			["RollerDoor"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Roof"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["SignalBox"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Visors"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Walls"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 40, 165, 150 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "TruckStart",
+				["pos"] = { 0, 0, -15.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "DoorTop",
+				["pos"] = { 0, 13, -12.6 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 7.5, 12.4 },
+				["size"] = { 30, 15, 1.2 },
+			},
+			{
+				["pos"] = { -14.4, 7.5, 0 },
+				["size"] = { 1.2, 15, 26 },
+			},
+			{
+				["pos"] = { -15, 6.5, -19.0 },
+				["size"] = { 0.9, 13, 0.9 },
+			},
+			{
+				["pos"] = { 14.4, 7.5, 0 },
+				["size"] = { 1.2, 15, 26 },
+			},
+			{
+				["pos"] = { 15, 6.5, -19.0 },
+				["size"] = { 0.9, 13, 0.9 },
+			},
+			{
+				["pos"] = { 0, 15.3, 0 },
+				["size"] = { 32, 0.6, 28 },
+			},
+		},
+		["joints"] = {
+			["RollerDoor"] = {
+				["kind"] = "slide",
+				["pivot"] = { 0, 0.2, -12.6 },
+				["axis"] = { 0.0, 1.0, -0.0 },
+				["travel"] = { 0, 11.6 },
+				["secs"] = 3.0,
+				["ease"] = "InOut",
+				["motion"] = "toggle",
+			},
+		},
+	},
+	["DepotGate_LOD"] = {
+		["size"] = { 32.0403, 16.2, 34.1104 },
+		["center"] = { 0.0, 8.1, -3.035 },
+		["rigged"] = false,
+		["parts"] = {
+			["Cladding"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 40, 60, 120 },
+			},
+			["CornerRibs"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 40, 60, 120 },
+			},
+			["CrateLogo"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+			},
+			["CrateStack"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["Floor"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["Gantry"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["LampGreen"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 150, 156, 168 },
+			},
+			["LampGreen_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 80, 200, 90 },
+				["hidden"] = true,
+			},
+			["LampRed"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 150, 156, 168 },
+			},
+			["LampRed_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+				["hidden"] = true,
+			},
+			["RollerDoor"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Roof"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["SignalBox"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Visors"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Walls"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 40, 165, 150 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "TruckStart",
+				["pos"] = { 0, 0, -15.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "DoorTop",
+				["pos"] = { 0, 13, -12.6 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 7.5, 12.4 },
+				["size"] = { 30, 15, 1.2 },
+			},
+			{
+				["pos"] = { -14.4, 7.5, 0 },
+				["size"] = { 1.2, 15, 26 },
+			},
+			{
+				["pos"] = { -15, 6.5, -19.0 },
+				["size"] = { 0.9, 13, 0.9 },
+			},
+			{
+				["pos"] = { 14.4, 7.5, 0 },
+				["size"] = { 1.2, 15, 26 },
+			},
+			{
+				["pos"] = { 15, 6.5, -19.0 },
+				["size"] = { 0.9, 13, 0.9 },
+			},
+			{
+				["pos"] = { 0, 15.3, 0 },
+				["size"] = { 32, 0.6, 28 },
+			},
+		},
+		["joints"] = {
+			["RollerDoor"] = {
+				["kind"] = "slide",
+				["pivot"] = { 0, 0.2, -12.6 },
+				["axis"] = { 0.0, 1.0, -0.0 },
+				["travel"] = { 0, 11.6 },
+				["secs"] = 3.0,
+				["ease"] = "InOut",
+				["motion"] = "toggle",
+			},
+		},
+	},
+	["DragStrip"] = {
+		["size"] = { 27.7511, 10.7, 31.0 },
+		["center"] = { 0.0, 5.35, 11.5 },
+		["rigged"] = false,
+		["parts"] = {
+			["Checker"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["Cones"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+			},
+			["LaneLines"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["LightAmber1"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 150, 156, 168 },
+			},
+			["LightAmber1_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+				["hidden"] = true,
+			},
+			["LightAmber2"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 150, 156, 168 },
+			},
+			["LightAmber2_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+				["hidden"] = true,
+			},
+			["LightAmber3"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 150, 156, 168 },
+			},
+			["LightAmber3_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+				["hidden"] = true,
+			},
+			["LightGreen"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 150, 156, 168 },
+			},
+			["LightGreen_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 80, 200, 90 },
+				["hidden"] = true,
+			},
+			["LightRed"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 150, 156, 168 },
+			},
+			["LightRed_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+				["hidden"] = true,
+			},
+			["StartLine"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["Tree"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["TreeBase"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "LaneL",
+				["pos"] = { -6, 0, 1.5 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "LaneR",
+				["pos"] = { 6, 0, 1.5 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 4, -2.5 },
+				["size"] = { 2.6, 8, 1.2 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["ForestEdge"] = {
+		["size"] = { 8.9628, 2.4653, 58.7039 },
+		["center"] = { 0.1212, 0.7674, -0.0256 },
+		["rigged"] = false,
+		["parts"] = {
+			["Roots"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["Stumps"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["MushroomStems"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["MushroomCaps"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["Ferns"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 80, 200, 90 },
+			},
+		},
+		["markers"] = {  },
+		["colliders"] = {
+			{
+				["pos"] = { 0, 1, 0 },
+				["size"] = { 5, 2, 64 },
+			},
+		},
+		["joints"] = {
 		},
 	},
 	["Garage"] = {
@@ -3516,6 +5854,492 @@ local ASSETS: { [string]: any } = {
 			},
 		},
 	},
+	["GarageDress1"] = {
+		["size"] = { 27.9789, 10.68, 16.78 },
+		["center"] = { -8.4905, 5.66, -11.89 },
+		["rigged"] = false,
+		["parts"] = {
+			["Crates"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["FeedSack"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["Glow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["Glow_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+				["hidden"] = true,
+			},
+			["HayBales"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["Horseshoe"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["LanternCord"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["LanternFrame"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["MilkChurns"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["WagonWheel"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+		},
+		["markers"] = {  },
+		["colliders"] = {
+			{
+				["pos"] = { -20, 1.6, -10 },
+				["size"] = { 5, 2.4, 4 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["GarageDress2"] = {
+		["size"] = { 27.8724, 9.65, 13.1706 },
+		["center"] = { -8.3362, 5.225, -9.5147 },
+		["rigged"] = false,
+		["parts"] = {
+			["CanLabels"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["ClockRim"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["Compressor"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 40, 165, 150 },
+			},
+			["Glow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 246, 232, 200 },
+			},
+			["Glow_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+				["hidden"] = true,
+			},
+			["OilCans"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["OilDrop"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["OilDrum"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 40, 165, 150 },
+			},
+			["Stool"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["TinSign"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["TyreStack"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+		},
+		["markers"] = {  },
+		["colliders"] = {
+			{
+				["pos"] = { -20.5, 1.4, -10 },
+				["size"] = { 3, 2.2, 3 },
+			},
+			{
+				["pos"] = { -21.2, 1.8, -15 },
+				["size"] = { 2.2, 2.8, 2.2 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["GarageDress3"] = {
+		["size"] = { 27.5339, 11.805, 8.4518 },
+		["center"] = { -8.1831, 6.2975, -12.2902 },
+		["rigged"] = false,
+		["parts"] = {
+			["Beanbag"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 170, 80, 255 },
+			},
+			["Fan"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["FanRod"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Glow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 110, 190 },
+			},
+			["Glow_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 110, 190 },
+				["hidden"] = true,
+			},
+			["LavaBase"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+			},
+			["Plant"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 80, 200, 90 },
+			},
+			["Pot"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["RadioDial"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["RadioTable"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["RecordCrate"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["Rug"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["Sofa"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+			},
+		},
+		["markers"] = {  },
+		["colliders"] = {
+			{
+				["pos"] = { -20.8, 1.2, -12 },
+				["size"] = { 2, 1.6, 4.6 },
+			},
+		},
+		["joints"] = {
+			["Fan"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -10, 11, -15 },
+				["axis"] = { 0.0, 1.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 2.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+		},
+	},
+	["GarageDress4"] = {
+		["size"] = { 28.5, 9.81, 8.9808 },
+		["center"] = { -8.25, 5.305, -7.9904 },
+		["rigged"] = false,
+		["parts"] = {
+			["Arcade"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 170, 80, 255 },
+			},
+			["ArcadeControls"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 110, 190 },
+			},
+			["ArcadeScreen"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["Boombox"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["ClockCase"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["ClockHands"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 210, 230 },
+			},
+			["Cones"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+			},
+			["Glow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 110, 190 },
+			},
+			["Glow_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 110, 190 },
+				["hidden"] = true,
+			},
+			["MiniFridge"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["Skateboard"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 210, 230 },
+			},
+			["Speakers"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+		},
+		["markers"] = {  },
+		["colliders"] = {
+			{
+				["pos"] = { -21.5, 2.8, -10 },
+				["size"] = { 2, 4.8, 1.8 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["GarageDress5"] = {
+		["size"] = { 28.2, 9.2845, 11.1653 },
+		["center"] = { -8.5, 5.0373, -9.1327 },
+		["rigged"] = false,
+		["parts"] = {
+			["Drawer"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["FloorJack"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["Glow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 150, 226, 60 },
+			},
+			["Glow_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 150, 226, 60 },
+				["hidden"] = true,
+			},
+			["GraffitiDot"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 110, 190 },
+			},
+			["GraffitiStar"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 226, 60 },
+			},
+			["GraffitiZig"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 210, 230 },
+			},
+			["SprayRack"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 170, 80, 255 },
+			},
+			["ToolChest"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["TyreStacks"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+		},
+		["markers"] = {  },
+		["colliders"] = {
+			{
+				["pos"] = { -21.5, 1.8, -10 },
+				["size"] = { 2.2, 2.8, 4.8 },
+			},
+			{
+				["pos"] = { -18, 1.6, -9 },
+				["size"] = { 2.6, 2.4, 1.4 },
+			},
+		},
+		["joints"] = {
+			["Drawer"] = {
+				["kind"] = "slide",
+				["pivot"] = { -18, 2.2, -8.25 },
+				["axis"] = { 0.0, 0.0, 1.0 },
+				["travel"] = { 0, 1.5 },
+				["secs"] = 0.4,
+				["ease"] = "Out",
+				["motion"] = "toggle",
+			},
+		},
+	},
+	["GarageDress6"] = {
+		["size"] = { 27.1, 11.35, 16.275 },
+		["center"] = { -8.45, 6.075, -11.6625 },
+		["rigged"] = false,
+		["parts"] = {
+			["Drawer"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 70, 130, 255 },
+			},
+			["Fan"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["FlatScreen"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["Glow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 245, 245, 250 },
+			},
+			["Glow_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+				["hidden"] = true,
+			},
+			["SpotTrack"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["Stool"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["ToolChest"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Tools"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["ToolWall"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["WaterBottle"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.4,
+				["color"] = { 175, 222, 240 },
+			},
+			["WaterCooler"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+		},
+		["markers"] = {  },
+		["colliders"] = {
+			{
+				["pos"] = { -20.5, 1.9, -9 },
+				["size"] = { 3, 3, 1.5 },
+			},
+		},
+		["joints"] = {
+			["Drawer"] = {
+				["kind"] = "slide",
+				["pivot"] = { -20.5, 2.7, -8.2 },
+				["axis"] = { 0.0, 0.0, 1.0 },
+				["travel"] = { 0, 1.5 },
+				["secs"] = 0.4,
+				["ease"] = "Out",
+				["motion"] = "toggle",
+			},
+			["Fan"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -8, 11.6, -18 },
+				["axis"] = { 0.0, 1.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+		},
+	},
 	["Garage_LOD"] = {
 		["size"] = { 31.438, 15.6326, 24.6322 },
 		["center"] = { 0.0, 7.8501, -0.1039 },
@@ -5032,6 +7856,432 @@ local ASSETS: { [string]: any } = {
 			},
 		},
 	},
+	["GoldenWreck"] = {
+		["size"] = { 9.7242, 10.1371, 13.9 },
+		["center"] = { 0.0, 5.0686, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Bumpers"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+			},
+			["Crown"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+			},
+			["EngineBay"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+				["attrs"] = {
+					["Strip"] = 3,
+				},
+			},
+			["Halo"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 200, 40 },
+			},
+			["Halo_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+				["hidden"] = true,
+			},
+			["Hood"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["attrs"] = {
+					["Strip"] = 2,
+				},
+			},
+			["Lamps"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["Mattress"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["MattressStripes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 70, 130, 255 },
+			},
+			["Ropes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["Rust"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 186, 98, 52 },
+			},
+			["SeatBack"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+				["attrs"] = {
+					["Strip"] = 5,
+				},
+			},
+			["SeatFront"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+				["attrs"] = {
+					["Strip"] = 4,
+				},
+			},
+			["Shell"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+			},
+			["Sparkles"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["WheelFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+				["attrs"] = {
+					["Strip"] = 1,
+				},
+			},
+			["WheelFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+				["attrs"] = {
+					["Strip"] = 1,
+				},
+			},
+			["WheelRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+				["attrs"] = {
+					["Flat"] = true,
+					["Strip"] = 1,
+				},
+			},
+			["WheelRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+				["attrs"] = {
+					["Strip"] = 1,
+				},
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "TowPoint",
+				["pos"] = { 0, 1.2, -7.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "BeaconTop",
+				["pos"] = { 0, 10.875, 0.25 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0.0, 2.8125, -0.0 },
+				["size"] = { 6.98, 5.625, 13.9 },
+			},
+		},
+		["joints"] = {
+			["WheelFL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -2.97, 1.25, -4.3 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelFR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 2.97, 1.25, -4.3 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -2.97, 0.975, 4.3 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 2.97, 1.25, 4.3 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+		},
+	},
+	["GravelSlope"] = {
+		["size"] = { 32.1927, 33.4944, 64.3274 },
+		["center"] = { 2.0964, 8.7519, -0.112 },
+		["rigged"] = false,
+		["parts"] = {
+			["Surface"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 196, 164, 118 },
+			},
+			["Skirt"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["BarrierL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["BarrierR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["Ruts"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["Pebbles"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 212, 172, 112 },
+			},
+			["SlideSign"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["SlideSignCar"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["SlideSignPost"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "RoadIn",
+				["pos"] = { 0.0, 0.0, 32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "RoadOut",
+				["pos"] = { 0.0, 24.0, -32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path1",
+				["pos"] = { 0.0, 0.5517, 28.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.964, -0.2659, 0.0, 0.2659, 0.964 },
+			},
+			{
+				["name"] = "Path2",
+				["pos"] = { 0.0, 3.7241, 20.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.924, -0.3824, 0.0, 0.3824, 0.924 },
+			},
+			{
+				["name"] = "Path3",
+				["pos"] = { 0.0, 7.0345, 12.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.924, -0.3824, 0.0, 0.3824, 0.924 },
+			},
+			{
+				["name"] = "Path4",
+				["pos"] = { 0.0, 10.3448, 4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.924, -0.3824, 0.0, 0.3824, 0.924 },
+			},
+			{
+				["name"] = "Path5",
+				["pos"] = { 0.0, 13.6552, -4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.924, -0.3824, 0.0, 0.3824, 0.924 },
+			},
+			{
+				["name"] = "Path6",
+				["pos"] = { 0.0, 16.9655, -12.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.924, -0.3824, 0.0, 0.3824, 0.924 },
+			},
+			{
+				["name"] = "Path7",
+				["pos"] = { 0.0, 20.2759, -20.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.924, -0.3824, 0.0, 0.3824, 0.924 },
+			},
+			{
+				["name"] = "Path8",
+				["pos"] = { 0.0, 23.4483, -28.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.964, -0.2659, 0.0, 0.2659, 0.964 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { -13.0, 1.7606, 28.1878 },
+				["size"] = { 2.0, 1.5, 8.4632 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9681, -0.2504, 0.0, 0.2504, 0.9681 },
+			},
+			{
+				["pos"] = { -13.0, 4.4172, 20.2868 },
+				["size"] = { 2.0, 1.5, 8.8579 },
+				["rot"] = { 1.0, -0.0, -0.0, 0.0, 0.924, -0.3824, 0.0, 0.3824, 0.924 },
+			},
+			{
+				["pos"] = { -13.0, 7.7275, 12.2868 },
+				["size"] = { 2.0, 1.5, 8.8579 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.924, -0.3824, 0.0, 0.3824, 0.924 },
+			},
+			{
+				["pos"] = { -13.0, 11.0378, 4.2868 },
+				["size"] = { 2.0, 1.5, 8.8579 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.924, -0.3824, -0.0, 0.3824, 0.924 },
+			},
+			{
+				["pos"] = { -13.0, 14.3482, -3.7132 },
+				["size"] = { 2.0, 1.5, 8.8579 },
+				["rot"] = { 1.0, -0.0, -0.0, 0.0, 0.924, -0.3824, 0.0, 0.3824, 0.924 },
+			},
+			{
+				["pos"] = { -13.0, 17.6585, -11.7132 },
+				["size"] = { 2.0, 1.5, 8.8579 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.924, -0.3824, -0.0, 0.3824, 0.924 },
+			},
+			{
+				["pos"] = { -13.0, 20.9689, -19.7132 },
+				["size"] = { 2.0, 1.5, 8.8579 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.924, -0.3824, 0.0, 0.3824, 0.924 },
+			},
+			{
+				["pos"] = { -13.0, 23.6916, -27.8122 },
+				["size"] = { 2.0, 1.5, 8.4632 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9681, -0.2504, 0.0, 0.2504, 0.9681 },
+			},
+			{
+				["pos"] = { 13.0, 1.7606, 28.1878 },
+				["size"] = { 2.0, 1.5, 8.4632 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9681, -0.2504, 0.0, 0.2504, 0.9681 },
+			},
+			{
+				["pos"] = { 13.0, 4.4172, 20.2868 },
+				["size"] = { 2.0, 1.5, 8.8579 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.924, -0.3824, -0.0, 0.3824, 0.924 },
+			},
+			{
+				["pos"] = { 13.0, 7.7275, 12.2868 },
+				["size"] = { 2.0, 1.5, 8.8579 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.924, -0.3824, 0.0, 0.3824, 0.924 },
+			},
+			{
+				["pos"] = { 13.0, 11.0378, 4.2868 },
+				["size"] = { 2.0, 1.5, 8.8579 },
+				["rot"] = { 1.0, -0.0, -0.0, 0.0, 0.924, -0.3824, 0.0, 0.3824, 0.924 },
+			},
+			{
+				["pos"] = { 13.0, 14.3482, -3.7132 },
+				["size"] = { 2.0, 1.5, 8.8579 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.924, -0.3824, -0.0, 0.3824, 0.924 },
+			},
+			{
+				["pos"] = { 13.0, 17.6585, -11.7132 },
+				["size"] = { 2.0, 1.5, 8.8579 },
+				["rot"] = { 1.0, -0.0, -0.0, 0.0, 0.924, -0.3824, 0.0, 0.3824, 0.924 },
+			},
+			{
+				["pos"] = { 13.0, 20.9689, -19.7132 },
+				["size"] = { 2.0, 1.5, 8.8579 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.924, -0.3824, 0.0, 0.3824, 0.924 },
+			},
+			{
+				["pos"] = { 13.0, 23.6916, -27.8122 },
+				["size"] = { 2.0, 1.5, 8.4632 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9681, -0.2504, 0.0, 0.2504, 0.9681 },
+			},
+			{
+				["pos"] = { 0.0, 0.5504, 27.8748 },
+				["size"] = { 28.0, 1.0, 8.5632 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9681, -0.2504, 0.0, 0.2504, 0.9681 },
+			},
+			{
+				["pos"] = { 0.0, 3.2621, 19.8088 },
+				["size"] = { 28.0, 1.0, 8.9579 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.924, -0.3824, 0.0, 0.3824, 0.924 },
+			},
+			{
+				["pos"] = { 0.0, 6.5725, 11.8088 },
+				["size"] = { 28.0, 1.0, 8.9579 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.924, -0.3824, 0.0, 0.3824, 0.924 },
+			},
+			{
+				["pos"] = { 0.0, 9.8828, 3.8088 },
+				["size"] = { 28.0, 1.0, 8.9579 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.924, -0.3824, 0.0, 0.3824, 0.924 },
+			},
+			{
+				["pos"] = { 0.0, 13.1932, -4.1912 },
+				["size"] = { 28.0, 1.0, 8.9579 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.924, -0.3824, 0.0, 0.3824, 0.924 },
+			},
+			{
+				["pos"] = { 0.0, 16.5035, -12.1912 },
+				["size"] = { 28.0, 1.0, 8.9579 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.924, -0.3824, 0.0, 0.3824, 0.924 },
+			},
+			{
+				["pos"] = { 0.0, 19.8139, -20.1912 },
+				["size"] = { 28.0, 1.0, 8.9579 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.924, -0.3824, 0.0, 0.3824, 0.924 },
+			},
+			{
+				["pos"] = { 0.0, 22.4814, -28.1252 },
+				["size"] = { 28.0, 1.0, 8.5632 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9681, -0.2504, 0.0, 0.2504, 0.9681 },
+			},
+		},
+		["joints"] = {
+		},
+		["attrs"] = {
+			["Effect"] = "Gravel",
+			["Rise"] = 24,
+		},
+	},
 	["Hanger"] = {
 		["size"] = { 36.9, 27.755, 108.0 },
 		["center"] = { 0.0, 13.8775, -0.0 },
@@ -5244,6 +8494,1370 @@ local ASSETS: { [string]: any } = {
 		["joints"] = {
 		},
 	},
+	["Hauler"] = {
+		["size"] = { 7.45, 5.925, 14.475 },
+		["center"] = { 0.0, 2.9625, -0.0375 },
+		["rigged"] = false,
+		["parts"] = {
+			["BayFloor"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["BedSides"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["BedSlats"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["Body"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 80, 200, 90 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["BrakeLightL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 232, 40, 44 },
+			},
+			["BrakeLightL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+				["hidden"] = true,
+			},
+			["BrakeLightR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 232, 40, 44 },
+			},
+			["BrakeLightR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+				["hidden"] = true,
+			},
+			["BullBar"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Bumpers"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Dash"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["DoorFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 80, 200, 90 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["DoorFLTrim"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "DoorFL",
+			},
+			["DoorFLWindow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+				["follows"] = "DoorFL",
+			},
+			["DoorFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 80, 200, 90 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["DoorFRTrim"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "DoorFR",
+			},
+			["DoorFRWindow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+				["follows"] = "DoorFR",
+			},
+			["FuelNeedle"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+			},
+			["Gauges"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["Grille"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["HeadlightL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["HeadlightL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["HeadlightR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["HeadlightR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["Hood"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 80, 200, 90 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["HoodStripes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+				["follows"] = "Hood",
+			},
+			["HorseshoeOrnament"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["follows"] = "Hood",
+			},
+			["HubFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "WheelFL",
+			},
+			["HubFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "WheelFR",
+			},
+			["HubRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "WheelRL",
+			},
+			["HubRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "WheelRR",
+			},
+			["IndicatorFL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 168, 30 },
+			},
+			["IndicatorFL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+				["hidden"] = true,
+			},
+			["IndicatorFR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 168, 30 },
+			},
+			["IndicatorFR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+				["hidden"] = true,
+			},
+			["IndicatorRL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 168, 30 },
+			},
+			["IndicatorRL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+				["hidden"] = true,
+			},
+			["IndicatorRR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 168, 30 },
+			},
+			["IndicatorRR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+				["hidden"] = true,
+			},
+			["LampBezels"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Roof"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["RoofRails"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["SeatDriver"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["SeatPassenger1"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["SeatPassenger2"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["SeatPassenger3"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["SpeedoNeedle"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+			},
+			["Stakes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["SteeringWheel"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["Trunk"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 80, 200, 90 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["WheelFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Windows"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "Engine",
+				["pos"] = { 0, 1.82, -4.6 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Turbo",
+				["pos"] = { 1.15, 1.66, 6.75 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "FuelTank",
+				["pos"] = { -1.15, 1.66, 6.75 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "TyresFL",
+				["pos"] = { -2.95, 1.35, -4.35 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "TyresFR",
+				["pos"] = { 2.95, 1.35, -4.35 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "TyresRL",
+				["pos"] = { -2.95, 1.35, 4.35 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "TyresRR",
+				["pos"] = { 2.95, 1.35, 4.35 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Suspension",
+				["pos"] = { 0, 0.1, 0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Armour",
+				["pos"] = { 0, 0.5, -7.05 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Headlights",
+				["pos"] = { 0, 3.2, -6.95 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "BodyKit",
+				["pos"] = { 0, 3.2, 5.9 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "RackMount",
+				["pos"] = { 0, 5.62, 0.12 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "TowHitch",
+				["pos"] = { 0, 1.2, 7.15 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "EngineSmoke",
+				["pos"] = { 0, 3.6, -4.6 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Exhaust",
+				["pos"] = { 2.35, 1.05, 7.2 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 2.05, 0 },
+				["size"] = { 6.4, 2.3, 13.4 },
+			},
+			{
+				["pos"] = { 0, 4.4, 0.15 },
+				["size"] = { 5.4, 2.4, 4.8 },
+			},
+		},
+		["joints"] = {
+			["Hood"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 0, 3.32, -2.62 },
+				["axis"] = { 1.0, 0.0, -0.0 },
+				["travel"] = { 0, 65 },
+				["secs"] = 0.3,
+				["ease"] = "InOut",
+				["motion"] = "steer",
+			},
+			["Trunk"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 0, 2.6, 6.4 },
+				["axis"] = { 1.0, 0.0, -0.0 },
+				["travel"] = { 0, 90 },
+				["secs"] = 0.6,
+				["ease"] = "Out",
+				["motion"] = "toggle",
+			},
+			["DoorFL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -3.18, 2.36, -2.45 },
+				["axis"] = { 0.0, -1.0, -0.0 },
+				["travel"] = { 0, 70 },
+				["secs"] = 0.3,
+				["ease"] = "InOut",
+				["motion"] = "steer",
+			},
+			["DoorFR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 3.18, 2.36, -2.45 },
+				["axis"] = { 0.0, 1.0, -0.0 },
+				["travel"] = { 0, 70 },
+				["secs"] = 0.3,
+				["ease"] = "InOut",
+				["motion"] = "steer",
+			},
+			["WheelFL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -2.95, 1.35, -4.35 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["second"] = {
+					["Steer"] = {
+						["kind"] = "hinge",
+						["pivot"] = { -2.95, 1.35, -4.35 },
+						["axis"] = { 0.0, 1.0, -0.0 },
+						["travel"] = { -30, 30 },
+						["secs"] = 0.3,
+						["ease"] = "InOut",
+						["motion"] = "steer",
+					},
+				},
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelFR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 2.95, 1.35, -4.35 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["second"] = {
+					["Steer"] = {
+						["kind"] = "hinge",
+						["pivot"] = { 2.95, 1.35, -4.35 },
+						["axis"] = { 0.0, 1.0, -0.0 },
+						["travel"] = { -30, 30 },
+						["secs"] = 0.3,
+						["ease"] = "InOut",
+						["motion"] = "steer",
+					},
+				},
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -2.95, 1.35, 4.35 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 2.95, 1.35, 4.35 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["SpeedoNeedle"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -1.3, 3.62, -1.6 },
+				["axis"] = { 0.0, 0.0, -1.0 },
+				["travel"] = { -120, 120 },
+				["secs"] = 0.3,
+				["ease"] = "InOut",
+				["motion"] = "steer",
+			},
+			["FuelNeedle"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -0.55, 3.62, -1.6 },
+				["axis"] = { 0.0, 0.0, -1.0 },
+				["travel"] = { -60, 60 },
+				["secs"] = 0.3,
+				["ease"] = "InOut",
+				["motion"] = "steer",
+			},
+			["SteeringWheel"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -1.3, 3.72, -1.08 },
+				["axis"] = { 0.0, 0.0, -1.0 },
+				["travel"] = { -120, 120 },
+				["secs"] = 0.3,
+				["ease"] = "InOut",
+				["motion"] = "steer",
+			},
+		},
+	},
+	["Hauler_LOD"] = {
+		["size"] = { 7.4939, 5.9119, 14.4809 },
+		["center"] = { 0.0102, 2.9833, -0.0488 },
+		["rigged"] = false,
+		["parts"] = {
+			["BayFloor"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["BedSides"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["BedSlats"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["Body"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 80, 200, 90 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["BrakeLightL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 232, 40, 44 },
+			},
+			["BrakeLightL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+				["hidden"] = true,
+			},
+			["BrakeLightR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 232, 40, 44 },
+			},
+			["BrakeLightR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+				["hidden"] = true,
+			},
+			["BullBar"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Bumpers"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Dash"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["DoorFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 80, 200, 90 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["DoorFLTrim"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "DoorFL",
+			},
+			["DoorFLWindow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+				["follows"] = "DoorFL",
+			},
+			["DoorFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 80, 200, 90 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["DoorFRTrim"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "DoorFR",
+			},
+			["DoorFRWindow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+				["follows"] = "DoorFR",
+			},
+			["FuelNeedle"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+			},
+			["Gauges"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["Grille"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["HeadlightL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["HeadlightL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["HeadlightR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["HeadlightR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["Hood"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 80, 200, 90 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["HoodStripes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+				["follows"] = "Hood",
+			},
+			["HorseshoeOrnament"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["follows"] = "Hood",
+			},
+			["HubFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "WheelFL",
+			},
+			["HubFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "WheelFR",
+			},
+			["HubRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "WheelRL",
+			},
+			["HubRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "WheelRR",
+			},
+			["IndicatorFL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 168, 30 },
+			},
+			["IndicatorFL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+				["hidden"] = true,
+			},
+			["IndicatorFR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 168, 30 },
+			},
+			["IndicatorFR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+				["hidden"] = true,
+			},
+			["IndicatorRL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 168, 30 },
+			},
+			["IndicatorRL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+				["hidden"] = true,
+			},
+			["IndicatorRR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 168, 30 },
+			},
+			["IndicatorRR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+				["hidden"] = true,
+			},
+			["LampBezels"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Roof"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["RoofRails"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["SeatDriver"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["SeatPassenger1"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["SeatPassenger2"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["SeatPassenger3"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["SpeedoNeedle"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+			},
+			["Stakes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["SteeringWheel"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["Trunk"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 80, 200, 90 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["WheelFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Windows"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "Engine",
+				["pos"] = { 0, 1.82, -4.6 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Turbo",
+				["pos"] = { 1.15, 1.66, 6.75 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "FuelTank",
+				["pos"] = { -1.15, 1.66, 6.75 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "TyresFL",
+				["pos"] = { -2.95, 1.35, -4.35 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "TyresFR",
+				["pos"] = { 2.95, 1.35, -4.35 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "TyresRL",
+				["pos"] = { -2.95, 1.35, 4.35 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "TyresRR",
+				["pos"] = { 2.95, 1.35, 4.35 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Suspension",
+				["pos"] = { 0, 0.1, 0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Armour",
+				["pos"] = { 0, 0.5, -7.05 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Headlights",
+				["pos"] = { 0, 3.2, -6.95 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "BodyKit",
+				["pos"] = { 0, 3.2, 5.9 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "RackMount",
+				["pos"] = { 0, 5.62, 0.12 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "TowHitch",
+				["pos"] = { 0, 1.2, 7.15 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "EngineSmoke",
+				["pos"] = { 0, 3.6, -4.6 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Exhaust",
+				["pos"] = { 2.35, 1.05, 7.2 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 2.05, 0 },
+				["size"] = { 6.4, 2.3, 13.4 },
+			},
+			{
+				["pos"] = { 0, 4.4, 0.15 },
+				["size"] = { 5.4, 2.4, 4.8 },
+			},
+		},
+		["joints"] = {
+			["Hood"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 0, 3.32, -2.62 },
+				["axis"] = { 1.0, 0.0, -0.0 },
+				["travel"] = { 0, 65 },
+				["secs"] = 0.3,
+				["ease"] = "InOut",
+				["motion"] = "steer",
+			},
+			["Trunk"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 0, 2.6, 6.4 },
+				["axis"] = { 1.0, 0.0, -0.0 },
+				["travel"] = { 0, 90 },
+				["secs"] = 0.6,
+				["ease"] = "Out",
+				["motion"] = "toggle",
+			},
+			["DoorFL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -3.18, 2.36, -2.45 },
+				["axis"] = { 0.0, -1.0, -0.0 },
+				["travel"] = { 0, 70 },
+				["secs"] = 0.3,
+				["ease"] = "InOut",
+				["motion"] = "steer",
+			},
+			["DoorFR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 3.18, 2.36, -2.45 },
+				["axis"] = { 0.0, 1.0, -0.0 },
+				["travel"] = { 0, 70 },
+				["secs"] = 0.3,
+				["ease"] = "InOut",
+				["motion"] = "steer",
+			},
+			["WheelFL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -2.95, 1.35, -4.35 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["second"] = {
+					["Steer"] = {
+						["kind"] = "hinge",
+						["pivot"] = { -2.95, 1.35, -4.35 },
+						["axis"] = { 0.0, 1.0, -0.0 },
+						["travel"] = { -30, 30 },
+						["secs"] = 0.3,
+						["ease"] = "InOut",
+						["motion"] = "steer",
+					},
+				},
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelFR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 2.95, 1.35, -4.35 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["second"] = {
+					["Steer"] = {
+						["kind"] = "hinge",
+						["pivot"] = { 2.95, 1.35, -4.35 },
+						["axis"] = { 0.0, 1.0, -0.0 },
+						["travel"] = { -30, 30 },
+						["secs"] = 0.3,
+						["ease"] = "InOut",
+						["motion"] = "steer",
+					},
+				},
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -2.95, 1.35, 4.35 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 2.95, 1.35, 4.35 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["SpeedoNeedle"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -1.3, 3.62, -1.6 },
+				["axis"] = { 0.0, 0.0, -1.0 },
+				["travel"] = { -120, 120 },
+				["secs"] = 0.3,
+				["ease"] = "InOut",
+				["motion"] = "steer",
+			},
+			["FuelNeedle"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -0.55, 3.62, -1.6 },
+				["axis"] = { 0.0, 0.0, -1.0 },
+				["travel"] = { -60, 60 },
+				["secs"] = 0.3,
+				["ease"] = "InOut",
+				["motion"] = "steer",
+			},
+			["SteeringWheel"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -1.3, 3.72, -1.08 },
+				["axis"] = { 0.0, 0.0, -1.0 },
+				["travel"] = { -120, 120 },
+				["secs"] = 0.3,
+				["ease"] = "InOut",
+				["motion"] = "steer",
+			},
+		},
+	},
+	["House1"] = {
+		["size"] = { 22.8285, 31.8971, 32.3448 },
+		["center"] = { 1.5857, 3.9486, -6.1724 },
+		["rigged"] = false,
+		["parts"] = {
+			["Braces"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["Chimney"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["Door"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 40, 165, 150 },
+			},
+			["House"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["Mailbox"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 70, 130, 255 },
+			},
+			["Porch"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["PorchLamp"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["PorchLamp_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+				["hidden"] = true,
+			},
+			["PorchSteps"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["Roof"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["Slide"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+			},
+			["StepsPost"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["Stilts"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["WindowFrames"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["Windows"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "Door",
+				["pos"] = { 0, 5, -5.3 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 9.5, 2 },
+				["size"] = { 18, 9, 14 },
+			},
+			{
+				["pos"] = { 0, 0.25, -7.5 },
+				["size"] = { 18, 0.5, 6 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["House2"] = {
+		["size"] = { 21.0, 30.1, 20.6 },
+		["center"] = { 0.0, -2.95, 1.7 },
+		["rigged"] = false,
+		["parts"] = {
+			["Bench"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["Chimney"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["Door"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 80, 200, 90 },
+			},
+			["Foundation"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["House"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["Planters"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["Plants"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 80, 200, 90 },
+			},
+			["PorchLamp"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["PorchLamp_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+				["hidden"] = true,
+			},
+			["Roof"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["RoofRail"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["Shutters"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 80, 200, 90 },
+			},
+			["SunflowerDisc"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["Windows"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "Door",
+				["pos"] = { 0, 0, -6.3 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 4, 1 },
+				["size"] = { 20, 8, 14 },
+			},
+			{
+				["pos"] = { 0, -3, -3 },
+				["size"] = { 20, 6, 6 },
+			},
+			{
+				["pos"] = { 0, -9, 3 },
+				["size"] = { 20, 6, 6 },
+			},
+			{
+				["pos"] = { 0, -15, 9 },
+				["size"] = { 20, 6, 6 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["House3"] = {
+		["size"] = { 18.0, 31.0, 20.0 },
+		["center"] = { 0.0, -0.5, 1.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Anchor"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["BoatRoof"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 70, 130, 255 },
+			},
+			["Door"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["Foundation"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["HullRibs"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["Keel"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["MastFlag"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["Oar"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["PorchLamp"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["PorchLamp_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+				["hidden"] = true,
+			},
+			["PortholeRims"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Portholes"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+			},
+			["RopeCoil"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 212, 172, 112 },
+			},
+			["StoneBase"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "Door",
+				["pos"] = { 0, 4, -5.3 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 2, 1 },
+				["size"] = { 16, 4, 12 },
+			},
+			{
+				["pos"] = { 0, 7, 1 },
+				["size"] = { 11, 6, 18 },
+			},
+			{
+				["pos"] = { 0, -8, 4 },
+				["size"] = { 16, 16, 6 },
+			},
+		},
+		["joints"] = {
+		},
+	},
 	["JerryCan"] = {
 		["size"] = { 1.28, 1.6718, 0.58 },
 		["center"] = { 0.0, 0.8359, -0.0 },
@@ -5263,6 +9877,387 @@ local ASSETS: { [string]: any } = {
 			{
 				["pos"] = { 0, 0.82, 0 },
 				["size"] = { 1.28, 1.64, 0.62 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["JumpRamp"] = {
+		["size"] = { 28.0, 13.2668, 64.0 },
+		["center"] = { 0.0, -1.3666, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Surface"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 78, 82, 96 },
+			},
+			["Skirt"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["BarrierL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["StripeL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["BarrierR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["StripeR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["Dashes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["Kicker"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 156, 104, 62 },
+			},
+			["KickerSides"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["OldDoors"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 40, 165, 150 },
+			},
+			["LipWhite"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["LipBlack"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "LaunchPoint",
+				["pos"] = { 0, 5.0, -26 },
+				["size"] = { 20, 0.4, 0.4 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["name"] = "RoadIn",
+				["pos"] = { 0.0, 0.0, 32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "RoadOut",
+				["pos"] = { 0.0, 0.0, -32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path1",
+				["pos"] = { 0.0, 0.0, 28.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path2",
+				["pos"] = { 0.0, 0.0, 20.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path3",
+				["pos"] = { 0.0, 0.0, 12.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path4",
+				["pos"] = { 0.0, 0.0, 4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path5",
+				["pos"] = { 0.0, 0.0, -4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path6",
+				["pos"] = { 0.0, 0.0, -12.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path7",
+				["pos"] = { 0.0, 0.0, -20.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path8",
+				["pos"] = { 0.0, 0.0, -28.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { -13.0, 0.75, 28.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, 20.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, 12.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, 4.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, -4.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, -12.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, -20.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, -28.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, 28.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, 20.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, 12.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, 4.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, -4.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, -12.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, -20.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, -28.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 28.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 20.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 12.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 4.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -4.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -12.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -20.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -28.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0, 2.2, -16.0 },
+				["size"] = { 20, 0.8, 21.0155 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9701, -0.2425, 0.0, 0.2425, 0.9701 },
+			},
+			{
+				["pos"] = { 0, 2.5, -25.5 },
+				["size"] = { 20, 5.0, 1 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["JunkBalloon"] = {
+		["size"] = { 20.6697, 42.0, 20.6939 },
+		["center"] = { -0.0148, 15.0, -0.027 },
+		["rigged"] = false,
+		["parts"] = {
+			["Burner"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["BurnerStays"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["EnvelopeOrange"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+			},
+			["EnvelopeTeal"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 40, 165, 150 },
+			},
+			["EnvelopeYellow"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["FridgeBasket"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["FridgeHandle"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["FridgeMagnets"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["Glow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 150, 40 },
+			},
+			["Glow_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+				["hidden"] = true,
+			},
+			["Patches"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 110, 190 },
+			},
+			["Rope"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 212, 172, 112 },
+			},
+			["Ropes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 212, 172, 112 },
+			},
+			["Sandbags"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 212, 172, 112 },
+			},
+			["Stitching"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["TyreMouth"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "DropPoint",
+				["pos"] = { 0, -6.0, 0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "BurnerTop",
+				["pos"] = { 0, 9.0, 0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 1.3, 0 },
+				["size"] = { 4.4, 2.6, 6.2 },
+			},
+			{
+				["pos"] = { 0, 24.0, 0 },
+				["size"] = { 18, 20, 18 },
 			},
 		},
 		["joints"] = {
@@ -5544,6 +10539,428 @@ local ASSETS: { [string]: any } = {
 				["axis"] = { 1.0, 0.0, -0.0 },
 				["travel"] = { 0, 100 },
 			},
+		},
+	},
+	["LotBay"] = {
+		["size"] = { 9.315, 3.84, 16.0 },
+		["center"] = { 0.1575, 1.92, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["BayArrow"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["Glow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 246, 232, 200 },
+			},
+			["Glow_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 60, 210, 230 },
+				["hidden"] = true,
+			},
+			["Lines"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["Plate"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Post"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["TextArea"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["WheelStop"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+		},
+		["markers"] = {  },
+		["colliders"] = {
+			{
+				["pos"] = { 0, 0.23, 6.6 },
+				["size"] = { 5, 0.45, 0.8 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["LotBayLocked"] = {
+		["size"] = { 9.315, 3.84, 16.0 },
+		["center"] = { 0.1575, 1.92, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["BayArrow"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["Bollards"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["Chain"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Glow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 246, 232, 200 },
+			},
+			["Glow_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+				["hidden"] = true,
+			},
+			["Lines"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["Padlock"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+			},
+			["Plate"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["Post"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["TextArea"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["WheelStop"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+		},
+		["markers"] = {  },
+		["colliders"] = {
+			{
+				["pos"] = { 0, 0.8, -7.6 },
+				["size"] = { 9, 1.6, 0.6 },
+			},
+			{
+				["pos"] = { 0, 0.23, 6.6 },
+				["size"] = { 5, 0.45, 0.8 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["OnRamp"] = {
+		["size"] = { 33.2, 24.2, 64.0 },
+		["center"] = { 0.0, 4.1, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["BarrierL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["BarrierR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["Dashes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["Gantry"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 40, 60, 120 },
+			},
+			["GantrySign"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 40, 30, 90 },
+			},
+			["Moon"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["RampLamp1"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["RampLamp1_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 60, 210, 230 },
+				["hidden"] = true,
+			},
+			["RampLamp2"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["RampLamp2_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 60, 210, 230 },
+				["hidden"] = true,
+			},
+			["SignLetters"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 220, 255 },
+			},
+			["Skirt"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["StripeL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["StripeR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["Surface"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 78, 82, 96 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "RampStart",
+				["pos"] = { 0, 0, 24 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["name"] = "RoadIn",
+				["pos"] = { 0.0, 0.0, 32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "RoadOut",
+				["pos"] = { 0.0, 8.0, -32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path1",
+				["pos"] = { 0.0, 0.1026, 28.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9987, -0.0512, 0.0, 0.0512, 0.9987 },
+			},
+			{
+				["name"] = "Path2",
+				["pos"] = { 0.0, 0.9231, 20.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9888, -0.149, 0.0, 0.149, 0.9888 },
+			},
+			{
+				["name"] = "Path3",
+				["pos"] = { 0.0, 2.1538, 12.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["name"] = "Path4",
+				["pos"] = { 0.0, 3.3846, 4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["name"] = "Path5",
+				["pos"] = { 0.0, 4.6154, -4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["name"] = "Path6",
+				["pos"] = { 0.0, 5.8462, -12.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["name"] = "Path7",
+				["pos"] = { 0.0, 7.0769, -20.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9888, -0.149, 0.0, 0.149, 0.9888 },
+			},
+			{
+				["name"] = "Path8",
+				["pos"] = { 0.0, 7.8974, -28.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9987, -0.0512, 0.0, 0.0512, 0.9987 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { -13.0, 0.9541, 28.0384 },
+				["size"] = { 2.0, 1.5, 8.2105 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9987, -0.0512, 0.0, 0.0512, 0.9987 },
+			},
+			{
+				["pos"] = { -13.0, 1.717, 20.1047 },
+				["size"] = { 2.0, 1.5, 8.2792 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9902, -0.1396, 0.0, 0.1396, 0.9902 },
+			},
+			{
+				["pos"] = { -13.0, 2.8951, 12.114 },
+				["size"] = { 2.0, 1.5, 8.2941 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["pos"] = { -13.0, 4.1259, 4.114 },
+				["size"] = { 2.0, 1.5, 8.2941 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["pos"] = { -13.0, 5.3567, -3.886 },
+				["size"] = { 2.0, 1.5, 8.2941 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["pos"] = { -13.0, 6.5874, -11.886 },
+				["size"] = { 2.0, 1.5, 8.2941 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["pos"] = { -13.0, 7.7683, -19.8953 },
+				["size"] = { 2.0, 1.5, 8.2792 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9902, -0.1396, 0.0, 0.1396, 0.9902 },
+			},
+			{
+				["pos"] = { -13.0, 8.5439, -27.9616 },
+				["size"] = { 2.0, 1.5, 8.2105 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9987, -0.0512, 0.0, 0.0512, 0.9987 },
+			},
+			{
+				["pos"] = { 13.0, 0.9541, 28.0384 },
+				["size"] = { 2.0, 1.5, 8.2105 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9987, -0.0512, 0.0, 0.0512, 0.9987 },
+			},
+			{
+				["pos"] = { 13.0, 1.717, 20.1047 },
+				["size"] = { 2.0, 1.5, 8.2792 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9902, -0.1396, 0.0, 0.1396, 0.9902 },
+			},
+			{
+				["pos"] = { 13.0, 2.8951, 12.114 },
+				["size"] = { 2.0, 1.5, 8.2941 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["pos"] = { 13.0, 4.1259, 4.114 },
+				["size"] = { 2.0, 1.5, 8.2941 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["pos"] = { 13.0, 5.3567, -3.886 },
+				["size"] = { 2.0, 1.5, 8.2941 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["pos"] = { 13.0, 6.5874, -11.886 },
+				["size"] = { 2.0, 1.5, 8.2941 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["pos"] = { 13.0, 7.7683, -19.8953 },
+				["size"] = { 2.0, 1.5, 8.2792 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9902, -0.1396, 0.0, 0.1396, 0.9902 },
+			},
+			{
+				["pos"] = { 13.0, 8.5439, -27.9616 },
+				["size"] = { 2.0, 1.5, 8.2105 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9987, -0.0512, 0.0, 0.0512, 0.9987 },
+			},
+			{
+				["pos"] = { 0.0, -0.2942, 27.9744 },
+				["size"] = { 28.0, 1.0, 8.3105 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9987, -0.0512, 0.0, 0.0512, 0.9987 },
+			},
+			{
+				["pos"] = { 0.0, 0.4793, 19.9302 },
+				["size"] = { 28.0, 1.0, 8.3792 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9902, -0.1396, 0.0, 0.1396, 0.9902 },
+			},
+			{
+				["pos"] = { 0.0, 1.6597, 11.924 },
+				["size"] = { 28.0, 1.0, 8.3941 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["pos"] = { 0.0, 2.8904, 3.924 },
+				["size"] = { 28.0, 1.0, 8.3941 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["pos"] = { 0.0, 4.1212, -4.076 },
+				["size"] = { 28.0, 1.0, 8.3941 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["pos"] = { 0.0, 5.352, -12.076 },
+				["size"] = { 28.0, 1.0, 8.3941 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["pos"] = { 0.0, 6.5305, -20.0698 },
+				["size"] = { 28.0, 1.0, 8.3792 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9902, -0.1396, 0.0, 0.1396, 0.9902 },
+			},
+			{
+				["pos"] = { 0.0, 7.2955, -28.0256 },
+				["size"] = { 28.0, 1.0, 8.3105 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9987, -0.0512, 0.0, 0.0512, 0.9987 },
+			},
+			{
+				["pos"] = { -16, 8, -6 },
+				["size"] = { 1.2, 16, 1.2 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { 16, 8, -6 },
+				["size"] = { 1.2, 16, 1.2 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+		},
+		["joints"] = {
+		},
+		["attrs"] = {
+			["Rise"] = 8,
 		},
 	},
 	["PartArmour"] = {
@@ -8270,6 +13687,159 @@ local ASSETS: { [string]: any } = {
 		["joints"] = {
 		},
 	},
+	["QuarryEdge"] = {
+		["size"] = { 9.1578, 12.0, 64.0 },
+		["center"] = { 1.4211, 6.0, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Rock"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 212, 172, 112 },
+			},
+			["DrillGrooves"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["Blocks"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+		},
+		["markers"] = {  },
+		["colliders"] = {
+			{
+				["pos"] = { 1.5, 6, 0 },
+				["size"] = { 9, 12, 64 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["RadioMast"] = {
+		["size"] = { 25.6529, 53.7216, 22.3975 },
+		["center"] = { -0.0006, 26.8042, -3.5013 },
+		["rigged"] = false,
+		["parts"] = {
+			["Anchors"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["Antenna"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Dishes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["GuyWires"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Hut"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["HutDoor"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 70, 130, 255 },
+			},
+			["Ladder"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Lattice"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["MastLamp"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 232, 40, 44 },
+			},
+			["MastLamp_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+				["hidden"] = true,
+			},
+			["WhiteBands"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+		},
+		["markers"] = {  },
+		["colliders"] = {
+			{
+				["pos"] = { 0, 24.0, 0 },
+				["size"] = { 3.2, 48, 3.2 },
+			},
+			{
+				["pos"] = { -6, 1.7, 5 },
+				["size"] = { 5, 3.4, 4 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["RailCuttingWall"] = {
+		["size"] = { 10.3, 16.2278, 64.0 },
+		["center"] = { -0.15, 7.8861, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Rock"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["StrataTan"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 212, 172, 112 },
+			},
+			["StrataBrown"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["Sleepers"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["Rails"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 186, 98, 52 },
+			},
+			["Weeds"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 80, 200, 90 },
+			},
+		},
+		["markers"] = {  },
+		["colliders"] = {
+			{
+				["pos"] = { 2, 8, 0 },
+				["size"] = { 6, 16, 64 },
+			},
+		},
+		["joints"] = {
+		},
+	},
 	["RepairKit"] = {
 		["size"] = { 1.89, 1.215, 0.97 },
 		["center"] = { 0.0, 0.6075, -0.0 },
@@ -8289,6 +13859,852 @@ local ASSETS: { [string]: any } = {
 			{
 				["pos"] = { 0, 0.5, 0 },
 				["size"] = { 1.9, 1.0, 0.92 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["RiverBank"] = {
+		["size"] = { 28.0, 10.2494, 64.0 },
+		["center"] = { 0.0, -2.8753, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Bank"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 98, 178, 84 },
+			},
+			["Reeds"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 80, 200, 90 },
+			},
+			["ReedHeads"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["SteppingStones"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "BankTop",
+				["pos"] = { -14, 0, 0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { -10, -4, 0 },
+				["size"] = { 8, 8, 64 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { 1, -3.2, 0 },
+				["size"] = { 15, 1, 64 },
+				["rot"] = { 0.9311, 0.3649, 0.0, -0.3649, 0.9311, 0.0, 0.0, 0.0, 1.0 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["RiverFord"] = {
+		["size"] = { 28.0, 14.35, 64.8 },
+		["center"] = { 0.0, -3.325, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Surface"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 196, 164, 118 },
+			},
+			["Skirt"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["Posts"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["DepthRings"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["Cobbles"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "RoadIn",
+				["pos"] = { 0.0, 0.0, 32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "RoadOut",
+				["pos"] = { 0.0, -0.0, -32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path1",
+				["pos"] = { 0.0, -0.0952, 28.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9989, 0.0468, 0.0, -0.0468, 0.9989 },
+			},
+			{
+				["name"] = "Path2",
+				["pos"] = { 0.0, -0.7716, 20.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9937, 0.1125, 0.0, -0.1125, 0.9937 },
+			},
+			{
+				["name"] = "Path3",
+				["pos"] = { 0.0, -1.7284, 12.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9937, 0.1125, 0.0, -0.1125, 0.9937 },
+			},
+			{
+				["name"] = "Path4",
+				["pos"] = { 0.0, -2.4048, 4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9989, 0.0468, 0.0, -0.0468, 0.9989 },
+			},
+			{
+				["name"] = "Path5",
+				["pos"] = { 0.0, -2.4048, -4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9989, -0.0468, 0.0, 0.0468, 0.9989 },
+			},
+			{
+				["name"] = "Path6",
+				["pos"] = { 0.0, -1.7284, -12.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9937, -0.1125, 0.0, 0.1125, 0.9937 },
+			},
+			{
+				["name"] = "Path7",
+				["pos"] = { 0.0, -0.7716, -20.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9937, -0.1125, 0.0, 0.1125, 0.9937 },
+			},
+			{
+				["name"] = "Path8",
+				["pos"] = { 0.0, -0.0952, -28.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9989, -0.0468, 0.0, 0.0468, 0.9989 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0.0, -0.6825, 28.0229 },
+				["size"] = { 28.0, 1.0, 8.3084 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.999, 0.0457, 0.0, -0.0457, 0.999 },
+			},
+			{
+				["pos"] = { 0.0, -1.305, 20.0549 },
+				["size"] = { 28.0, 1.0, 8.3487 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.994, 0.1098, 0.0, -0.1098, 0.994 },
+			},
+			{
+				["pos"] = { 0.0, -2.1889, 12.0549 },
+				["size"] = { 28.0, 1.0, 8.3487 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.994, 0.1098, 0.0, -0.1098, 0.994 },
+			},
+			{
+				["pos"] = { 0.0, -2.8164, 4.0229 },
+				["size"] = { 28.0, 1.0, 8.3084 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.999, 0.0457, 0.0, -0.0457, 0.999 },
+			},
+			{
+				["pos"] = { 0.0, -2.8164, -4.0229 },
+				["size"] = { 28.0, 1.0, 8.3084 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.999, -0.0457, 0.0, 0.0457, 0.999 },
+			},
+			{
+				["pos"] = { 0.0, -2.1889, -12.0549 },
+				["size"] = { 28.0, 1.0, 8.3487 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.994, -0.1098, 0.0, 0.1098, 0.994 },
+			},
+			{
+				["pos"] = { 0.0, -1.305, -20.0549 },
+				["size"] = { 28.0, 1.0, 8.3487 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.994, -0.1098, 0.0, 0.1098, 0.994 },
+			},
+			{
+				["pos"] = { 0.0, -0.6825, -28.0229 },
+				["size"] = { 28.0, 1.0, 8.3084 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.999, -0.0457, 0.0, 0.0457, 0.999 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["RiverRoad"] = {
+		["size"] = { 36.0, 11.6, 64.0 },
+		["center"] = { 4.0, -2.2, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Surface"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 78, 82, 96 },
+			},
+			["Skirt"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["BarrierL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["StripeL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["BarrierR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["StripeR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["Dashes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["Bank"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["MooringRings"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["BuoyPost"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Lifebuoy"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "RoadIn",
+				["pos"] = { 0.0, 0.0, 32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "RoadOut",
+				["pos"] = { 0.0, 0.0, -32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path1",
+				["pos"] = { 0.0, 0.0, 28.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path2",
+				["pos"] = { 0.0, 0.0, 20.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path3",
+				["pos"] = { 0.0, 0.0, 12.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path4",
+				["pos"] = { 0.0, 0.0, 4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path5",
+				["pos"] = { 0.0, 0.0, -4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path6",
+				["pos"] = { 0.0, 0.0, -12.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path7",
+				["pos"] = { 0.0, 0.0, -20.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path8",
+				["pos"] = { 0.0, 0.0, -28.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { -13.0, 0.75, 28.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, 20.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, 12.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, 4.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, -4.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, -12.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, -20.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, -28.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, 28.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, 20.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, 12.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, 4.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, -4.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, -12.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, -20.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, -28.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 28.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 20.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 12.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 4.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -4.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -12.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -20.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -28.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 18.4, -3.4, 0 },
+				["size"] = { 9, 1, 64 },
+				["rot"] = { 0.7349, 0.6782, 0.0, -0.6782, 0.7349, 0.0, 0.0, 0.0, 1.0 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["RoadBridge"] = {
+		["size"] = { 30.0, 44.0, 128.9 },
+		["center"] = { 0.0, -18.6, -32.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Surface"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 156, 104, 62 },
+			},
+			["PlankSeams"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["RailingL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["RailingR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["RailingBroken"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["Rope"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 212, 172, 112 },
+			},
+			["Trestle"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["Abutments"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "CartFallGap",
+				["pos"] = { 13, 0.75, -32.0 },
+				["size"] = { 2, 1.5, 12 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["name"] = "RoadIn",
+				["pos"] = { 0.0, 0.0, 32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "RoadOut",
+				["pos"] = { 0.0, 0.0, -96.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path1",
+				["pos"] = { 0.0, 0.0, 28.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path2",
+				["pos"] = { 0.0, 0.0, 20.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path3",
+				["pos"] = { 0.0, 0.0, 12.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path4",
+				["pos"] = { 0.0, 0.0, 4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path5",
+				["pos"] = { 0.0, 0.0, -4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path6",
+				["pos"] = { 0.0, 0.0, -12.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path7",
+				["pos"] = { 0.0, 0.0, -20.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path8",
+				["pos"] = { 0.0, 0.0, -28.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path9",
+				["pos"] = { 0.0, 0.0, -36.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path10",
+				["pos"] = { 0.0, 0.0, -44.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path11",
+				["pos"] = { 0.0, 0.0, -52.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path12",
+				["pos"] = { 0.0, 0.0, -60.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path13",
+				["pos"] = { 0.0, 0.0, -68.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path14",
+				["pos"] = { 0.0, 0.0, -76.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path15",
+				["pos"] = { 0.0, 0.0, -84.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path16",
+				["pos"] = { 0.0, 0.0, -92.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0.0, -0.5, 28.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 20.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 12.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 4.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -4.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -12.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -20.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -28.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -36.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -44.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -52.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -60.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -68.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -76.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -84.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -92.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 1.75, 28.0 },
+				["size"] = { 1.2, 3.5, 8.1 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 1.75, 20.0 },
+				["size"] = { 1.2, 3.5, 8.1 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 1.75, 12.0 },
+				["size"] = { 1.2, 3.5, 8.1 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 1.75, 4.0 },
+				["size"] = { 1.2, 3.5, 8.1 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 1.75, -4.0 },
+				["size"] = { 1.2, 3.5, 8.1 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 1.75, -12.0 },
+				["size"] = { 1.2, 3.5, 8.1 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 1.75, -20.0 },
+				["size"] = { 1.2, 3.5, 8.1 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 1.75, -28.0 },
+				["size"] = { 1.2, 3.5, 8.1 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 1.75, -36.0 },
+				["size"] = { 1.2, 3.5, 8.1 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 1.75, -44.0 },
+				["size"] = { 1.2, 3.5, 8.1 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 1.75, -52.0 },
+				["size"] = { 1.2, 3.5, 8.1 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 1.75, -60.0 },
+				["size"] = { 1.2, 3.5, 8.1 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 1.75, -68.0 },
+				["size"] = { 1.2, 3.5, 8.1 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 1.75, -76.0 },
+				["size"] = { 1.2, 3.5, 8.1 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 1.75, -84.0 },
+				["size"] = { 1.2, 3.5, 8.1 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 1.75, -92.0 },
+				["size"] = { 1.2, 3.5, 8.1 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 1.75, 28.375 },
+				["size"] = { 1.2, 3.5, 7.35 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 1.75, 21.125 },
+				["size"] = { 1.2, 3.5, 7.35 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 1.75, 13.875 },
+				["size"] = { 1.2, 3.5, 7.35 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 1.75, 6.625 },
+				["size"] = { 1.2, 3.5, 7.35 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 1.75, -0.625 },
+				["size"] = { 1.2, 3.5, 7.35 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 1.75, -7.875 },
+				["size"] = { 1.2, 3.5, 7.35 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 1.75, -15.125 },
+				["size"] = { 1.2, 3.5, 7.35 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 1.75, -22.375 },
+				["size"] = { 1.2, 3.5, 7.35 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 1.75, -41.625 },
+				["size"] = { 1.2, 3.5, 7.35 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 1.75, -48.875 },
+				["size"] = { 1.2, 3.5, 7.35 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 1.75, -56.125 },
+				["size"] = { 1.2, 3.5, 7.35 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 1.75, -63.375 },
+				["size"] = { 1.2, 3.5, 7.35 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 1.75, -70.625 },
+				["size"] = { 1.2, 3.5, 7.35 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 1.75, -77.875 },
+				["size"] = { 1.2, 3.5, 7.35 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 1.75, -85.125 },
+				["size"] = { 1.2, 3.5, 7.35 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 1.75, -92.375 },
+				["size"] = { 1.2, 3.5, 7.35 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
 			},
 		},
 		["joints"] = {
@@ -8352,6 +14768,1749 @@ local ASSETS: { [string]: any } = {
 			},
 		},
 	},
+	["RoadCross"] = {
+		["size"] = { 64.0, 9.5, 64.0 },
+		["center"] = { 0.0, -3.25, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Surface"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 78, 82, 96 },
+			},
+			["Skirt"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["BarrierL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["StripeL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["BarrierR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["StripeR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["Dashes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["SurfaceEast"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 78, 82, 96 },
+			},
+			["SkirtEast"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["BarrierLEast"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["StripeLEast"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["BarrierREast"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["StripeREast"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["SurfaceWest"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 78, 82, 96 },
+			},
+			["SkirtWest"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["BarrierLWest"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["StripeLWest"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["BarrierRWest"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["StripeRWest"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["Roundabout"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["RoundaboutRing"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "RoadIn",
+				["pos"] = { 0.0, 0.0, 32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "RoadOut",
+				["pos"] = { 0.0, 0.0, -32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path1",
+				["pos"] = { 0.0, 0.0, 28.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path2",
+				["pos"] = { 0.0, 0.0, 20.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path3",
+				["pos"] = { 0.0, 0.0, 12.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path4",
+				["pos"] = { 0.0, 0.0, 4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path5",
+				["pos"] = { 0.0, 0.0, -4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path6",
+				["pos"] = { 0.0, 0.0, -12.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path7",
+				["pos"] = { 0.0, 0.0, -20.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path8",
+				["pos"] = { 0.0, 0.0, -28.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "PathR1",
+				["pos"] = { 0.2785, 0.0, 27.8239 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.9914, 0.0, -0.1305, 0.0, 1.0, 0.0, 0.1305, 0.0, 0.9914 },
+			},
+			{
+				["name"] = "PathR2",
+				["pos"] = { 2.4467, 0.0, 19.7588 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.9238, 0.0, -0.3828, 0.0, 1.0, 0.0, 0.3828, 0.0, 0.9238 },
+			},
+			{
+				["name"] = "PathR3",
+				["pos"] = { 6.6248, 0.0, 12.529 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.7933, 0.0, -0.6089, 0.0, 1.0, 0.0, 0.6089, 0.0, 0.7933 },
+			},
+			{
+				["name"] = "PathR4",
+				["pos"] = { 12.529, 0.0, 6.6248 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.6089, 0.0, -0.7933, 0.0, 1.0, 0.0, 0.7933, 0.0, 0.6089 },
+			},
+			{
+				["name"] = "PathR5",
+				["pos"] = { 19.7588, 0.0, 2.4467 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.3828, 0.0, -0.9238, 0.0, 1.0, 0.0, 0.9238, 0.0, 0.3828 },
+			},
+			{
+				["name"] = "PathR6",
+				["pos"] = { 27.8239, 0.0, 0.2785 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.1305, 0.0, -0.9914, 0.0, 1.0, 0.0, 0.9914, 0.0, 0.1305 },
+			},
+			{
+				["name"] = "RoadOutR",
+				["pos"] = { 32.0, 0.0, -0.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.0314, 0.0, -0.9995, 0.0, 1.0, 0.0, 0.9995, 0.0, 0.0314 },
+			},
+			{
+				["name"] = "PathL1",
+				["pos"] = { -0.2785, 0.0, 27.8239 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.9914, 0.0, 0.1305, 0.0, 1.0, 0.0, -0.1305, 0.0, 0.9914 },
+			},
+			{
+				["name"] = "PathL2",
+				["pos"] = { -2.4467, 0.0, 19.7588 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.9238, 0.0, 0.3828, 0.0, 1.0, 0.0, -0.3828, 0.0, 0.9238 },
+			},
+			{
+				["name"] = "PathL3",
+				["pos"] = { -6.6248, 0.0, 12.529 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.7933, 0.0, 0.6089, 0.0, 1.0, 0.0, -0.6089, 0.0, 0.7933 },
+			},
+			{
+				["name"] = "PathL4",
+				["pos"] = { -12.529, 0.0, 6.6248 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.6089, 0.0, 0.7933, 0.0, 1.0, 0.0, -0.7933, 0.0, 0.6089 },
+			},
+			{
+				["name"] = "PathL5",
+				["pos"] = { -19.7588, 0.0, 2.4467 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.3828, 0.0, 0.9238, 0.0, 1.0, 0.0, -0.9238, 0.0, 0.3828 },
+			},
+			{
+				["name"] = "PathL6",
+				["pos"] = { -27.8239, 0.0, 0.2785 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.1305, 0.0, 0.9914, 0.0, 1.0, 0.0, -0.9914, 0.0, 0.1305 },
+			},
+			{
+				["name"] = "RoadOutL",
+				["pos"] = { -32.0, 0.0, -0.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.0314, 0.0, 0.9995, 0.0, 1.0, 0.0, -0.9995, 0.0, 0.0314 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { -13.0, 0.75, 29.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, 23.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, 17.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, -17.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, -23.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, -29.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, 29.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, 23.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, 17.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, -17.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, -23.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, -29.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 28.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 20.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 12.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 4.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -4.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -12.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -20.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -28.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 17.0, 0.75, -13.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0 },
+			},
+			{
+				["pos"] = { 23.0, 0.75, -13.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0 },
+			},
+			{
+				["pos"] = { 29.0, 0.75, -13.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0 },
+			},
+			{
+				["pos"] = { 17.0, 0.75, 13.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0 },
+			},
+			{
+				["pos"] = { 23.0, 0.75, 13.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0 },
+			},
+			{
+				["pos"] = { 29.0, 0.75, 13.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0 },
+			},
+			{
+				["pos"] = { 17.0, -0.5, -0.0 },
+				["size"] = { 28.0, 1.0, 6.3 },
+				["rot"] = { 0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0 },
+			},
+			{
+				["pos"] = { 23.0, -0.5, -0.0 },
+				["size"] = { 28.0, 1.0, 6.3 },
+				["rot"] = { 0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0 },
+			},
+			{
+				["pos"] = { 29.0, -0.5, -0.0 },
+				["size"] = { 28.0, 1.0, 6.3 },
+				["rot"] = { 0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0 },
+			},
+			{
+				["pos"] = { -17.0, 0.75, 13.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0 },
+			},
+			{
+				["pos"] = { -23.0, 0.75, 13.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0 },
+			},
+			{
+				["pos"] = { -29.0, 0.75, 13.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0 },
+			},
+			{
+				["pos"] = { -17.0, 0.75, -13.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0 },
+			},
+			{
+				["pos"] = { -23.0, 0.75, -13.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0 },
+			},
+			{
+				["pos"] = { -29.0, 0.75, -13.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0 },
+			},
+			{
+				["pos"] = { -17.0, -0.5, -0.0 },
+				["size"] = { 28.0, 1.0, 6.3 },
+				["rot"] = { 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0 },
+			},
+			{
+				["pos"] = { -23.0, -0.5, -0.0 },
+				["size"] = { 28.0, 1.0, 6.3 },
+				["rot"] = { 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0 },
+			},
+			{
+				["pos"] = { -29.0, -0.5, -0.0 },
+				["size"] = { 28.0, 1.0, 6.3 },
+				["rot"] = { 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["RoadCurve90"] = {
+		["size"] = { 46.4328, 11.4, 46.4328 },
+		["center"] = { 9.2233, -2.3, 9.2233 },
+		["rigged"] = false,
+		["parts"] = {
+			["Surface"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 78, 82, 96 },
+			},
+			["Skirt"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["BarrierL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["StripeL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["BarrierR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["StripeR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["Dashes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["Reflectors"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+			},
+			["ChevronBoards"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["ChevronPosts"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Chevrons"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "RoadIn",
+				["pos"] = { 0.0, 0.0, 32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.9995, 0.0, -0.0314, 0.0, 1.0, 0.0, 0.0314, 0.0, 0.9995 },
+			},
+			{
+				["name"] = "RoadOut",
+				["pos"] = { 32.0, 0.0, -0.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.0314, 0.0, -0.9995, 0.0, 1.0, 0.0, 0.9995, 0.0, 0.0314 },
+			},
+			{
+				["name"] = "Path1",
+				["pos"] = { 0.2785, 0.0, 27.8239 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.9914, 0.0, -0.1305, 0.0, 1.0, 0.0, 0.1305, 0.0, 0.9914 },
+			},
+			{
+				["name"] = "Path2",
+				["pos"] = { 2.4467, 0.0, 19.7588 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.9238, 0.0, -0.3828, 0.0, 1.0, 0.0, 0.3828, 0.0, 0.9238 },
+			},
+			{
+				["name"] = "Path3",
+				["pos"] = { 6.6248, 0.0, 12.529 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.7933, 0.0, -0.6089, 0.0, 1.0, 0.0, 0.6089, 0.0, 0.7933 },
+			},
+			{
+				["name"] = "Path4",
+				["pos"] = { 12.529, 0.0, 6.6248 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.6089, 0.0, -0.7933, 0.0, 1.0, 0.0, 0.7933, 0.0, 0.6089 },
+			},
+			{
+				["name"] = "Path5",
+				["pos"] = { 19.7588, 0.0, 2.4467 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.3828, 0.0, -0.9238, 0.0, 1.0, 0.0, 0.9238, 0.0, 0.3828 },
+			},
+			{
+				["name"] = "Path6",
+				["pos"] = { 27.8239, 0.0, 0.2785 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.1305, 0.0, -0.9914, 0.0, 1.0, 0.0, 0.9914, 0.0, 0.1305 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { -12.4253, 0.75, 26.7917 },
+				["size"] = { 2.0, 1.5, 9.867 },
+				["rot"] = { 0.9931, 0.0, -0.1176, 0.0, 1.0, 0.0, 0.1176, 0.0, 0.9931 },
+			},
+			{
+				["pos"] = { -10.1967, 0.75, 17.2349 },
+				["size"] = { 2.0, 1.5, 10.2765 },
+				["rot"] = { 0.9441, 0.0, -0.3296, 0.0, 1.0, 0.0, 0.3296, 0.0, 0.9441 },
+			},
+			{
+				["pos"] = { -5.8547, 0.75, 8.215 },
+				["size"] = { 2.0, 1.5, 10.2729 },
+				["rot"] = { 0.8465, 0.0, -0.5325, 0.0, 1.0, 0.0, 0.5325, 0.0, 0.8465 },
+			},
+			{
+				["pos"] = { 0.3894, 0.75, 0.3894 },
+				["size"] = { 2.0, 1.5, 10.2762 },
+				["rot"] = { 0.7071, 0.0, -0.7071, 0.0, 1.0, 0.0, 0.7071, 0.0, 0.7071 },
+			},
+			{
+				["pos"] = { 8.215, 0.75, -5.8547 },
+				["size"] = { 2.0, 1.5, 10.2729 },
+				["rot"] = { 0.5325, 0.0, -0.8465, 0.0, 1.0, 0.0, 0.8465, 0.0, 0.5325 },
+			},
+			{
+				["pos"] = { 17.2349, 0.75, -10.1967 },
+				["size"] = { 2.0, 1.5, 10.2765 },
+				["rot"] = { 0.3296, 0.0, -0.9441, 0.0, 1.0, 0.0, 0.9441, 0.0, 0.3296 },
+			},
+			{
+				["pos"] = { 26.7917, 0.75, -12.4253 },
+				["size"] = { 2.0, 1.5, 9.867 },
+				["rot"] = { 0.1176, 0.0, -0.9931, 0.0, 1.0, 0.0, 0.9931, 0.0, 0.1176 },
+			},
+			{
+				["pos"] = { 13.2427, 0.75, 30.091 },
+				["size"] = { 2.0, 1.5, 4.8613 },
+				["rot"] = { 0.9943, 0.0, -0.1069, 0.0, 1.0, 0.0, 0.1069, 0.0, 0.9943 },
+			},
+			{
+				["pos"] = { 14.1901, 0.75, 25.767 },
+				["size"] = { 2.0, 1.5, 4.4495 },
+				["rot"] = { 0.9445, 0.0, -0.3286, 0.0, 1.0, 0.0, 0.3286, 0.0, 0.9445 },
+			},
+			{
+				["pos"] = { 16.0222, 0.75, 21.9604 },
+				["size"] = { 2.0, 1.5, 4.4544 },
+				["rot"] = { 0.8461, 0.0, -0.5331, 0.0, 1.0, 0.0, 0.5331, 0.0, 0.8461 },
+			},
+			{
+				["pos"] = { 18.6584, 0.75, 18.6584 },
+				["size"] = { 2.0, 1.5, 4.449 },
+				["rot"] = { 0.7071, 0.0, -0.7071, 0.0, 1.0, 0.0, 0.7071, 0.0, 0.7071 },
+			},
+			{
+				["pos"] = { 21.9604, 0.75, 16.0222 },
+				["size"] = { 2.0, 1.5, 4.4544 },
+				["rot"] = { 0.5331, 0.0, -0.8461, 0.0, 1.0, 0.0, 0.8461, 0.0, 0.5331 },
+			},
+			{
+				["pos"] = { 25.767, 0.75, 14.1901 },
+				["size"] = { 2.0, 1.5, 4.4495 },
+				["rot"] = { 0.3286, 0.0, -0.9445, 0.0, 1.0, 0.0, 0.9445, 0.0, 0.3286 },
+			},
+			{
+				["pos"] = { 30.091, 0.75, 13.2427 },
+				["size"] = { 2.0, 1.5, 4.8613 },
+				["rot"] = { 0.1069, 0.0, -0.9943, 0.0, 1.0, 0.0, 0.9943, 0.0, 0.1069 },
+			},
+			{
+				["pos"] = { 0.4087, -0.5, 28.4414 },
+				["size"] = { 28.0, 1.0, 7.4641 },
+				["rot"] = { 0.9935, 0.0, -0.1141, 0.0, 1.0, 0.0, 0.1141, 0.0, 0.9935 },
+			},
+			{
+				["pos"] = { 1.9967, -0.5, 21.501 },
+				["size"] = { 28.0, 1.0, 7.463 },
+				["rot"] = { 0.9442, 0.0, -0.3293, 0.0, 1.0, 0.0, 0.3293, 0.0, 0.9442 },
+			},
+			{
+				["pos"] = { 5.0837, -0.5, 15.0877 },
+				["size"] = { 28.0, 1.0, 7.4636 },
+				["rot"] = { 0.8463, 0.0, -0.5326, 0.0, 1.0, 0.0, 0.5326, 0.0, 0.8463 },
+			},
+			{
+				["pos"] = { 9.5239, -0.5, 9.5239 },
+				["size"] = { 28.0, 1.0, 7.4626 },
+				["rot"] = { 0.7071, 0.0, -0.7071, 0.0, 1.0, 0.0, 0.7071, 0.0, 0.7071 },
+			},
+			{
+				["pos"] = { 15.0877, -0.5, 5.0837 },
+				["size"] = { 28.0, 1.0, 7.4636 },
+				["rot"] = { 0.5326, 0.0, -0.8463, 0.0, 1.0, 0.0, 0.8463, 0.0, 0.5326 },
+			},
+			{
+				["pos"] = { 21.501, -0.5, 1.9967 },
+				["size"] = { 28.0, 1.0, 7.463 },
+				["rot"] = { 0.3293, 0.0, -0.9442, 0.0, 1.0, 0.0, 0.9442, 0.0, 0.3293 },
+			},
+			{
+				["pos"] = { 28.4414, -0.5, 0.4087 },
+				["size"] = { 28.0, 1.0, 7.4641 },
+				["rot"] = { 0.1141, 0.0, -0.9935, 0.0, 1.0, 0.0, 0.9935, 0.0, 0.1141 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["RoadHairpin"] = {
+		["size"] = { 92.0, 21.2, 121.28 },
+		["center"] = { 32.0, 2.6, -28.64 },
+		["rigged"] = false,
+		["parts"] = {
+			["Surface"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 78, 82, 96 },
+			},
+			["Skirt"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["BarrierL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["BarrierR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["Dashes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["MirrorPost"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Mirror"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["reflectance"] = 0.6,
+			},
+			["MirrorRim"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "RoadIn",
+				["pos"] = { 0.0, 0.0, 32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "RoadOut",
+				["pos"] = { 64.0, 8.0, 32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, -1.0 },
+			},
+			{
+				["name"] = "Path1",
+				["pos"] = { 0.0, 0.0171, 28.0562 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, -0.0086, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path2",
+				["pos"] = { 0.0, 0.1535, 20.1687 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9997, -0.0259, 0.0, 0.0259, 0.9997 },
+			},
+			{
+				["name"] = "Path3",
+				["pos"] = { 0.0, 0.4103, 12.2811 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, 0.035, 0.9994 },
+			},
+			{
+				["name"] = "Path4",
+				["pos"] = { 0.0, 0.6864, 4.3935 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, 0.035, 0.9994 },
+			},
+			{
+				["name"] = "Path5",
+				["pos"] = { 0.0, 0.9625, -3.494 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, 0.035, 0.9994 },
+			},
+			{
+				["name"] = "Path6",
+				["pos"] = { 0.0, 1.2387, -11.3816 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, 0.035, 0.9994 },
+			},
+			{
+				["name"] = "Path7",
+				["pos"] = { 0.0, 1.5148, -19.2692 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, 0.035, 0.9994 },
+			},
+			{
+				["name"] = "Path8",
+				["pos"] = { 0.0, 1.7909, -27.1567 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, 0.035, 0.9994 },
+			},
+			{
+				["name"] = "Path9",
+				["pos"] = { 0.0, 2.0671, -35.0443 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, 0.035, 0.9994 },
+			},
+			{
+				["name"] = "Path10",
+				["pos"] = { 0.1499, 2.3432, -42.9268 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.9958, -0.0032, -0.0916, 0.0, 0.9994, -0.035, 0.0917, 0.0348, 0.9952 },
+			},
+			{
+				["name"] = "Path11",
+				["pos"] = { 1.8263, 2.6193, -50.6111 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.9433, -0.0116, -0.3317, 0.0, 0.9994, -0.035, 0.3319, 0.033, 0.9427 },
+			},
+			{
+				["name"] = "Path12",
+				["pos"] = { 5.3268, 2.8955, -57.6546 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.8338, -0.0193, -0.5517, 0.0, 0.9994, -0.035, 0.552, 0.0292, 0.8333 },
+			},
+			{
+				["name"] = "Path13",
+				["pos"] = { 10.4401, 3.1716, -63.6317 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.6739, -0.0259, -0.7383, 0.0, 0.9994, -0.035, 0.7388, 0.0236, 0.6735 },
+			},
+			{
+				["name"] = "Path14",
+				["pos"] = { 16.8576, 3.4477, -68.1813 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.4733, -0.0308, -0.8804, 0.0, 0.9994, -0.035, 0.8809, 0.0166, 0.473 },
+			},
+			{
+				["name"] = "Path15",
+				["pos"] = { 24.1918, 3.7239, -71.0282 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.244, -0.034, -0.9692, 0.0, 0.9994, -0.035, 0.9698, 0.0085, 0.2439 },
+			},
+			{
+				["name"] = "Path16",
+				["pos"] = { 32.0, 4.0, -72.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.0, -0.035, -0.9994, 0.0, 0.9994, -0.035, 1.0, 0.0, 0.0 },
+			},
+			{
+				["name"] = "Path17",
+				["pos"] = { 39.8082, 4.2761, -71.0282 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { -0.244, -0.034, -0.9692, 0.0, 0.9994, -0.035, 0.9698, -0.0085, -0.2439 },
+			},
+			{
+				["name"] = "Path18",
+				["pos"] = { 47.1424, 4.5523, -68.1813 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { -0.4733, -0.0308, -0.8804, 0.0, 0.9994, -0.035, 0.8809, -0.0166, -0.473 },
+			},
+			{
+				["name"] = "Path19",
+				["pos"] = { 53.5599, 4.8284, -63.6317 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { -0.6739, -0.0259, -0.7383, 0.0, 0.9994, -0.035, 0.7388, -0.0236, -0.6735 },
+			},
+			{
+				["name"] = "Path20",
+				["pos"] = { 58.6732, 5.1045, -57.6546 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { -0.8338, -0.0193, -0.5517, 0.0, 0.9994, -0.035, 0.552, -0.0292, -0.8333 },
+			},
+			{
+				["name"] = "Path21",
+				["pos"] = { 62.1737, 5.3807, -50.6111 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { -0.9433, -0.0116, -0.3317, 0.0, 0.9994, -0.035, 0.3319, -0.033, -0.9427 },
+			},
+			{
+				["name"] = "Path22",
+				["pos"] = { 63.8501, 5.6568, -42.9268 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { -0.9958, -0.0032, -0.0916, 0.0, 0.9994, -0.035, 0.0917, -0.0348, -0.9952 },
+			},
+			{
+				["name"] = "Path23",
+				["pos"] = { 64.0, 5.9329, -35.0443 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, -0.035, -0.9994 },
+			},
+			{
+				["name"] = "Path24",
+				["pos"] = { 64.0, 6.2091, -27.1567 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, -0.035, -0.9994 },
+			},
+			{
+				["name"] = "Path25",
+				["pos"] = { 64.0, 6.4852, -19.2692 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, -0.035, -0.9994 },
+			},
+			{
+				["name"] = "Path26",
+				["pos"] = { 64.0, 6.7613, -11.3816 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, -0.035, -0.9994 },
+			},
+			{
+				["name"] = "Path27",
+				["pos"] = { 64.0, 7.0375, -3.494 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, -0.035, -0.9994 },
+			},
+			{
+				["name"] = "Path28",
+				["pos"] = { 64.0, 7.3136, 4.3935 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, -0.035, -0.9994 },
+			},
+			{
+				["name"] = "Path29",
+				["pos"] = { 64.0, 7.5897, 12.2811 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, -0.035, -0.9994 },
+			},
+			{
+				["name"] = "Path30",
+				["pos"] = { 64.0, 7.8465, 20.1687 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9997, -0.0259, 0.0, -0.0259, -0.9997 },
+			},
+			{
+				["name"] = "Path31",
+				["pos"] = { 64.0, 7.9829, 28.0562 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 1.0, -0.0086, 0.0, 0.0, -1.0 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { -13.0, 0.7841, 28.0627 },
+				["size"] = { 2.0, 1.5, 8.0879 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, -0.0087, 0.0, 0.0087, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.9202, 20.1881 },
+				["size"] = { 2.0, 1.5, 8.0902 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9997, -0.0259, 0.0, 0.0259, 0.9997 },
+			},
+			{
+				["pos"] = { -13.0, 1.1601, 12.3073 },
+				["size"] = { 2.0, 1.5, 8.0924 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9994, -0.0349, 0.0, 0.0349, 0.9994 },
+			},
+			{
+				["pos"] = { -13.0, 1.4359, 4.4198 },
+				["size"] = { 2.0, 1.5, 8.0924 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, 0.035, 0.9994 },
+			},
+			{
+				["pos"] = { -13.0, 1.7121, -3.4678 },
+				["size"] = { 2.0, 1.5, 8.0924 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, 0.035, 0.9994 },
+			},
+			{
+				["pos"] = { -13.0, 1.9882, -11.3554 },
+				["size"] = { 2.0, 1.5, 8.0924 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, 0.035, 0.9994 },
+			},
+			{
+				["pos"] = { -13.0, 2.2643, -19.2429 },
+				["size"] = { 2.0, 1.5, 8.0924 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, 0.035, 0.9994 },
+			},
+			{
+				["pos"] = { -13.0, 2.5405, -27.1305 },
+				["size"] = { 2.0, 1.5, 8.0924 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, 0.035, 0.9994 },
+			},
+			{
+				["pos"] = { -13.0, 2.8166, -35.018 },
+				["size"] = { 2.0, 1.5, 8.0924 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, 0.035, 0.9994 },
+			},
+			{
+				["pos"] = { -12.4767, 3.0929, -44.272 },
+				["size"] = { 2.0, 1.5, 10.862 },
+				["rot"] = { 0.9951, -0.0026, -0.0985, 0.0, 0.9997, -0.0259, 0.0986, 0.0258, 0.9948 },
+			},
+			{
+				["pos"] = { -10.1212, 3.3691, -54.7946 },
+				["size"] = { 2.0, 1.5, 11.2651 },
+				["rot"] = { 0.9434, -0.0083, -0.3316, 0.0, 0.9997, -0.025, 0.3317, 0.0235, 0.9431 },
+			},
+			{
+				["pos"] = { -5.2387, 3.6452, -64.6271 },
+				["size"] = { 2.0, 1.5, 11.2655 },
+				["rot"] = { 0.834, -0.0138, -0.5516, 0.0, 0.9997, -0.0249, 0.5518, 0.0208, 0.8337 },
+			},
+			{
+				["pos"] = { 1.8954, 3.9214, -72.9716 },
+				["size"] = { 2.0, 1.5, 11.266 },
+				["rot"] = { 0.6741, -0.0184, -0.7384, 0.0, 0.9997, -0.0249, 0.7386, 0.0168, 0.6739 },
+			},
+			{
+				["pos"] = { 10.8503, 4.1975, -79.3238 },
+				["size"] = { 2.0, 1.5, 11.2668 },
+				["rot"] = { 0.4736, -0.022, -0.8805, 0.0, 0.9997, -0.0249, 0.8808, 0.0118, 0.4734 },
+			},
+			{
+				["pos"] = { 21.0851, 4.4736, -83.2997 },
+				["size"] = { 2.0, 1.5, 11.2678 },
+				["rot"] = { 0.2444, -0.0242, -0.9694, 0.0, 0.9997, -0.0249, 0.9697, 0.0061, 0.2443 },
+			},
+			{
+				["pos"] = { 31.9813, 4.7498, -84.6563 },
+				["size"] = { 2.0, 1.5, 11.2682 },
+				["rot"] = { -0.0, -0.0249, -0.9997, 0.0, 0.9997, -0.0249, 1.0, -0.0, -0.0 },
+			},
+			{
+				["pos"] = { 42.8787, 5.0259, -83.3089 },
+				["size"] = { 2.0, 1.5, 11.2677 },
+				["rot"] = { -0.2444, -0.0242, -0.9694, 0.0, 0.9997, -0.0249, 0.9697, -0.0061, -0.2443 },
+			},
+			{
+				["pos"] = { 53.1168, 5.302, -79.3415 },
+				["size"] = { 2.0, 1.5, 11.2668 },
+				["rot"] = { -0.4736, -0.022, -0.8805, 0.0, 0.9997, -0.0249, 0.8808, -0.0118, -0.4734 },
+			},
+			{
+				["pos"] = { 62.0769, 5.5782, -72.9968 },
+				["size"] = { 2.0, 1.5, 11.266 },
+				["rot"] = { -0.6741, -0.0184, -0.7384, 0.0, 0.9997, -0.0249, 0.7386, -0.0168, -0.6739 },
+			},
+			{
+				["pos"] = { 69.218, 5.8543, -64.6583 },
+				["size"] = { 2.0, 1.5, 11.2654 },
+				["rot"] = { -0.834, -0.0138, -0.5516, 0.0, 0.9997, -0.0249, 0.5518, -0.0208, -0.8337 },
+			},
+			{
+				["pos"] = { 74.1088, 6.1304, -54.83 },
+				["size"] = { 2.0, 1.5, 11.2651 },
+				["rot"] = { -0.9434, -0.0083, -0.3316, 0.0, 0.9997, -0.025, 0.3317, -0.0235, -0.9431 },
+			},
+			{
+				["pos"] = { 76.4728, 6.4065, -44.3107 },
+				["size"] = { 2.0, 1.5, 10.862 },
+				["rot"] = { -0.9951, -0.0026, -0.0985, 0.0, 0.9997, -0.0259, 0.0986, -0.0258, -0.9948 },
+			},
+			{
+				["pos"] = { 77.0, 6.6825, -35.0705 },
+				["size"] = { 2.0, 1.5, 8.0924 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, -0.035, -0.9994 },
+			},
+			{
+				["pos"] = { 77.0, 6.9586, -27.183 },
+				["size"] = { 2.0, 1.5, 8.0924 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, -0.035, -0.9994 },
+			},
+			{
+				["pos"] = { 77.0, 7.2347, -19.2954 },
+				["size"] = { 2.0, 1.5, 8.0924 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, -0.035, -0.9994 },
+			},
+			{
+				["pos"] = { 77.0, 7.5109, -11.4078 },
+				["size"] = { 2.0, 1.5, 8.0924 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, -0.035, -0.9994 },
+			},
+			{
+				["pos"] = { 77.0, 7.787, -3.5203 },
+				["size"] = { 2.0, 1.5, 8.0924 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, -0.035, -0.9994 },
+			},
+			{
+				["pos"] = { 77.0, 8.0631, 4.3673 },
+				["size"] = { 2.0, 1.5, 8.0924 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, -0.035, -0.9994 },
+			},
+			{
+				["pos"] = { 77.0, 8.339, 12.2549 },
+				["size"] = { 2.0, 1.5, 8.0924 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9994, -0.0349, 0.0, -0.0349, -0.9994 },
+			},
+			{
+				["pos"] = { 77.0, 8.5793, 20.1492 },
+				["size"] = { 2.0, 1.5, 8.0902 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9997, -0.0259, 0.0, -0.0259, -0.9997 },
+			},
+			{
+				["pos"] = { 77.0, 8.7158, 28.0497 },
+				["size"] = { 2.0, 1.5, 8.0879 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 1.0, -0.0087, 0.0, -0.0087, -1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.7841, 28.0627 },
+				["size"] = { 2.0, 1.5, 8.0879 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, -0.0087, 0.0, 0.0087, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.9202, 20.1881 },
+				["size"] = { 2.0, 1.5, 8.0902 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9997, -0.0259, 0.0, 0.0259, 0.9997 },
+			},
+			{
+				["pos"] = { 13.0, 1.1601, 12.3073 },
+				["size"] = { 2.0, 1.5, 8.0924 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9994, -0.0349, 0.0, 0.0349, 0.9994 },
+			},
+			{
+				["pos"] = { 13.0, 1.4359, 4.4198 },
+				["size"] = { 2.0, 1.5, 8.0924 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, 0.035, 0.9994 },
+			},
+			{
+				["pos"] = { 13.0, 1.7121, -3.4678 },
+				["size"] = { 2.0, 1.5, 8.0924 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, 0.035, 0.9994 },
+			},
+			{
+				["pos"] = { 13.0, 1.9882, -11.3554 },
+				["size"] = { 2.0, 1.5, 8.0924 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, 0.035, 0.9994 },
+			},
+			{
+				["pos"] = { 13.0, 2.2643, -19.2429 },
+				["size"] = { 2.0, 1.5, 8.0924 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, 0.035, 0.9994 },
+			},
+			{
+				["pos"] = { 13.0, 2.5405, -27.1305 },
+				["size"] = { 2.0, 1.5, 8.0924 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, 0.035, 0.9994 },
+			},
+			{
+				["pos"] = { 13.0, 2.8166, -35.018 },
+				["size"] = { 2.0, 1.5, 8.0924 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, 0.035, 0.9994 },
+			},
+			{
+				["pos"] = { 13.2222, 3.0921, -41.4768 },
+				["size"] = { 2.0, 1.5, 5.2862 },
+				["rot"] = { 0.996, -0.0048, -0.0888, 0.0, 0.9985, -0.0543, 0.0889, 0.0541, 0.9946 },
+			},
+			{
+				["pos"] = { 14.2107, 3.368, -46.2073 },
+				["size"] = { 2.0, 1.5, 4.8769 },
+				["rot"] = { 0.9435, -0.0196, -0.3309, 0.0, 0.9983, -0.059, 0.3314, 0.0557, 0.9418 },
+			},
+			{
+				["pos"] = { 16.2623, 3.6442, -50.362 },
+				["size"] = { 2.0, 1.5, 4.8773 },
+				["rot"] = { 0.8341, -0.0326, -0.5506, 0.0, 0.9983, -0.059, 0.5515, 0.0493, 0.8327 },
+			},
+			{
+				["pos"] = { 19.2656, 3.9203, -53.8911 },
+				["size"] = { 2.0, 1.5, 4.8779 },
+				["rot"] = { 0.6744, -0.0436, -0.737, 0.0, 0.9983, -0.059, 0.7383, 0.0398, 0.6733 },
+			},
+			{
+				["pos"] = { 23.0395, 4.1964, -56.5816 },
+				["size"] = { 2.0, 1.5, 4.8787 },
+				["rot"] = { 0.474, -0.052, -0.879, 0.0, 0.9983, -0.059, 0.8805, 0.028, 0.4732 },
+			},
+			{
+				["pos"] = { 27.3564, 4.4726, -58.2706 },
+				["size"] = { 2.0, 1.5, 4.8796 },
+				["rot"] = { 0.2449, -0.0572, -0.9679, 0.0, 0.9983, -0.059, 0.9696, 0.0144, 0.2445 },
+			},
+			{
+				["pos"] = { 31.9557, 4.7487, -58.8535 },
+				["size"] = { 2.0, 1.5, 4.8802 },
+				["rot"] = { 0.0, -0.059, -0.9983, 0.0, 0.9983, -0.059, 1.0, 0.0, 0.0 },
+			},
+			{
+				["pos"] = { 36.5577, 5.0248, -58.2923 },
+				["size"] = { 2.0, 1.5, 4.8797 },
+				["rot"] = { -0.2449, -0.0572, -0.9679, 0.0, 0.9983, -0.059, 0.9696, -0.0144, -0.2445 },
+			},
+			{
+				["pos"] = { 40.8825, 5.301, -56.6236 },
+				["size"] = { 2.0, 1.5, 4.8786 },
+				["rot"] = { -0.474, -0.052, -0.879, 0.0, 0.9983, -0.059, 0.8805, -0.028, -0.4732 },
+			},
+			{
+				["pos"] = { 44.669, 5.5771, -53.9509 },
+				["size"] = { 2.0, 1.5, 4.8779 },
+				["rot"] = { -0.6744, -0.0436, -0.737, 0.0, 0.9983, -0.059, 0.7383, -0.0398, -0.6733 },
+			},
+			{
+				["pos"] = { 47.6889, 5.8532, -50.4358 },
+				["size"] = { 2.0, 1.5, 4.8773 },
+				["rot"] = { -0.8341, -0.0326, -0.5506, 0.0, 0.9983, -0.059, 0.5515, -0.0492, -0.8327 },
+			},
+			{
+				["pos"] = { 49.7599, 6.1294, -46.2908 },
+				["size"] = { 2.0, 1.5, 4.8769 },
+				["rot"] = { -0.9435, -0.0196, -0.3309, 0.0, 0.9983, -0.059, 0.3314, -0.0557, -0.9418 },
+			},
+			{
+				["pos"] = { 50.7705, 6.4057, -41.5579 },
+				["size"] = { 2.0, 1.5, 5.2862 },
+				["rot"] = { -0.996, -0.0048, -0.0888, 0.0, 0.9985, -0.0543, 0.0889, -0.0541, -0.9946 },
+			},
+			{
+				["pos"] = { 51.0, 6.6825, -35.0705 },
+				["size"] = { 2.0, 1.5, 8.0924 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, -0.035, -0.9994 },
+			},
+			{
+				["pos"] = { 51.0, 6.9586, -27.183 },
+				["size"] = { 2.0, 1.5, 8.0924 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, -0.035, -0.9994 },
+			},
+			{
+				["pos"] = { 51.0, 7.2347, -19.2954 },
+				["size"] = { 2.0, 1.5, 8.0924 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, -0.035, -0.9994 },
+			},
+			{
+				["pos"] = { 51.0, 7.5109, -11.4078 },
+				["size"] = { 2.0, 1.5, 8.0924 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, -0.035, -0.9994 },
+			},
+			{
+				["pos"] = { 51.0, 7.787, -3.5203 },
+				["size"] = { 2.0, 1.5, 8.0924 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, -0.035, -0.9994 },
+			},
+			{
+				["pos"] = { 51.0, 8.0631, 4.3673 },
+				["size"] = { 2.0, 1.5, 8.0924 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, -0.035, -0.9994 },
+			},
+			{
+				["pos"] = { 51.0, 8.339, 12.2549 },
+				["size"] = { 2.0, 1.5, 8.0924 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9994, -0.0349, 0.0, -0.0349, -0.9994 },
+			},
+			{
+				["pos"] = { 51.0, 8.5793, 20.1492 },
+				["size"] = { 2.0, 1.5, 8.0902 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9997, -0.0259, 0.0, -0.0259, -0.9997 },
+			},
+			{
+				["pos"] = { 51.0, 8.7158, 28.0497 },
+				["size"] = { 2.0, 1.5, 8.0879 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 1.0, -0.0087, 0.0, -0.0087, -1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.4658, 28.0519 },
+				["size"] = { 28.0, 1.0, 8.1879 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, -0.0087, 0.0, 0.0087, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.3293, 20.1557 },
+				["size"] = { 28.0, 1.0, 8.1902 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9997, -0.0259, 0.0, 0.0259, 0.9997 },
+			},
+			{
+				["pos"] = { 0.0, -0.0892, 12.2636 },
+				["size"] = { 28.0, 1.0, 8.1924 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9994, -0.0349, 0.0, 0.0349, 0.9994 },
+			},
+			{
+				["pos"] = { 0.0, 0.1867, 4.376 },
+				["size"] = { 28.0, 1.0, 8.1924 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, 0.035, 0.9994 },
+			},
+			{
+				["pos"] = { 0.0, 0.4628, -3.5115 },
+				["size"] = { 28.0, 1.0, 8.1924 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, 0.035, 0.9994 },
+			},
+			{
+				["pos"] = { 0.0, 0.739, -11.3991 },
+				["size"] = { 28.0, 1.0, 8.1924 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, 0.035, 0.9994 },
+			},
+			{
+				["pos"] = { 0.0, 1.0151, -19.2866 },
+				["size"] = { 28.0, 1.0, 8.1924 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, 0.035, 0.9994 },
+			},
+			{
+				["pos"] = { 0.0, 1.2912, -27.1742 },
+				["size"] = { 28.0, 1.0, 8.1924 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, 0.035, 0.9994 },
+			},
+			{
+				["pos"] = { 0.0, 1.5674, -35.0618 },
+				["size"] = { 28.0, 1.0, 8.1924 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, 0.035, 0.9994 },
+			},
+			{
+				["pos"] = { 0.3772, 1.8435, -42.9218 },
+				["size"] = { 28.0, 1.0, 8.1733 },
+				["rot"] = { 0.9954, -0.0034, -0.0954, 0.0, 0.9994, -0.0351, 0.0954, 0.0349, 0.9948 },
+			},
+			{
+				["pos"] = { 2.061, 2.1196, -50.5472 },
+				["size"] = { 28.0, 1.0, 8.1701 },
+				["rot"] = { 0.9434, -0.0116, -0.3314, 0.0, 0.9994, -0.0351, 0.3316, 0.0331, 0.9428 },
+			},
+			{
+				["pos"] = { 5.5389, 2.3958, -57.5354 },
+				["size"] = { 28.0, 1.0, 8.1704 },
+				["rot"] = { 0.834, -0.0194, -0.5514, 0.0, 0.9994, -0.0351, 0.5517, 0.0293, 0.8335 },
+			},
+			{
+				["pos"] = { 10.6167, 2.6719, -63.4644 },
+				["size"] = { 28.0, 1.0, 8.171 },
+				["rot"] = { 0.6742, -0.0259, -0.7381, 0.0, 0.9994, -0.0351, 0.7385, 0.0237, 0.6738 },
+			},
+			{
+				["pos"] = { 16.9881, 2.948, -67.9759 },
+				["size"] = { 28.0, 1.0, 8.1718 },
+				["rot"] = { 0.4737, -0.0309, -0.8801, 0.0, 0.9994, -0.0351, 0.8807, 0.0166, 0.4734 },
+			},
+			{
+				["pos"] = { 24.2683, 3.2242, -70.7972 },
+				["size"] = { 28.0, 1.0, 8.1727 },
+				["rot"] = { 0.2445, -0.034, -0.969, 0.0, 0.9994, -0.0351, 0.9696, 0.0086, 0.2444 },
+			},
+			{
+				["pos"] = { 32.0175, 3.5003, -71.7549 },
+				["size"] = { 28.0, 1.0, 8.1733 },
+				["rot"] = { 0.0, -0.0351, -0.9994, 0.0, 0.9994, -0.0351, 1.0, 0.0, 0.0 },
+			},
+			{
+				["pos"] = { 39.7657, 3.7764, -70.7886 },
+				["size"] = { 28.0, 1.0, 8.1727 },
+				["rot"] = { -0.2445, -0.034, -0.969, 0.0, 0.9994, -0.0351, 0.9696, -0.0086, -0.2444 },
+			},
+			{
+				["pos"] = { 47.0428, 4.0526, -67.9593 },
+				["size"] = { 28.0, 1.0, 8.1718 },
+				["rot"] = { -0.4737, -0.0309, -0.8801, 0.0, 0.9994, -0.0351, 0.8807, -0.0166, -0.4734 },
+			},
+			{
+				["pos"] = { 53.4092, 4.3287, -63.4408 },
+				["size"] = { 28.0, 1.0, 8.171 },
+				["rot"] = { -0.6742, -0.0259, -0.7381, 0.0, 0.9994, -0.0351, 0.7385, -0.0237, -0.6738 },
+			},
+			{
+				["pos"] = { 58.4805, 4.6048, -57.5062 },
+				["size"] = { 28.0, 1.0, 8.1704 },
+				["rot"] = { -0.834, -0.0194, -0.5514, 0.0, 0.9994, -0.0351, 0.5517, -0.0293, -0.8335 },
+			},
+			{
+				["pos"] = { 61.9506, 4.881, -50.5141 },
+				["size"] = { 28.0, 1.0, 8.1701 },
+				["rot"] = { -0.9434, -0.0116, -0.3314, 0.0, 0.9994, -0.0351, 0.3316, -0.0331, -0.9428 },
+			},
+			{
+				["pos"] = { 63.6261, 5.1571, -42.8869 },
+				["size"] = { 28.0, 1.0, 8.1733 },
+				["rot"] = { -0.9954, -0.0034, -0.0954, 0.0, 0.9994, -0.0351, 0.0954, -0.0349, -0.9948 },
+			},
+			{
+				["pos"] = { 64.0, 5.4332, -35.0268 },
+				["size"] = { 28.0, 1.0, 8.1924 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, -0.035, -0.9994 },
+			},
+			{
+				["pos"] = { 64.0, 5.7094, -27.1392 },
+				["size"] = { 28.0, 1.0, 8.1924 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, -0.035, -0.9994 },
+			},
+			{
+				["pos"] = { 64.0, 5.9855, -19.2517 },
+				["size"] = { 28.0, 1.0, 8.1924 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, -0.035, -0.9994 },
+			},
+			{
+				["pos"] = { 64.0, 6.2616, -11.3641 },
+				["size"] = { 28.0, 1.0, 8.1924 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, -0.035, -0.9994 },
+			},
+			{
+				["pos"] = { 64.0, 6.5378, -3.4765 },
+				["size"] = { 28.0, 1.0, 8.1924 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, -0.035, -0.9994 },
+			},
+			{
+				["pos"] = { 64.0, 6.8139, 4.411 },
+				["size"] = { 28.0, 1.0, 8.1924 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9994, -0.035, 0.0, -0.035, -0.9994 },
+			},
+			{
+				["pos"] = { 64.0, 7.0898, 12.2986 },
+				["size"] = { 28.0, 1.0, 8.1924 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9994, -0.0349, 0.0, -0.0349, -0.9994 },
+			},
+			{
+				["pos"] = { 64.0, 7.3297, 20.1816 },
+				["size"] = { 28.0, 1.0, 8.1902 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 0.9997, -0.0259, 0.0, -0.0259, -0.9997 },
+			},
+			{
+				["pos"] = { 64.0, 7.4659, 28.0605 },
+				["size"] = { 28.0, 1.0, 8.1879 },
+				["rot"] = { -1.0, 0.0, 0.0, 0.0, 1.0, -0.0087, 0.0, -0.0087, -1.0 },
+			},
+		},
+		["joints"] = {
+		},
+		["attrs"] = {
+			["Rise"] = 8,
+		},
+	},
+	["RoadJunctionT"] = {
+		["size"] = { 46.0, 10.1, 64.0 },
+		["center"] = { 9.0, -2.95, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Surface"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 78, 82, 96 },
+			},
+			["Skirt"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["BarrierL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["StripeL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["BarrierR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["StripeR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["Dashes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["SurfaceEast"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 78, 82, 96 },
+			},
+			["SkirtEast"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["BarrierLEast"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["StripeLEast"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["BarrierREast"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["StripeREast"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["Island"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["Shrub"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 80, 200, 90 },
+			},
+			["GiveWay"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "RoadIn",
+				["pos"] = { 0.0, 0.0, 32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "RoadOut",
+				["pos"] = { 0.0, 0.0, -32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path1",
+				["pos"] = { 0.0, 0.0, 28.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path2",
+				["pos"] = { 0.0, 0.0, 20.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path3",
+				["pos"] = { 0.0, 0.0, 12.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path4",
+				["pos"] = { 0.0, 0.0, 4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path5",
+				["pos"] = { 0.0, 0.0, -4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path6",
+				["pos"] = { 0.0, 0.0, -12.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path7",
+				["pos"] = { 0.0, 0.0, -20.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path8",
+				["pos"] = { 0.0, 0.0, -28.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "PathR1",
+				["pos"] = { 0.2785, 0.0, 27.8239 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.9914, 0.0, -0.1305, 0.0, 1.0, 0.0, 0.1305, 0.0, 0.9914 },
+			},
+			{
+				["name"] = "PathR2",
+				["pos"] = { 2.4467, 0.0, 19.7588 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.9238, 0.0, -0.3828, 0.0, 1.0, 0.0, 0.3828, 0.0, 0.9238 },
+			},
+			{
+				["name"] = "PathR3",
+				["pos"] = { 6.6248, 0.0, 12.529 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.7933, 0.0, -0.6089, 0.0, 1.0, 0.0, 0.6089, 0.0, 0.7933 },
+			},
+			{
+				["name"] = "PathR4",
+				["pos"] = { 12.529, 0.0, 6.6248 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.6089, 0.0, -0.7933, 0.0, 1.0, 0.0, 0.7933, 0.0, 0.6089 },
+			},
+			{
+				["name"] = "PathR5",
+				["pos"] = { 19.7588, 0.0, 2.4467 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.3828, 0.0, -0.9238, 0.0, 1.0, 0.0, 0.9238, 0.0, 0.3828 },
+			},
+			{
+				["name"] = "PathR6",
+				["pos"] = { 27.8239, 0.0, 0.2785 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.1305, 0.0, -0.9914, 0.0, 1.0, 0.0, 0.9914, 0.0, 0.1305 },
+			},
+			{
+				["name"] = "RoadOutR",
+				["pos"] = { 32.0, 0.0, -0.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 0.0314, 0.0, -0.9995, 0.0, 1.0, 0.0, 0.9995, 0.0, 0.0314 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { -13.0, 0.75, 28.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, 20.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, 12.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, 4.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, -4.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, -12.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, -20.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, -28.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, 29.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, 23.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, 17.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, -17.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, -23.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, -29.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 28.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 20.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 12.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 4.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -4.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -12.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -20.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -28.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 17.0, 0.75, -13.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0 },
+			},
+			{
+				["pos"] = { 23.0, 0.75, -13.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0 },
+			},
+			{
+				["pos"] = { 29.0, 0.75, -13.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0 },
+			},
+			{
+				["pos"] = { 17.0, 0.75, 13.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0 },
+			},
+			{
+				["pos"] = { 23.0, 0.75, 13.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0 },
+			},
+			{
+				["pos"] = { 29.0, 0.75, 13.0 },
+				["size"] = { 2.0, 1.5, 6.2 },
+				["rot"] = { 0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0 },
+			},
+			{
+				["pos"] = { 17.0, -0.5, -0.0 },
+				["size"] = { 28.0, 1.0, 6.3 },
+				["rot"] = { 0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0 },
+			},
+			{
+				["pos"] = { 23.0, -0.5, -0.0 },
+				["size"] = { 28.0, 1.0, 6.3 },
+				["rot"] = { 0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0 },
+			},
+			{
+				["pos"] = { 29.0, -0.5, -0.0 },
+				["size"] = { 28.0, 1.0, 6.3 },
+				["rot"] = { 0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0 },
+			},
+		},
+		["joints"] = {
+		},
+	},
 	["RoadSegment"] = {
 		["size"] = { 48.0, 2.72, 200.0 },
 		["center"] = { 0.0, 1.36, -0.0 },
@@ -8409,6 +16568,1027 @@ local ASSETS: { [string]: any } = {
 			{
 				["pos"] = { -0.9288, 2.4, 0.1281 },
 				["size"] = { 0.5, 4.8, 0.5 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["RoadSlopeGentle"] = {
+		["size"] = { 28.0, 17.5, 64.0 },
+		["center"] = { 0.0, 0.75, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Surface"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 78, 82, 96 },
+			},
+			["Skirt"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["BarrierL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["StripeL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["BarrierR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["StripeR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["Dashes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["Reflectors"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+			},
+			["Arrows"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "RoadIn",
+				["pos"] = { 0.0, 0.0, 32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "RoadOut",
+				["pos"] = { 0.0, 8.0, -32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path1",
+				["pos"] = { 0.0, 0.1026, 28.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9987, -0.0512, 0.0, 0.0512, 0.9987 },
+			},
+			{
+				["name"] = "Path2",
+				["pos"] = { 0.0, 0.9231, 20.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9888, -0.149, 0.0, 0.149, 0.9888 },
+			},
+			{
+				["name"] = "Path3",
+				["pos"] = { 0.0, 2.1538, 12.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["name"] = "Path4",
+				["pos"] = { 0.0, 3.3846, 4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["name"] = "Path5",
+				["pos"] = { 0.0, 4.6154, -4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["name"] = "Path6",
+				["pos"] = { 0.0, 5.8462, -12.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["name"] = "Path7",
+				["pos"] = { 0.0, 7.0769, -20.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9888, -0.149, 0.0, 0.149, 0.9888 },
+			},
+			{
+				["name"] = "Path8",
+				["pos"] = { 0.0, 7.8974, -28.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9987, -0.0512, 0.0, 0.0512, 0.9987 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { -13.0, 0.9541, 28.0384 },
+				["size"] = { 2.0, 1.5, 8.2105 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9987, -0.0512, 0.0, 0.0512, 0.9987 },
+			},
+			{
+				["pos"] = { -13.0, 1.717, 20.1047 },
+				["size"] = { 2.0, 1.5, 8.2792 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9902, -0.1396, 0.0, 0.1396, 0.9902 },
+			},
+			{
+				["pos"] = { -13.0, 2.8951, 12.114 },
+				["size"] = { 2.0, 1.5, 8.2941 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["pos"] = { -13.0, 4.1259, 4.114 },
+				["size"] = { 2.0, 1.5, 8.2941 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["pos"] = { -13.0, 5.3567, -3.886 },
+				["size"] = { 2.0, 1.5, 8.2941 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["pos"] = { -13.0, 6.5874, -11.886 },
+				["size"] = { 2.0, 1.5, 8.2941 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["pos"] = { -13.0, 7.7683, -19.8953 },
+				["size"] = { 2.0, 1.5, 8.2792 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9902, -0.1396, 0.0, 0.1396, 0.9902 },
+			},
+			{
+				["pos"] = { -13.0, 8.5439, -27.9616 },
+				["size"] = { 2.0, 1.5, 8.2105 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9987, -0.0512, 0.0, 0.0512, 0.9987 },
+			},
+			{
+				["pos"] = { 13.0, 0.9541, 28.0384 },
+				["size"] = { 2.0, 1.5, 8.2105 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9987, -0.0512, 0.0, 0.0512, 0.9987 },
+			},
+			{
+				["pos"] = { 13.0, 1.717, 20.1047 },
+				["size"] = { 2.0, 1.5, 8.2792 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9902, -0.1396, 0.0, 0.1396, 0.9902 },
+			},
+			{
+				["pos"] = { 13.0, 2.8951, 12.114 },
+				["size"] = { 2.0, 1.5, 8.2941 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["pos"] = { 13.0, 4.1259, 4.114 },
+				["size"] = { 2.0, 1.5, 8.2941 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["pos"] = { 13.0, 5.3567, -3.886 },
+				["size"] = { 2.0, 1.5, 8.2941 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["pos"] = { 13.0, 6.5874, -11.886 },
+				["size"] = { 2.0, 1.5, 8.2941 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["pos"] = { 13.0, 7.7683, -19.8953 },
+				["size"] = { 2.0, 1.5, 8.2792 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9902, -0.1396, 0.0, 0.1396, 0.9902 },
+			},
+			{
+				["pos"] = { 13.0, 8.5439, -27.9616 },
+				["size"] = { 2.0, 1.5, 8.2105 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9987, -0.0512, 0.0, 0.0512, 0.9987 },
+			},
+			{
+				["pos"] = { 0.0, -0.2942, 27.9744 },
+				["size"] = { 28.0, 1.0, 8.3105 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9987, -0.0512, 0.0, 0.0512, 0.9987 },
+			},
+			{
+				["pos"] = { 0.0, 0.4793, 19.9302 },
+				["size"] = { 28.0, 1.0, 8.3792 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9902, -0.1396, 0.0, 0.1396, 0.9902 },
+			},
+			{
+				["pos"] = { 0.0, 1.6597, 11.924 },
+				["size"] = { 28.0, 1.0, 8.3941 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["pos"] = { 0.0, 2.8904, 3.924 },
+				["size"] = { 28.0, 1.0, 8.3941 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["pos"] = { 0.0, 4.1212, -4.076 },
+				["size"] = { 28.0, 1.0, 8.3941 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["pos"] = { 0.0, 5.352, -12.076 },
+				["size"] = { 28.0, 1.0, 8.3941 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9884, -0.1521, 0.0, 0.1521, 0.9884 },
+			},
+			{
+				["pos"] = { 0.0, 6.5305, -20.0698 },
+				["size"] = { 28.0, 1.0, 8.3792 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9902, -0.1396, 0.0, 0.1396, 0.9902 },
+			},
+			{
+				["pos"] = { 0.0, 7.2955, -28.0256 },
+				["size"] = { 28.0, 1.0, 8.3105 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9987, -0.0512, 0.0, 0.0512, 0.9987 },
+			},
+		},
+		["joints"] = {
+		},
+		["attrs"] = {
+			["Rise"] = 8,
+		},
+	},
+	["RoadSlopeSteep"] = {
+		["size"] = { 28.0, 25.5, 64.0 },
+		["center"] = { 0.0, 4.75, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Surface"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 78, 82, 96 },
+			},
+			["Skirt"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["BarrierL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["StripeL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["BarrierR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["StripeR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["Dashes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["Reflectors"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+			},
+			["RumbleRibs"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "RoadIn",
+				["pos"] = { 0.0, 0.0, 32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "RoadOut",
+				["pos"] = { 0.0, 16.0, -32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path1",
+				["pos"] = { 0.0, 0.2051, 28.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9948, -0.102, 0.0, 0.102, 0.9948 },
+			},
+			{
+				["name"] = "Path2",
+				["pos"] = { 0.0, 1.8462, 20.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9575, -0.2885, 0.0, 0.2885, 0.9575 },
+			},
+			{
+				["name"] = "Path3",
+				["pos"] = { 0.0, 4.3077, 12.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["name"] = "Path4",
+				["pos"] = { 0.0, 6.7692, 4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["name"] = "Path5",
+				["pos"] = { 0.0, 9.2308, -4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["name"] = "Path6",
+				["pos"] = { 0.0, 11.6923, -12.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["name"] = "Path7",
+				["pos"] = { 0.0, 14.1538, -20.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9575, -0.2885, 0.0, 0.2885, 0.9575 },
+			},
+			{
+				["name"] = "Path8",
+				["pos"] = { 0.0, 15.7949, -28.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9948, -0.102, 0.0, 0.102, 0.9948 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { -13.0, 1.1563, 28.0765 },
+				["size"] = { 2.0, 1.5, 8.242 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9948, -0.102, 0.0, 0.102, 0.9948 },
+			},
+			{
+				["pos"] = { -13.0, 2.6706, 20.2036 },
+				["size"] = { 2.0, 1.5, 8.5121 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9625, -0.2715, 0.0, 0.2715, 0.9625 },
+			},
+			{
+				["pos"] = { -13.0, 5.0245, 12.2206 },
+				["size"] = { 2.0, 1.5, 8.5701 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["pos"] = { -13.0, 7.4861, 4.2206 },
+				["size"] = { 2.0, 1.5, 8.5701 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["pos"] = { -13.0, 9.9476, -3.7794 },
+				["size"] = { 2.0, 1.5, 8.5701 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["pos"] = { -13.0, 12.4091, -11.7794 },
+				["size"] = { 2.0, 1.5, 8.5701 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["pos"] = { -13.0, 14.7731, -19.7964 },
+				["size"] = { 2.0, 1.5, 8.5121 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9625, -0.2715, 0.0, 0.2715, 0.9625 },
+			},
+			{
+				["pos"] = { -13.0, 16.3358, -27.9235 },
+				["size"] = { 2.0, 1.5, 8.242 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9948, -0.102, 0.0, 0.102, 0.9948 },
+			},
+			{
+				["pos"] = { 13.0, 1.1563, 28.0765 },
+				["size"] = { 2.0, 1.5, 8.242 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9948, -0.102, 0.0, 0.102, 0.9948 },
+			},
+			{
+				["pos"] = { 13.0, 2.6706, 20.2036 },
+				["size"] = { 2.0, 1.5, 8.5121 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9625, -0.2715, 0.0, 0.2715, 0.9625 },
+			},
+			{
+				["pos"] = { 13.0, 5.0245, 12.2206 },
+				["size"] = { 2.0, 1.5, 8.5701 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["pos"] = { 13.0, 7.4861, 4.2206 },
+				["size"] = { 2.0, 1.5, 8.5701 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["pos"] = { 13.0, 9.9476, -3.7794 },
+				["size"] = { 2.0, 1.5, 8.5701 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["pos"] = { 13.0, 12.4091, -11.7794 },
+				["size"] = { 2.0, 1.5, 8.5701 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["pos"] = { 13.0, 14.7731, -19.7964 },
+				["size"] = { 2.0, 1.5, 8.5121 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9625, -0.2715, 0.0, 0.2715, 0.9625 },
+			},
+			{
+				["pos"] = { 13.0, 16.3358, -27.9235 },
+				["size"] = { 2.0, 1.5, 8.242 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9948, -0.102, 0.0, 0.102, 0.9948 },
+			},
+			{
+				["pos"] = { 0.0, -0.0871, 27.949 },
+				["size"] = { 28.0, 1.0, 8.342 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9948, -0.102, 0.0, 0.102, 0.9948 },
+			},
+			{
+				["pos"] = { 0.0, 1.4675, 19.8643 },
+				["size"] = { 28.0, 1.0, 8.6121 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9625, -0.2715, 0.0, 0.2715, 0.9625 },
+			},
+			{
+				["pos"] = { 0.0, 3.8298, 11.853 },
+				["size"] = { 28.0, 1.0, 8.6701 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["pos"] = { 0.0, 6.2913, 3.853 },
+				["size"] = { 28.0, 1.0, 8.6701 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["pos"] = { 0.0, 8.7529, -4.147 },
+				["size"] = { 28.0, 1.0, 8.6701 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["pos"] = { 0.0, 11.2144, -12.147 },
+				["size"] = { 28.0, 1.0, 8.6701 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["pos"] = { 0.0, 13.5701, -20.1357 },
+				["size"] = { 28.0, 1.0, 8.6121 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9625, -0.2715, 0.0, 0.2715, 0.9625 },
+			},
+			{
+				["pos"] = { 0.0, 15.0924, -28.051 },
+				["size"] = { 28.0, 1.0, 8.342 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9948, -0.102, 0.0, 0.102, 0.9948 },
+			},
+		},
+		["joints"] = {
+		},
+		["attrs"] = {
+			["Rise"] = 16,
+		},
+	},
+	["RoadStraight"] = {
+		["size"] = { 28.0, 9.5, 64.0 },
+		["center"] = { 0.0, -3.25, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Surface"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 78, 82, 96 },
+			},
+			["Skirt"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["BarrierL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["StripeL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["BarrierR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["StripeR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["Dashes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["Reflectors"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+			},
+			["Drains"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "RoadIn",
+				["pos"] = { 0.0, 0.0, 32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "RoadOut",
+				["pos"] = { 0.0, 0.0, -32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path1",
+				["pos"] = { 0.0, 0.0, 28.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path2",
+				["pos"] = { 0.0, 0.0, 20.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path3",
+				["pos"] = { 0.0, 0.0, 12.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path4",
+				["pos"] = { 0.0, 0.0, 4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path5",
+				["pos"] = { 0.0, 0.0, -4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path6",
+				["pos"] = { 0.0, 0.0, -12.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path7",
+				["pos"] = { 0.0, 0.0, -20.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path8",
+				["pos"] = { 0.0, 0.0, -28.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { -13.0, 0.75, 28.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, 20.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, 12.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, 4.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, -4.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, -12.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, -20.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, -28.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, 28.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, 20.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, 12.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, 4.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, -4.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, -12.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, -20.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, -28.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 28.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 20.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 12.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 4.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -4.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -12.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -20.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -28.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["RoadTunnel"] = {
+		["size"] = { 48.1287, 32.804, 64.5 },
+		["center"] = { -0.2379, 8.402, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Surface"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 78, 82, 96 },
+			},
+			["Skirt"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["BarrierL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["StripeL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["BarrierR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["StripeR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["Dashes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["Lining"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["Portals"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["Keystones"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+			},
+			["Boulders"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["Moss"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 96, 140, 70 },
+			},
+			["TunnelLamp1"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["TunnelLamp1_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["TunnelLamp2"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["TunnelLamp2_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["TunnelLamp3"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["TunnelLamp3_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "RoadIn",
+				["pos"] = { 0.0, 0.0, 32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "RoadOut",
+				["pos"] = { 0.0, 0.0, -32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path1",
+				["pos"] = { 0.0, 0.0, 28.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path2",
+				["pos"] = { 0.0, 0.0, 20.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path3",
+				["pos"] = { 0.0, 0.0, 12.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path4",
+				["pos"] = { 0.0, 0.0, 4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path5",
+				["pos"] = { 0.0, 0.0, -4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path6",
+				["pos"] = { 0.0, 0.0, -12.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path7",
+				["pos"] = { 0.0, 0.0, -20.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path8",
+				["pos"] = { 0.0, 0.0, -28.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { -13.0, 0.75, 28.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, 20.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, 12.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, 4.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, -4.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, -12.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, -20.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -13.0, 0.75, -28.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, 28.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, 20.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, 12.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, 4.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, -4.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, -12.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, -20.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 13.0, 0.75, -28.0 },
+				["size"] = { 2.0, 1.5, 8.2 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 28.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 20.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 12.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, 4.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -4.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -12.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -20.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { 0.0, -0.5, -28.0 },
+				["size"] = { 28.0, 1.0, 8.3 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["pos"] = { -15.25, 7, 0 },
+				["size"] = { 2.5, 14, 64 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { 15.25, 7, 0 },
+				["size"] = { 2.5, 14, 64 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { 0, 15, 0 },
+				["size"] = { 33, 2.5, 64 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
 			},
 		},
 		["joints"] = {
@@ -8541,6 +17721,284 @@ local ASSETS: { [string]: any } = {
 			{
 				["pos"] = { 0, 0.45, 0 },
 				["size"] = { 5.2, 0.9, 6.4 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["RoofRackL"] = {
+		["size"] = { 5.42, 1.04, 12.5083 },
+		["center"] = { 0.11, 0.52, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Feet"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["Finials"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+			},
+			["Rack"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["Rails"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "RackTop",
+				["pos"] = { 0, 0.5, 0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Cargo1",
+				["pos"] = { -1.21, 0.5, -4.44 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Cargo2",
+				["pos"] = { 1.21, 0.5, -4.44 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Cargo3",
+				["pos"] = { -1.21, 0.5, -1.48 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Cargo4",
+				["pos"] = { 1.21, 0.5, -1.48 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Cargo5",
+				["pos"] = { -1.21, 0.5, 1.48 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Cargo6",
+				["pos"] = { 1.21, 0.5, 1.48 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Cargo7",
+				["pos"] = { -1.21, 0.5, 4.44 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Cargo8",
+				["pos"] = { 1.21, 0.5, 4.44 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 0.45, 0 },
+				["size"] = { 5.2, 0.9, 12.44 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["RoofRackM"] = {
+		["size"] = { 5.42, 1.04, 9.5483 },
+		["center"] = { 0.11, 0.52, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Feet"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["Finials"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+			},
+			["Rack"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["Rails"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "RackTop",
+				["pos"] = { 0, 0.5, 0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Cargo1",
+				["pos"] = { -1.21, 0.5, -2.96 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Cargo2",
+				["pos"] = { 1.21, 0.5, -2.96 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Cargo3",
+				["pos"] = { -1.21, 0.5, -0.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Cargo4",
+				["pos"] = { 1.21, 0.5, -0.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Cargo5",
+				["pos"] = { -1.21, 0.5, 2.96 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Cargo6",
+				["pos"] = { 1.21, 0.5, 2.96 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 0.45, 0 },
+				["size"] = { 5.2, 0.9, 9.48 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["RouteSignForest"] = {
+		["size"] = { 5.147, 10.2, 0.64 },
+		["center"] = { 0.1735, 5.1, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Post"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Board"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 40, 165, 150 },
+			},
+			["Pictogram"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+		},
+		["markers"] = {  },
+		["colliders"] = {
+			{
+				["pos"] = { 0, 4, 0 },
+				["size"] = { 0.6, 8, 0.6 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["RouteSignQuarry"] = {
+		["size"] = { 4.4, 10.4, 0.6 },
+		["center"] = { 0.0, 5.2, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Post"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Board"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+			},
+			["Pictogram"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+		},
+		["markers"] = {  },
+		["colliders"] = {
+			{
+				["pos"] = { 0, 4, 0 },
+				["size"] = { 0.6, 8, 0.6 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["RouteSignRailCutting"] = {
+		["size"] = { 4.6, 10.9, 0.62 },
+		["center"] = { 0.0, 5.45, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Post"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Board"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["Pictogram"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+		},
+		["markers"] = {  },
+		["colliders"] = {
+			{
+				["pos"] = { 0, 4, 0 },
+				["size"] = { 0.6, 8, 0.6 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["RouteSignSwitchbacks"] = {
+		["size"] = { 6.0118, 11.2059, 0.64 },
+		["center"] = { 0.0, 5.603, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Post"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Board"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 80, 200, 90 },
+			},
+			["Pictogram"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+		},
+		["markers"] = {  },
+		["colliders"] = {
+			{
+				["pos"] = { 0, 4, 0 },
+				["size"] = { 0.6, 8, 0.6 },
 			},
 		},
 		["joints"] = {
@@ -8746,6 +18204,569 @@ local ASSETS: { [string]: any } = {
 		["joints"] = {
 		},
 	},
+	["Scrapyard"] = {
+		["size"] = { 51.0, 16.1, 22.5081 },
+		["center"] = { 0.0, 8.05, -0.271 },
+		["rigged"] = false,
+		["parts"] = {
+			["Counter"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["Crane"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["JunkA"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 186, 98, 52 },
+			},
+			["JunkB"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 70, 130, 255 },
+			},
+			["JunkTyres"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["Magnet"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["Register"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Roof"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 40, 165, 150 },
+			},
+			["SignBoard"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["SignLetters"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["WallsGrey"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["WallsRust"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 186, 98, 52 },
+			},
+			["Yard"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 196, 164, 118 },
+			},
+			["YardLamp"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["YardLamp_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "Counter",
+				["pos"] = { -14, 3.7, 2.6 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "ScrapyardCounter",
+				["pos"] = { -14, 3.7, 2.6 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "CrusherSpot",
+				["pos"] = { 12, 0.3, 0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Entrance",
+				["pos"] = { 0, 0, -11.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 5.0, 10.7 },
+				["size"] = { 50, 10, 0.6 },
+			},
+			{
+				["pos"] = { -24.7, 4.5, 0 },
+				["size"] = { 0.6, 9, 22 },
+			},
+			{
+				["pos"] = { 24.7, 4.5, 0 },
+				["size"] = { 0.6, 9, 22 },
+			},
+			{
+				["pos"] = { -14, 1.7, 4 },
+				["size"] = { 8, 3.4, 2.2 },
+			},
+			{
+				["pos"] = { 0, 0.15, 0 },
+				["size"] = { 49, 0.3, 21 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["Shop1"] = {
+		["size"] = { 40.6, 43.4, 30.0013 },
+		["center"] = { 0.0, 5.7, -1.0006 },
+		["rigged"] = false,
+		["parts"] = {
+			["Awning"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["AwningStripes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["Door"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["Foundation"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["GiantHubcap"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Ground"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 70, 130, 255 },
+			},
+			["HubcapPost"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["HubcapStar"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["Roofs"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["ShopLamp"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["ShopLamp_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+				["hidden"] = true,
+			},
+			["SignBoard"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["SignLetters"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Upper"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["Windows"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "Door",
+				["pos"] = { 0, 0, -12.5 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "FrontCentre",
+				["pos"] = { 0, 0, -16.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 5.0, 0 },
+				["size"] = { 40, 10, 24 },
+			},
+			{
+				["pos"] = { -2, 14, 2 },
+				["size"] = { 34, 8, 18 },
+			},
+			{
+				["pos"] = { 0, -8, 7.0 },
+				["size"] = { 40, 16, 14.0 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["Shop2"] = {
+		["size"] = { 40.6, 37.4, 30.0013 },
+		["center"] = { 0.0, 2.7, -1.0006 },
+		["rigged"] = false,
+		["parts"] = {
+			["Awning"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["AwningStripes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["Cherries"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["Door"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["Foundation"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["GiantPie"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 212, 172, 112 },
+			},
+			["Ground"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 110, 190 },
+			},
+			["PieCrust"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["Roofs"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["ShopLamp"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["ShopLamp_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+				["hidden"] = true,
+			},
+			["SignBoard"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["SignLetters"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Upper"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["Windows"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "Door",
+				["pos"] = { 0, 0, -12.5 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "FrontCentre",
+				["pos"] = { 0, 0, -16.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 5.0, 0 },
+				["size"] = { 40, 10, 24 },
+			},
+			{
+				["pos"] = { -2, 14, 2 },
+				["size"] = { 34, 8, 18 },
+			},
+			{
+				["pos"] = { 0, -8, 7.0 },
+				["size"] = { 40, 16, 14.0 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["Shop3"] = {
+		["size"] = { 40.6, 40.5, 30.0013 },
+		["center"] = { 0.0, 4.25, -1.0006 },
+		["rigged"] = false,
+		["parts"] = {
+			["Awning"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["AwningStripes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 170, 80, 255 },
+			},
+			["Door"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 170, 80, 255 },
+			},
+			["Foundation"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["GiantPaintCan"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Ground"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 226, 60 },
+			},
+			["PaintDrips"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 226, 60 },
+			},
+			["Roofs"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["ShopLamp"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["ShopLamp_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+				["hidden"] = true,
+			},
+			["SignBoard"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["SignLetters"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Upper"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 170, 80, 255 },
+			},
+			["Windows"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "Door",
+				["pos"] = { 0, 0, -12.5 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "FrontCentre",
+				["pos"] = { 0, 0, -16.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 5.0, 0 },
+				["size"] = { 40, 10, 24 },
+			},
+			{
+				["pos"] = { -2, 14, 2 },
+				["size"] = { 34, 8, 18 },
+			},
+			{
+				["pos"] = { 0, -8, 7.0 },
+				["size"] = { 40, 16, 14.0 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["Shop4"] = {
+		["size"] = { 40.6, 44.8, 30.0013 },
+		["center"] = { 0.0, 6.4, -1.0006 },
+		["rigged"] = false,
+		["parts"] = {
+			["Awning"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["AwningStripes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["BoltHead"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+			},
+			["Door"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Foundation"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["GiantBolt"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Ground"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+			},
+			["Roofs"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["ShopLamp"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["ShopLamp_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+				["hidden"] = true,
+			},
+			["SignBoard"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["SignLetters"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Upper"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Windows"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "Door",
+				["pos"] = { 0, 0, -12.5 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "FrontCentre",
+				["pos"] = { 0, 0, -16.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 5.0, 0 },
+				["size"] = { 40, 10, 24 },
+			},
+			{
+				["pos"] = { -2, 14, 2 },
+				["size"] = { 34, 8, 18 },
+			},
+			{
+				["pos"] = { 0, -8, 7.0 },
+				["size"] = { 40, 16, 14.0 },
+			},
+		},
+		["joints"] = {
+		},
+	},
 	["SpikeStrip"] = {
 		["size"] = { 22.44, 0.43, 2.0 },
 		["center"] = { 0.0, 0.215, -0.0 },
@@ -8768,6 +18789,332 @@ local ASSETS: { [string]: any } = {
 			},
 		},
 		["joints"] = {
+		},
+	},
+	["StairRamp"] = {
+		["size"] = { 33.5, 28.4703, 64.0 },
+		["center"] = { 2.75, 6.2352, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Surface"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 78, 82, 96 },
+			},
+			["Skirt"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["BarrierL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["StripeL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["BarrierR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["StripeR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["Dashes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["Steps"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["HandrailPosts"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Handrail"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "RoadIn",
+				["pos"] = { 0.0, 0.0, 32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "RoadOut",
+				["pos"] = { 0.0, 16.0, -32.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0 },
+			},
+			{
+				["name"] = "Path1",
+				["pos"] = { 0.0, 0.2051, 28.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9948, -0.102, 0.0, 0.102, 0.9948 },
+			},
+			{
+				["name"] = "Path2",
+				["pos"] = { 0.0, 1.8462, 20.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9575, -0.2885, 0.0, 0.2885, 0.9575 },
+			},
+			{
+				["name"] = "Path3",
+				["pos"] = { 0.0, 4.3077, 12.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["name"] = "Path4",
+				["pos"] = { 0.0, 6.7692, 4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["name"] = "Path5",
+				["pos"] = { 0.0, 9.2308, -4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["name"] = "Path6",
+				["pos"] = { 0.0, 11.6923, -12.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["name"] = "Path7",
+				["pos"] = { 0.0, 14.1538, -20.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9575, -0.2885, 0.0, 0.2885, 0.9575 },
+			},
+			{
+				["name"] = "Path8",
+				["pos"] = { 0.0, 15.7949, -28.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9948, -0.102, 0.0, 0.102, 0.9948 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { -13.0, 1.1563, 28.0765 },
+				["size"] = { 2.0, 1.5, 8.242 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9948, -0.102, 0.0, 0.102, 0.9948 },
+			},
+			{
+				["pos"] = { -13.0, 2.6706, 20.2036 },
+				["size"] = { 2.0, 1.5, 8.5121 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9625, -0.2715, 0.0, 0.2715, 0.9625 },
+			},
+			{
+				["pos"] = { -13.0, 5.0245, 12.2206 },
+				["size"] = { 2.0, 1.5, 8.5701 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["pos"] = { -13.0, 7.4861, 4.2206 },
+				["size"] = { 2.0, 1.5, 8.5701 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["pos"] = { -13.0, 9.9476, -3.7794 },
+				["size"] = { 2.0, 1.5, 8.5701 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["pos"] = { -13.0, 12.4091, -11.7794 },
+				["size"] = { 2.0, 1.5, 8.5701 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["pos"] = { -13.0, 14.7731, -19.7964 },
+				["size"] = { 2.0, 1.5, 8.5121 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9625, -0.2715, 0.0, 0.2715, 0.9625 },
+			},
+			{
+				["pos"] = { -13.0, 16.3358, -27.9235 },
+				["size"] = { 2.0, 1.5, 8.242 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9948, -0.102, 0.0, 0.102, 0.9948 },
+			},
+			{
+				["pos"] = { 13.0, 1.1563, 28.0765 },
+				["size"] = { 2.0, 1.5, 8.242 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9948, -0.102, 0.0, 0.102, 0.9948 },
+			},
+			{
+				["pos"] = { 13.0, 2.6706, 20.2036 },
+				["size"] = { 2.0, 1.5, 8.5121 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9625, -0.2715, 0.0, 0.2715, 0.9625 },
+			},
+			{
+				["pos"] = { 13.0, 5.0245, 12.2206 },
+				["size"] = { 2.0, 1.5, 8.5701 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["pos"] = { 13.0, 7.4861, 4.2206 },
+				["size"] = { 2.0, 1.5, 8.5701 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["pos"] = { 13.0, 9.9476, -3.7794 },
+				["size"] = { 2.0, 1.5, 8.5701 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["pos"] = { 13.0, 12.4091, -11.7794 },
+				["size"] = { 2.0, 1.5, 8.5701 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["pos"] = { 13.0, 14.7731, -19.7964 },
+				["size"] = { 2.0, 1.5, 8.5121 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9625, -0.2715, 0.0, 0.2715, 0.9625 },
+			},
+			{
+				["pos"] = { 13.0, 16.3358, -27.9235 },
+				["size"] = { 2.0, 1.5, 8.242 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9948, -0.102, 0.0, 0.102, 0.9948 },
+			},
+			{
+				["pos"] = { 0.0, -0.0871, 27.949 },
+				["size"] = { 28.0, 1.0, 8.342 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9948, -0.102, 0.0, 0.102, 0.9948 },
+			},
+			{
+				["pos"] = { 0.0, 1.4675, 19.8643 },
+				["size"] = { 28.0, 1.0, 8.6121 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9625, -0.2715, 0.0, 0.2715, 0.9625 },
+			},
+			{
+				["pos"] = { 0.0, 3.8298, 11.853 },
+				["size"] = { 28.0, 1.0, 8.6701 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["pos"] = { 0.0, 6.2913, 3.853 },
+				["size"] = { 28.0, 1.0, 8.6701 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["pos"] = { 0.0, 8.7529, -4.147 },
+				["size"] = { 28.0, 1.0, 8.6701 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["pos"] = { 0.0, 11.2144, -12.147 },
+				["size"] = { 28.0, 1.0, 8.6701 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9558, -0.2941, 0.0, 0.2941, 0.9558 },
+			},
+			{
+				["pos"] = { 0.0, 13.5701, -20.1357 },
+				["size"] = { 28.0, 1.0, 8.6121 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9625, -0.2715, 0.0, 0.2715, 0.9625 },
+			},
+			{
+				["pos"] = { 0.0, 15.0924, -28.051 },
+				["size"] = { 28.0, 1.0, 8.342 },
+				["rot"] = { 1.0, 0.0, 0.0, 0.0, 0.9948, -0.102, 0.0, 0.102, 0.9948 },
+			},
+			{
+				["pos"] = { 17, -0.0869, 26.25 },
+				["size"] = { 5, 1.0263, 3.5 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { 17, 0.2497, 22.75 },
+				["size"] = { 5, 1.6994, 3.5 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { 17, 0.7385, 19.25 },
+				["size"] = { 5, 2.6769, 3.5 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { 17, 1.2769, 15.75 },
+				["size"] = { 5, 3.7538, 3.5 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { 17, 1.8154, 12.25 },
+				["size"] = { 5, 4.8308, 3.5 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { 17, 2.3538, 8.75 },
+				["size"] = { 5, 5.9077, 3.5 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { 17, 2.8923, 5.25 },
+				["size"] = { 5, 6.9846, 3.5 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { 17, 3.4308, 1.75 },
+				["size"] = { 5, 8.0615, 3.5 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { 17, 3.9692, -1.75 },
+				["size"] = { 5, 9.1385, 3.5 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { 17, 4.5077, -5.25 },
+				["size"] = { 5, 10.2154, 3.5 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { 17, 5.0462, -8.75 },
+				["size"] = { 5, 11.2923, 3.5 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { 17, 5.5846, -12.25 },
+				["size"] = { 5, 12.3692, 3.5 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { 17, 6.1231, -15.75 },
+				["size"] = { 5, 13.4462, 3.5 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { 17, 6.6615, -19.25 },
+				["size"] = { 5, 14.5231, 3.5 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { 17, 7.1503, -22.75 },
+				["size"] = { 5, 15.5006, 3.5 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+			{
+				["pos"] = { 17, 7.4869, -26.25 },
+				["size"] = { 5, 16.1737, 3.5 },
+				["rot"] = { 1, 0, 0, 0, 1, 0, 0, 0, 1 },
+			},
+		},
+		["joints"] = {
+		},
+		["attrs"] = {
+			["Rise"] = 16,
 		},
 	},
 	["Stalker"] = {
@@ -8797,6 +19144,585 @@ local ASSETS: { [string]: any } = {
 			{
 				["pos"] = { 0, 4.0, 0 },
 				["size"] = { 3.4, 8.0, 1.5 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["StationBench"] = {
+		["size"] = { 9.3, 7.0, 10.975 },
+		["center"] = { -1.75, 3.5, -8.8875 },
+		["rigged"] = false,
+		["parts"] = {
+			["BenchTop"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["FaceShield"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 40, 165, 150 },
+			},
+			["Frame"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["GasBottle"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["Glow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 150, 40 },
+			},
+			["Glow_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+				["hidden"] = true,
+			},
+			["Hose"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Jaw"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["ShieldPost"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Torch"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Vice"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Visor"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "Bench",
+				["pos"] = { -2, 3.4, -5 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { -2, 1.7, -5 },
+				["size"] = { 6.4, 3.4, 3.2 },
+			},
+			{
+				["pos"] = { 2.2, 1.7, -5 },
+				["size"] = { 1.4, 3.4, 1.4 },
+			},
+		},
+		["joints"] = {
+			["Jaw"] = {
+				["kind"] = "slide",
+				["pivot"] = { -5.6, 3.85, -5.9 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 1.5 },
+				["secs"] = 0.6,
+				["ease"] = "InOut",
+				["motion"] = "toggle",
+			},
+		},
+	},
+	["StationLift"] = {
+		["size"] = { 11.8, 9.015, 13.4 },
+		["center"] = { 15.0, 4.9075, -18.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["ArmFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["ArmFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["ArmRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["ArmRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["Glow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 168, 30 },
+			},
+			["Glow_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+				["hidden"] = true,
+			},
+			["Platform"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["PlatformCollider"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 1.0,
+				["color"] = { 150, 156, 168 },
+				["follows"] = "Platform",
+				["attrs"] = {
+					["Collides"] = true,
+				},
+			},
+			["PostCaps"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["PostStripesBlack"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["PostStripesYellow"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "CarPad",
+				["pos"] = { 15, 0.4, -18 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "LiftTop",
+				["pos"] = { 15, 0.75, -18 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 10.2, 4.4, -18 },
+				["size"] = { 1.2, 8, 1.2 },
+			},
+			{
+				["pos"] = { 19.8, 4.4, -18 },
+				["size"] = { 1.2, 8, 1.2 },
+			},
+		},
+		["joints"] = {
+			["Platform"] = {
+				["kind"] = "slide",
+				["pivot"] = { 15, 0.58, -18 },
+				["axis"] = { 0.0, 1.0, -0.0 },
+				["travel"] = { 0, 5 },
+				["secs"] = 2.5,
+				["ease"] = "InOut",
+				["motion"] = "toggle",
+			},
+			["ArmFL"] = {
+				["kind"] = "slide",
+				["pivot"] = { 10.8, 1.05, -18.6 },
+				["axis"] = { 0.0, 1.0, -0.0 },
+				["travel"] = { 0, 5 },
+				["secs"] = 2.5,
+				["ease"] = "InOut",
+				["motion"] = "toggle",
+				["second"] = {
+					["Swing"] = {
+						["kind"] = "hinge",
+						["pivot"] = { 10.8, 1.05, -18.6 },
+						["axis"] = { 0.0, -1.0, -0.0 },
+						["travel"] = { 0, 60 },
+						["secs"] = 0.8,
+						["ease"] = "Out",
+						["motion"] = "toggle",
+					},
+				},
+			},
+			["ArmFR"] = {
+				["kind"] = "slide",
+				["pivot"] = { 19.2, 1.05, -18.6 },
+				["axis"] = { 0.0, 1.0, -0.0 },
+				["travel"] = { 0, 5 },
+				["secs"] = 2.5,
+				["ease"] = "InOut",
+				["motion"] = "toggle",
+				["second"] = {
+					["Swing"] = {
+						["kind"] = "hinge",
+						["pivot"] = { 19.2, 1.05, -18.6 },
+						["axis"] = { 0.0, 1.0, -0.0 },
+						["travel"] = { 0, 60 },
+						["secs"] = 0.8,
+						["ease"] = "Out",
+						["motion"] = "toggle",
+					},
+				},
+			},
+			["ArmRL"] = {
+				["kind"] = "slide",
+				["pivot"] = { 10.8, 1.05, -17.4 },
+				["axis"] = { 0.0, 1.0, -0.0 },
+				["travel"] = { 0, 5 },
+				["secs"] = 2.5,
+				["ease"] = "InOut",
+				["motion"] = "toggle",
+				["second"] = {
+					["Swing"] = {
+						["kind"] = "hinge",
+						["pivot"] = { 10.8, 1.05, -17.4 },
+						["axis"] = { 0.0, 1.0, -0.0 },
+						["travel"] = { 0, 60 },
+						["secs"] = 0.8,
+						["ease"] = "Out",
+						["motion"] = "toggle",
+					},
+				},
+			},
+			["ArmRR"] = {
+				["kind"] = "slide",
+				["pivot"] = { 19.2, 1.05, -17.4 },
+				["axis"] = { 0.0, 1.0, -0.0 },
+				["travel"] = { 0, 5 },
+				["secs"] = 2.5,
+				["ease"] = "InOut",
+				["motion"] = "toggle",
+				["second"] = {
+					["Swing"] = {
+						["kind"] = "hinge",
+						["pivot"] = { 19.2, 1.05, -17.4 },
+						["axis"] = { 0.0, -1.0, -0.0 },
+						["travel"] = { 0, 60 },
+						["secs"] = 0.8,
+						["ease"] = "Out",
+						["motion"] = "toggle",
+					},
+				},
+			},
+		},
+	},
+	["StationPit"] = {
+		["size"] = { 10.8, 1.145, 8.2 },
+		["center"] = { -16.8, 0.9725, -24.3 },
+		["rigged"] = false,
+		["parts"] = {
+			["Glow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 246, 232, 200 },
+			},
+			["Glow_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+				["hidden"] = true,
+			},
+			["GrateA"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["GrateB"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["GrateC"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["PitFloor"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["PitRim"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["Stands"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "PitSpot1",
+				["pos"] = { -20.5, 1.55, -27.5 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "PitSpot2",
+				["pos"] = { -18, 1.55, -27.5 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "PitSpot3",
+				["pos"] = { -15.5, 1.55, -27.5 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "PitSpot4",
+				["pos"] = { -13, 1.55, -27.5 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "PitSpot5",
+				["pos"] = { -19.25, 1.55, -24.8 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "PitSpot6",
+				["pos"] = { -16.75, 1.55, -24.8 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "PitSpot7",
+				["pos"] = { -14.25, 1.55, -24.8 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { -16.8, 0.85, -21.8 },
+				["size"] = { 10.8, 0.9, 3.2 },
+			},
+		},
+		["joints"] = {
+			["GrateA"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -20.0667, 1.25, -22.9 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 80 },
+				["secs"] = 0.7,
+				["ease"] = "Out",
+				["motion"] = "toggle",
+			},
+			["GrateB"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -16.8, 1.25, -22.9 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 80 },
+				["secs"] = 0.7,
+				["ease"] = "Out",
+				["motion"] = "toggle",
+			},
+			["GrateC"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -13.5333, 1.25, -22.9 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 80 },
+				["secs"] = 0.7,
+				["ease"] = "Out",
+				["motion"] = "toggle",
+			},
+		},
+	},
+	["StationScrapChute"] = {
+		["size"] = { 7.45, 6.025, 5.4596 },
+		["center"] = { -3.075, 3.0125, -19.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["CashMark"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 80, 200, 90 },
+			},
+			["Flap"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Glow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 246, 232, 200 },
+			},
+			["Glow_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 150, 226, 60 },
+				["hidden"] = true,
+			},
+			["Hopper"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 40, 165, 150 },
+			},
+			["Meter"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Needle"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["Stand"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "DropIn",
+				["pos"] = { -4, 5.9, -19 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "SellSpot",
+				["pos"] = { -4, 0.4, -24.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { -4, 3, -19 },
+				["size"] = { 5.6, 6, 5.6 },
+			},
+			{
+				["pos"] = { -0.6, 2.9, -19.6 },
+				["size"] = { 2.5, 5.8, 0.6 },
+			},
+		},
+		["joints"] = {
+			["Flap"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -4, 5.95, -21.5 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 70 },
+				["secs"] = 0.5,
+				["ease"] = "Out",
+				["motion"] = "once",
+			},
+			["Needle"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -0.6, 4.6, -19.92 },
+				["axis"] = { 0.0, 0.0, 1.0 },
+				["travel"] = { 0, 270 },
+				["secs"] = 1.0,
+				["ease"] = "Out",
+				["motion"] = "once",
+			},
+		},
+	},
+	["StationShelf"] = {
+		["size"] = { 14.3, 7.6731, 2.65 },
+		["center"] = { -15.5, 4.2365, -4.925 },
+		["rigged"] = false,
+		["parts"] = {
+			["Boards"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+			},
+			["Brackets"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+			},
+			["Glow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 246, 232, 200 },
+			},
+			["Glow_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+				["hidden"] = true,
+			},
+			["Pegboard"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 212, 172, 112 },
+			},
+			["ToolOutlines"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Uprights"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "Shelf1",
+				["pos"] = { -20, 2.85, -4.6 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Shelf2",
+				["pos"] = { -17, 2.85, -4.6 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Shelf3",
+				["pos"] = { -14, 2.85, -4.6 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Shelf4",
+				["pos"] = { -11, 2.85, -4.6 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Shelf5",
+				["pos"] = { -20, 5.15, -4.6 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Shelf6",
+				["pos"] = { -17, 5.15, -4.6 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Shelf7",
+				["pos"] = { -14, 5.15, -4.6 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Shelf8",
+				["pos"] = { -11, 5.15, -4.6 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { -15.5, 4.1, -4.4 },
+				["size"] = { 14, 7.4, 2.0 },
 			},
 		},
 		["joints"] = {
@@ -9792,6 +20718,1356 @@ local ASSETS: { [string]: any } = {
 		["joints"] = {
 		},
 	},
+	["TagPlaque"] = {
+		["size"] = { 3.2, 1.4, 0.31 },
+		["center"] = { 0.0, 0.7, 0.03 },
+		["rigged"] = false,
+		["parts"] = {
+			["Inset"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["Plaque"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+			},
+			["Screws"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["TextArea"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+			},
+		},
+		["markers"] = {  },
+		["colliders"] = {
+			{
+				["pos"] = { 0, 0.7, 0 },
+				["size"] = { 3.2, 1.4, 0.25 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["TagSticker"] = {
+		["size"] = { 3.1, 2.075, 0.055 },
+		["center"] = { 0.0, 1.0375, 0.0125 },
+		["rigged"] = false,
+		["parts"] = {
+			["Backing"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["Bands"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["PeeledCorner"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["TextArea"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+		},
+		["markers"] = {  },
+		["colliders"] = {
+			{
+				["pos"] = { 0, 1.0, 0 },
+				["size"] = { 3.0, 2.0, 0.05 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["TagSwing"] = {
+		["size"] = { 2.0, 3.85, 0.1 },
+		["center"] = { 0.0, 1.925, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Eyelet"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+			},
+			["String"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["Tag"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["TextArea"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "TiePoint",
+				["pos"] = { 0, 3.8, 0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 1.4, 0 },
+				["size"] = { 2.0, 2.8, 0.1 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["Tank"] = {
+		["size"] = { 7.45, 8.075, 14.61 },
+		["center"] = { 0.0, 4.0375, -0.105 },
+		["rigged"] = false,
+		["parts"] = {
+			["ArmourPlates"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["BayFloor"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["Body"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["BrakeLightL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 232, 40, 44 },
+			},
+			["BrakeLightL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+				["hidden"] = true,
+			},
+			["BrakeLightR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 232, 40, 44 },
+			},
+			["BrakeLightR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+				["hidden"] = true,
+			},
+			["Bumpers"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Dash"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["DoorFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["DoorFLTrim"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "DoorFL",
+			},
+			["DoorFLWindow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+				["follows"] = "DoorFL",
+			},
+			["DoorFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["DoorFRTrim"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "DoorFR",
+			},
+			["DoorFRWindow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+				["follows"] = "DoorFR",
+			},
+			["FuelNeedle"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+			},
+			["Gauges"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["Grille"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["HeadlightL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["HeadlightL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["HeadlightR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["HeadlightR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["Hood"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["HoodStripes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+				["follows"] = "Hood",
+			},
+			["HubFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "WheelFL",
+			},
+			["HubFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "WheelFR",
+			},
+			["HubRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "WheelRL",
+			},
+			["HubRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "WheelRR",
+			},
+			["IndicatorFL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 168, 30 },
+			},
+			["IndicatorFL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+				["hidden"] = true,
+			},
+			["IndicatorFR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 168, 30 },
+			},
+			["IndicatorFR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+				["hidden"] = true,
+			},
+			["IndicatorRL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 168, 30 },
+			},
+			["IndicatorRL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+				["hidden"] = true,
+			},
+			["IndicatorRR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 168, 30 },
+			},
+			["IndicatorRR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+				["hidden"] = true,
+			},
+			["LampBezels"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Periscope"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["PipeGuard"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Rivets"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Roof"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["SeatDriver"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["SeatPassenger1"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["SeatPassenger2"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["SeatPassenger3"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["SpeedoNeedle"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+			},
+			["SteeringWheel"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["Trunk"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["TrunkHandle"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "Trunk",
+			},
+			["WheelFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Windows"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "Engine",
+				["pos"] = { 0, 1.82, -4.6 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Turbo",
+				["pos"] = { 1.15, 1.66, 6.75 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "FuelTank",
+				["pos"] = { -1.15, 1.66, 6.75 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "TyresFL",
+				["pos"] = { -2.95, 1.35, -4.35 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "TyresFR",
+				["pos"] = { 2.95, 1.35, -4.35 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "TyresRL",
+				["pos"] = { -2.95, 1.35, 4.35 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "TyresRR",
+				["pos"] = { 2.95, 1.35, 4.35 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Suspension",
+				["pos"] = { 0, 0.1, 0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Armour",
+				["pos"] = { 0, 0.5, -7.05 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Headlights",
+				["pos"] = { 0, 3.2, -6.95 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "BodyKit",
+				["pos"] = { 0, 3.2, 5.9 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "RackMount",
+				["pos"] = { 0, 6.4, 1.95 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "TowHitch",
+				["pos"] = { 0, 1.2, 7.15 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "EngineSmoke",
+				["pos"] = { 0, 3.6, -4.6 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Exhaust",
+				["pos"] = { 2.35, 1.05, 7.2 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 2.05, 0 },
+				["size"] = { 6.4, 2.3, 13.4 },
+			},
+			{
+				["pos"] = { 0, 4.7, 1.95 },
+				["size"] = { 5.5, 3.4, 9.3 },
+			},
+		},
+		["joints"] = {
+			["Hood"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 0, 3.32, -2.62 },
+				["axis"] = { 1.0, 0.0, -0.0 },
+				["travel"] = { 0, 65 },
+				["secs"] = 0.3,
+				["ease"] = "InOut",
+				["motion"] = "steer",
+			},
+			["Trunk"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -2.3, 4.4, 6.62 },
+				["axis"] = { 0.0, -1.0, -0.0 },
+				["travel"] = { 0, 100 },
+				["secs"] = 0.8,
+				["ease"] = "InOut",
+				["motion"] = "toggle",
+			},
+			["DoorFL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -3.18, 2.36, -2.45 },
+				["axis"] = { 0.0, -1.0, -0.0 },
+				["travel"] = { 0, 70 },
+				["secs"] = 0.3,
+				["ease"] = "InOut",
+				["motion"] = "steer",
+			},
+			["DoorFR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 3.18, 2.36, -2.45 },
+				["axis"] = { 0.0, 1.0, -0.0 },
+				["travel"] = { 0, 70 },
+				["secs"] = 0.3,
+				["ease"] = "InOut",
+				["motion"] = "steer",
+			},
+			["WheelFL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -2.95, 1.35, -4.35 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["second"] = {
+					["Steer"] = {
+						["kind"] = "hinge",
+						["pivot"] = { -2.95, 1.35, -4.35 },
+						["axis"] = { 0.0, 1.0, -0.0 },
+						["travel"] = { -30, 30 },
+						["secs"] = 0.3,
+						["ease"] = "InOut",
+						["motion"] = "steer",
+					},
+				},
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelFR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 2.95, 1.35, -4.35 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["second"] = {
+					["Steer"] = {
+						["kind"] = "hinge",
+						["pivot"] = { 2.95, 1.35, -4.35 },
+						["axis"] = { 0.0, 1.0, -0.0 },
+						["travel"] = { -30, 30 },
+						["secs"] = 0.3,
+						["ease"] = "InOut",
+						["motion"] = "steer",
+					},
+				},
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -2.95, 1.35, 4.35 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 2.95, 1.35, 4.35 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["SpeedoNeedle"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -1.3, 3.62, -1.6 },
+				["axis"] = { 0.0, 0.0, -1.0 },
+				["travel"] = { -120, 120 },
+				["secs"] = 0.3,
+				["ease"] = "InOut",
+				["motion"] = "steer",
+			},
+			["FuelNeedle"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -0.55, 3.62, -1.6 },
+				["axis"] = { 0.0, 0.0, -1.0 },
+				["travel"] = { -60, 60 },
+				["secs"] = 0.3,
+				["ease"] = "InOut",
+				["motion"] = "steer",
+			},
+			["SteeringWheel"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -1.3, 3.72, -1.08 },
+				["axis"] = { 0.0, 0.0, -1.0 },
+				["travel"] = { -120, 120 },
+				["secs"] = 0.3,
+				["ease"] = "InOut",
+				["motion"] = "steer",
+			},
+		},
+	},
+	["Tank_LOD"] = {
+		["size"] = { 7.4939, 8.0143, 14.6009 },
+		["center"] = { 0.0102, 4.0345, -0.1088 },
+		["rigged"] = false,
+		["parts"] = {
+			["ArmourPlates"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["BayFloor"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["Body"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["BrakeLightL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 232, 40, 44 },
+			},
+			["BrakeLightL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+				["hidden"] = true,
+			},
+			["BrakeLightR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 232, 40, 44 },
+			},
+			["BrakeLightR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+				["hidden"] = true,
+			},
+			["Bumpers"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Dash"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["DoorFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["DoorFLTrim"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "DoorFL",
+			},
+			["DoorFLWindow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+				["follows"] = "DoorFL",
+			},
+			["DoorFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["DoorFRTrim"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "DoorFR",
+			},
+			["DoorFRWindow"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+				["follows"] = "DoorFR",
+			},
+			["FuelNeedle"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+			},
+			["Gauges"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["Grille"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["HeadlightL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["HeadlightL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["HeadlightR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["HeadlightR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["Hood"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["HoodStripes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+				["follows"] = "Hood",
+			},
+			["HubFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "WheelFL",
+			},
+			["HubFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "WheelFR",
+			},
+			["HubRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "WheelRL",
+			},
+			["HubRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "WheelRR",
+			},
+			["IndicatorFL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 168, 30 },
+			},
+			["IndicatorFL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+				["hidden"] = true,
+			},
+			["IndicatorFR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 168, 30 },
+			},
+			["IndicatorFR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+				["hidden"] = true,
+			},
+			["IndicatorRL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 168, 30 },
+			},
+			["IndicatorRL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+				["hidden"] = true,
+			},
+			["IndicatorRR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 168, 30 },
+			},
+			["IndicatorRR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 168, 30 },
+				["hidden"] = true,
+			},
+			["LampBezels"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Periscope"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["PipeGuard"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Rivets"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Roof"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["SeatDriver"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["SeatPassenger1"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["SeatPassenger2"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["SeatPassenger3"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["SpeedoNeedle"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+			},
+			["SteeringWheel"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["Trunk"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["TrunkHandle"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "Trunk",
+			},
+			["WheelFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Windows"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "Engine",
+				["pos"] = { 0, 1.82, -4.6 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Turbo",
+				["pos"] = { 1.15, 1.66, 6.75 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "FuelTank",
+				["pos"] = { -1.15, 1.66, 6.75 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "TyresFL",
+				["pos"] = { -2.95, 1.35, -4.35 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "TyresFR",
+				["pos"] = { 2.95, 1.35, -4.35 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "TyresRL",
+				["pos"] = { -2.95, 1.35, 4.35 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "TyresRR",
+				["pos"] = { 2.95, 1.35, 4.35 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Suspension",
+				["pos"] = { 0, 0.1, 0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Armour",
+				["pos"] = { 0, 0.5, -7.05 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Headlights",
+				["pos"] = { 0, 3.2, -6.95 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "BodyKit",
+				["pos"] = { 0, 3.2, 5.9 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "RackMount",
+				["pos"] = { 0, 6.4, 1.95 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "TowHitch",
+				["pos"] = { 0, 1.2, 7.15 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "EngineSmoke",
+				["pos"] = { 0, 3.6, -4.6 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "Exhaust",
+				["pos"] = { 2.35, 1.05, 7.2 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 2.05, 0 },
+				["size"] = { 6.4, 2.3, 13.4 },
+			},
+			{
+				["pos"] = { 0, 4.7, 1.95 },
+				["size"] = { 5.5, 3.4, 9.3 },
+			},
+		},
+		["joints"] = {
+			["Hood"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 0, 3.32, -2.62 },
+				["axis"] = { 1.0, 0.0, -0.0 },
+				["travel"] = { 0, 65 },
+				["secs"] = 0.3,
+				["ease"] = "InOut",
+				["motion"] = "steer",
+			},
+			["Trunk"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -2.3, 4.4, 6.62 },
+				["axis"] = { 0.0, -1.0, -0.0 },
+				["travel"] = { 0, 100 },
+				["secs"] = 0.8,
+				["ease"] = "InOut",
+				["motion"] = "toggle",
+			},
+			["DoorFL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -3.18, 2.36, -2.45 },
+				["axis"] = { 0.0, -1.0, -0.0 },
+				["travel"] = { 0, 70 },
+				["secs"] = 0.3,
+				["ease"] = "InOut",
+				["motion"] = "steer",
+			},
+			["DoorFR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 3.18, 2.36, -2.45 },
+				["axis"] = { 0.0, 1.0, -0.0 },
+				["travel"] = { 0, 70 },
+				["secs"] = 0.3,
+				["ease"] = "InOut",
+				["motion"] = "steer",
+			},
+			["WheelFL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -2.95, 1.35, -4.35 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["second"] = {
+					["Steer"] = {
+						["kind"] = "hinge",
+						["pivot"] = { -2.95, 1.35, -4.35 },
+						["axis"] = { 0.0, 1.0, -0.0 },
+						["travel"] = { -30, 30 },
+						["secs"] = 0.3,
+						["ease"] = "InOut",
+						["motion"] = "steer",
+					},
+				},
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelFR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 2.95, 1.35, -4.35 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["second"] = {
+					["Steer"] = {
+						["kind"] = "hinge",
+						["pivot"] = { 2.95, 1.35, -4.35 },
+						["axis"] = { 0.0, 1.0, -0.0 },
+						["travel"] = { -30, 30 },
+						["secs"] = 0.3,
+						["ease"] = "InOut",
+						["motion"] = "steer",
+					},
+				},
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -2.95, 1.35, 4.35 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 2.95, 1.35, 4.35 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["SpeedoNeedle"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -1.3, 3.62, -1.6 },
+				["axis"] = { 0.0, 0.0, -1.0 },
+				["travel"] = { -120, 120 },
+				["secs"] = 0.3,
+				["ease"] = "InOut",
+				["motion"] = "steer",
+			},
+			["FuelNeedle"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -0.55, 3.62, -1.6 },
+				["axis"] = { 0.0, 0.0, -1.0 },
+				["travel"] = { -60, 60 },
+				["secs"] = 0.3,
+				["ease"] = "InOut",
+				["motion"] = "steer",
+			},
+			["SteeringWheel"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -1.3, 3.72, -1.08 },
+				["axis"] = { 0.0, 0.0, -1.0 },
+				["travel"] = { -120, 120 },
+				["secs"] = 0.3,
+				["ease"] = "InOut",
+				["motion"] = "steer",
+			},
+		},
+	},
+	["TerraceBarrier"] = {
+		["size"] = { 63.8, 3.2, 3.23 },
+		["center"] = { 0.0, 1.6, 0.335 },
+		["rigged"] = false,
+		["parts"] = {
+			["Barrier"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["ChevronsYellow"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["ChevronsBlack"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["Tyres"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+		},
+		["markers"] = {  },
+		["colliders"] = {
+			{
+				["pos"] = { 0, 2.5, 0 },
+				["size"] = { 64, 5, 2.6 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["TerraceCorner"] = {
+		["size"] = { 8.6, 32.0, 8.6 },
+		["center"] = { 0.0, 16.0, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Wall"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["Quoins"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["Cap"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["DateStone"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 212, 172, 112 },
+			},
+		},
+		["markers"] = {  },
+		["colliders"] = {
+			{
+				["pos"] = { 0, 16, 0 },
+				["size"] = { 8, 32, 8 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["TerraceWall16"] = {
+		["size"] = { 64.0, 16.0, 5.2495 },
+		["center"] = { 0.0, 8.0, 0.3248 },
+		["rigged"] = false,
+		["parts"] = {
+			["Wall"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["Cap"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["Ruler"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["RulerMarks"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["Moss"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 96, 140, 70 },
+			},
+		},
+		["markers"] = {  },
+		["colliders"] = {
+			{
+				["pos"] = { 0, 8.0, 0 },
+				["size"] = { 64, 16, 4.6 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["TerraceWall32"] = {
+		["size"] = { 64.0, 32.5187, 8.357 },
+		["center"] = { 0.0, 16.2594, 1.8785 },
+		["rigged"] = false,
+		["parts"] = {
+			["Wall"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["Cap"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["Buttresses"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["Ladder"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+			},
+			["Moss"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 96, 140, 70 },
+			},
+		},
+		["markers"] = {  },
+		["colliders"] = {
+			{
+				["pos"] = { 0, 16.0, 0 },
+				["size"] = { 64, 32, 4.6 },
+			},
+		},
+		["joints"] = {
+		},
+	},
+	["TerraceWall8"] = {
+		["size"] = { 64.0, 8.0, 5.7 },
+		["center"] = { 0.0, 4.0, 0.55 },
+		["rigged"] = false,
+		["parts"] = {
+			["Wall"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 128, 122, 116 },
+			},
+			["Cap"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["Spouts"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["Moss"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 96, 140, 70 },
+			},
+		},
+		["markers"] = {  },
+		["colliders"] = {
+			{
+				["pos"] = { 0, 4.0, 0 },
+				["size"] = { 64, 8, 4.6 },
+			},
+		},
+		["joints"] = {
+		},
+	},
 	["TowHook"] = {
 		["size"] = { 1.3351, 2.08, 0.4 },
 		["center"] = { 0.0, 1.05, -0.0 },
@@ -10272,6 +22548,911 @@ local ASSETS: { [string]: any } = {
 			},
 		},
 	},
+	["TowWreckTiered1"] = {
+		["size"] = { 7.38, 5.625, 13.95 },
+		["center"] = { 0.0, 2.8125, 0.025 },
+		["rigged"] = false,
+		["parts"] = {
+			["Bumpers"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["EngineBay"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+				["attrs"] = {
+					["Strip"] = 3,
+				},
+			},
+			["Hood"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 230, 200 },
+				["attrs"] = {
+					["Strip"] = 2,
+				},
+			},
+			["Lamps"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["Mattress"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["MattressStripes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 70, 130, 255 },
+			},
+			["Ropes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["Rust"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 186, 98, 52 },
+			},
+			["SeatBack"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+				["attrs"] = {
+					["Strip"] = 5,
+				},
+			},
+			["SeatFront"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+				["attrs"] = {
+					["Strip"] = 4,
+				},
+			},
+			["Shell"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 230, 200 },
+			},
+			["WheelFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+				["attrs"] = {
+					["Strip"] = 1,
+				},
+			},
+			["WheelFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+				["attrs"] = {
+					["Strip"] = 1,
+				},
+			},
+			["WheelRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+				["attrs"] = {
+					["Flat"] = true,
+					["Strip"] = 1,
+				},
+			},
+			["WheelRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+				["attrs"] = {
+					["Strip"] = 1,
+				},
+			},
+			["WRECK_1_Rust"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 186, 98, 52 },
+				["attrs"] = {
+					["Rarity"] = "Common",
+				},
+			},
+			["WRECK_2_Patches"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 226, 60 },
+				["hidden"] = true,
+				["attrs"] = {
+					["Rarity"] = "Uncommon",
+				},
+			},
+			["WRECK_3_HubFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["hidden"] = true,
+				["follows"] = "WheelFL",
+				["attrs"] = {
+					["Rarity"] = "Rare",
+				},
+			},
+			["WRECK_3_HubFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["hidden"] = true,
+				["follows"] = "WheelFR",
+				["attrs"] = {
+					["Rarity"] = "Rare",
+				},
+			},
+			["WRECK_3_HubRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["hidden"] = true,
+				["follows"] = "WheelRL",
+				["attrs"] = {
+					["Rarity"] = "Rare",
+				},
+			},
+			["WRECK_3_HubRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["hidden"] = true,
+				["follows"] = "WheelRR",
+				["attrs"] = {
+					["Rarity"] = "Rare",
+				},
+			},
+			["WRECK_3_Stripes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 70, 130, 255 },
+				["hidden"] = true,
+				["attrs"] = {
+					["Rarity"] = "Rare",
+				},
+			},
+			["WRECK_4_Pinstripe"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 170, 80, 255 },
+				["hidden"] = true,
+				["attrs"] = {
+					["Rarity"] = "Epic",
+				},
+			},
+			["WRECK_4_Spoiler"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 170, 80, 255 },
+				["hidden"] = true,
+				["attrs"] = {
+					["Rarity"] = "Epic",
+				},
+			},
+			["WRECK_5_GoldTrim"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["hidden"] = true,
+				["attrs"] = {
+					["Rarity"] = "Legendary",
+				},
+			},
+			["WRECK_5_HubFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["hidden"] = true,
+				["follows"] = "WheelFL",
+				["attrs"] = {
+					["Rarity"] = "Legendary",
+				},
+			},
+			["WRECK_5_HubFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["hidden"] = true,
+				["follows"] = "WheelFR",
+				["attrs"] = {
+					["Rarity"] = "Legendary",
+				},
+			},
+			["WRECK_5_HubRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["hidden"] = true,
+				["follows"] = "WheelRL",
+				["attrs"] = {
+					["Rarity"] = "Legendary",
+				},
+			},
+			["WRECK_5_HubRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["hidden"] = true,
+				["follows"] = "WheelRR",
+				["attrs"] = {
+					["Rarity"] = "Legendary",
+				},
+			},
+			["WRECK_5_Star"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["hidden"] = true,
+				["attrs"] = {
+					["Rarity"] = "Legendary",
+				},
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "TowPoint",
+				["pos"] = { 0, 1.2, -7.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0.0, 2.8125, -0.0 },
+				["size"] = { 6.98, 5.625, 13.9 },
+			},
+		},
+		["joints"] = {
+			["WheelFL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -2.97, 1.25, -4.3 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelFR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 2.97, 1.25, -4.3 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -2.97, 0.975, 4.3 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 2.97, 1.25, 4.3 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+		},
+	},
+	["TowWreckTiered2"] = {
+		["size"] = { 7.38, 5.125, 13.95 },
+		["center"] = { 0.0, 2.5625, 0.025 },
+		["rigged"] = false,
+		["parts"] = {
+			["Bathtub"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["Bumpers"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["EngineBay"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+				["attrs"] = {
+					["Strip"] = 3,
+				},
+			},
+			["Hood"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 212, 172, 112 },
+				["attrs"] = {
+					["Strip"] = 2,
+				},
+			},
+			["Lamps"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["Rust"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 186, 98, 52 },
+			},
+			["SeatBack"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+				["attrs"] = {
+					["Strip"] = 5,
+				},
+			},
+			["SeatFront"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+				["attrs"] = {
+					["Strip"] = 4,
+				},
+			},
+			["Shell"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 212, 172, 112 },
+			},
+			["TubFeet"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+			},
+			["WheelFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+				["attrs"] = {
+					["Strip"] = 1,
+				},
+			},
+			["WheelFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+				["attrs"] = {
+					["Flat"] = true,
+					["Strip"] = 1,
+				},
+			},
+			["WheelRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+				["attrs"] = {
+					["Strip"] = 1,
+				},
+			},
+			["WheelRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+				["attrs"] = {
+					["Strip"] = 1,
+				},
+			},
+			["WRECK_1_Rust"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 186, 98, 52 },
+				["attrs"] = {
+					["Rarity"] = "Common",
+				},
+			},
+			["WRECK_2_Patches"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 226, 60 },
+				["hidden"] = true,
+				["attrs"] = {
+					["Rarity"] = "Uncommon",
+				},
+			},
+			["WRECK_3_HubFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["hidden"] = true,
+				["follows"] = "WheelFL",
+				["attrs"] = {
+					["Rarity"] = "Rare",
+				},
+			},
+			["WRECK_3_HubFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["hidden"] = true,
+				["follows"] = "WheelFR",
+				["attrs"] = {
+					["Rarity"] = "Rare",
+				},
+			},
+			["WRECK_3_HubRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["hidden"] = true,
+				["follows"] = "WheelRL",
+				["attrs"] = {
+					["Rarity"] = "Rare",
+				},
+			},
+			["WRECK_3_HubRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["hidden"] = true,
+				["follows"] = "WheelRR",
+				["attrs"] = {
+					["Rarity"] = "Rare",
+				},
+			},
+			["WRECK_3_Stripes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 70, 130, 255 },
+				["hidden"] = true,
+				["attrs"] = {
+					["Rarity"] = "Rare",
+				},
+			},
+			["WRECK_4_Pinstripe"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 170, 80, 255 },
+				["hidden"] = true,
+				["attrs"] = {
+					["Rarity"] = "Epic",
+				},
+			},
+			["WRECK_4_Spoiler"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 170, 80, 255 },
+				["hidden"] = true,
+				["attrs"] = {
+					["Rarity"] = "Epic",
+				},
+			},
+			["WRECK_5_GoldTrim"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["hidden"] = true,
+				["attrs"] = {
+					["Rarity"] = "Legendary",
+				},
+			},
+			["WRECK_5_HubFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["hidden"] = true,
+				["follows"] = "WheelFL",
+				["attrs"] = {
+					["Rarity"] = "Legendary",
+				},
+			},
+			["WRECK_5_HubFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["hidden"] = true,
+				["follows"] = "WheelFR",
+				["attrs"] = {
+					["Rarity"] = "Legendary",
+				},
+			},
+			["WRECK_5_HubRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["hidden"] = true,
+				["follows"] = "WheelRL",
+				["attrs"] = {
+					["Rarity"] = "Legendary",
+				},
+			},
+			["WRECK_5_HubRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["hidden"] = true,
+				["follows"] = "WheelRR",
+				["attrs"] = {
+					["Rarity"] = "Legendary",
+				},
+			},
+			["WRECK_5_Star"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["hidden"] = true,
+				["attrs"] = {
+					["Rarity"] = "Legendary",
+				},
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "TowPoint",
+				["pos"] = { 0, 1.2, -7.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0.0, 2.5187, -0.0 },
+				["size"] = { 6.98, 5.0375, 13.9 },
+			},
+		},
+		["joints"] = {
+			["WheelFL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -2.97, 1.25, -4.3 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelFR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 2.97, 0.975, -4.3 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -2.97, 1.25, 4.3 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 2.97, 1.25, 4.3 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+		},
+	},
+	["TowWreckTiered3"] = {
+		["size"] = { 7.38, 11.015, 13.95 },
+		["center"] = { 0.0, 5.5075, 0.025 },
+		["rigged"] = false,
+		["parts"] = {
+			["Bumpers"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["EngineBay"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+				["attrs"] = {
+					["Strip"] = 3,
+				},
+			},
+			["GnomeBeard"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["GnomeBody"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 70, 130, 255 },
+			},
+			["GnomeFace"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["GnomeHat"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["Hood"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 40, 165, 150 },
+				["attrs"] = {
+					["Strip"] = 2,
+				},
+			},
+			["Lamps"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 156, 168 },
+			},
+			["Rust"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 186, 98, 52 },
+			},
+			["SeatBack"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+				["attrs"] = {
+					["Strip"] = 5,
+				},
+			},
+			["SeatFront"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+				["attrs"] = {
+					["Strip"] = 4,
+				},
+			},
+			["Shell"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 40, 165, 150 },
+			},
+			["WheelFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+				["attrs"] = {
+					["Strip"] = 1,
+				},
+			},
+			["WheelFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+				["attrs"] = {
+					["Strip"] = 1,
+				},
+			},
+			["WheelRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+				["attrs"] = {
+					["Strip"] = 1,
+				},
+			},
+			["WheelRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+				["attrs"] = {
+					["Flat"] = true,
+					["Strip"] = 1,
+				},
+			},
+			["Windows"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.2,
+				["color"] = { 40, 60, 120 },
+			},
+			["WRECK_1_Rust"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 186, 98, 52 },
+				["attrs"] = {
+					["Rarity"] = "Common",
+				},
+			},
+			["WRECK_2_Patches"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 150, 226, 60 },
+				["hidden"] = true,
+				["attrs"] = {
+					["Rarity"] = "Uncommon",
+				},
+			},
+			["WRECK_3_HubFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["hidden"] = true,
+				["follows"] = "WheelFL",
+				["attrs"] = {
+					["Rarity"] = "Rare",
+				},
+			},
+			["WRECK_3_HubFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["hidden"] = true,
+				["follows"] = "WheelFR",
+				["attrs"] = {
+					["Rarity"] = "Rare",
+				},
+			},
+			["WRECK_3_HubRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["hidden"] = true,
+				["follows"] = "WheelRL",
+				["attrs"] = {
+					["Rarity"] = "Rare",
+				},
+			},
+			["WRECK_3_HubRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["hidden"] = true,
+				["follows"] = "WheelRR",
+				["attrs"] = {
+					["Rarity"] = "Rare",
+				},
+			},
+			["WRECK_3_Stripes"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 70, 130, 255 },
+				["hidden"] = true,
+				["attrs"] = {
+					["Rarity"] = "Rare",
+				},
+			},
+			["WRECK_4_Pinstripe"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 170, 80, 255 },
+				["hidden"] = true,
+				["attrs"] = {
+					["Rarity"] = "Epic",
+				},
+			},
+			["WRECK_4_Spoiler"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 170, 80, 255 },
+				["hidden"] = true,
+				["attrs"] = {
+					["Rarity"] = "Epic",
+				},
+			},
+			["WRECK_5_GoldTrim"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["hidden"] = true,
+				["attrs"] = {
+					["Rarity"] = "Legendary",
+				},
+			},
+			["WRECK_5_HubFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["hidden"] = true,
+				["follows"] = "WheelFL",
+				["attrs"] = {
+					["Rarity"] = "Legendary",
+				},
+			},
+			["WRECK_5_HubFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["hidden"] = true,
+				["follows"] = "WheelFR",
+				["attrs"] = {
+					["Rarity"] = "Legendary",
+				},
+			},
+			["WRECK_5_HubRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["hidden"] = true,
+				["follows"] = "WheelRL",
+				["attrs"] = {
+					["Rarity"] = "Legendary",
+				},
+			},
+			["WRECK_5_HubRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["hidden"] = true,
+				["follows"] = "WheelRR",
+				["attrs"] = {
+					["Rarity"] = "Legendary",
+				},
+			},
+			["WRECK_5_Star"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["hidden"] = true,
+				["attrs"] = {
+					["Rarity"] = "Legendary",
+				},
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "TowPoint",
+				["pos"] = { 0, 1.2, -7.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0.0, 5.5075, -0.0 },
+				["size"] = { 6.98, 11.015, 13.9 },
+			},
+		},
+		["joints"] = {
+			["WheelFL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -2.97, 1.25, -4.3 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelFR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 2.97, 1.25, -4.3 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -2.97, 1.25, 4.3 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 2.97, 0.975, 4.3 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+		},
+	},
 	["TreasureBox"] = {
 		["size"] = { 2.9, 2.4, 2.02 },
 		["center"] = { 0.0, 1.2, -0.06 },
@@ -10473,6 +23654,1688 @@ local ASSETS: { [string]: any } = {
 		["joints"] = {
 		},
 	},
+	["TruckBox"] = {
+		["size"] = { 8.6, 9.9699, 18.8 },
+		["center"] = { 0.0, 4.985, -5.2 },
+		["rigged"] = false,
+		["parts"] = {
+			["Beacon"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 168, 30 },
+			},
+			["Beacon_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+				["hidden"] = true,
+			},
+			["Body"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 70, 130, 255 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["Bow"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["Box"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 212, 172, 112 },
+			},
+			["BrakeLightL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 232, 40, 44 },
+			},
+			["BrakeLightL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+				["hidden"] = true,
+			},
+			["BrakeLightR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 232, 40, 44 },
+			},
+			["BrakeLightR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+				["hidden"] = true,
+			},
+			["Bumpers"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Exhaust"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Fenders"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["FuelTank"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Grille"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["HeadlightL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["HeadlightL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["HeadlightR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["HeadlightR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["HeadlightRims"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["HubFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+				["follows"] = "WheelFL",
+			},
+			["HubFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+				["follows"] = "WheelFR",
+			},
+			["HubRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+				["follows"] = "WheelRL",
+			},
+			["HubRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+				["follows"] = "WheelRR",
+			},
+			["LabelArrows"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["Labels"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["Mirrors"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["RoofMount"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Steps"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["String"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["WheelFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Windows"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "TowBar",
+				["pos"] = { 0, 1.2, 4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "ExhaustTop",
+				["pos"] = { 3.2, 8.5, -9.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 2.5, -4.6 },
+				["size"] = { 7.0, 2.6, 17.8 },
+			},
+			{
+				["pos"] = { 0, 5.6, -2.4 },
+				["size"] = { 7.4, 6.2, 11.8 },
+			},
+			{
+				["pos"] = { 0, 5.0, -11.6 },
+				["size"] = { 7.0, 4.2, 4.6 },
+			},
+		},
+		["joints"] = {
+			["WheelFL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -3.3, 1.5, -11.5 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["second"] = {
+					["Steer"] = {
+						["kind"] = "hinge",
+						["pivot"] = { -3.3, 1.5, -11.5 },
+						["axis"] = { 0.0, 1.0, -0.0 },
+						["travel"] = { -30, 30 },
+						["secs"] = 0.3,
+						["ease"] = "InOut",
+						["motion"] = "steer",
+					},
+				},
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelFR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 3.3, 1.5, -11.5 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["second"] = {
+					["Steer"] = {
+						["kind"] = "hinge",
+						["pivot"] = { 3.3, 1.5, -11.5 },
+						["axis"] = { 0.0, 1.0, -0.0 },
+						["travel"] = { -30, 30 },
+						["secs"] = 0.3,
+						["ease"] = "InOut",
+						["motion"] = "steer",
+					},
+				},
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -3.3, 1.5, -0.0 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 3.3, 1.5, -0.0 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+		},
+	},
+	["TruckBox_LOD"] = {
+		["size"] = { 8.6101, 9.9419, 18.7433 },
+		["center"] = { 0.0, 5.0003, -5.2144 },
+		["rigged"] = false,
+		["parts"] = {
+			["Beacon"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 168, 30 },
+			},
+			["Beacon_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+				["hidden"] = true,
+			},
+			["Body"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 70, 130, 255 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["Bow"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["Box"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 212, 172, 112 },
+			},
+			["BrakeLightL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 232, 40, 44 },
+			},
+			["BrakeLightL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+				["hidden"] = true,
+			},
+			["BrakeLightR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 232, 40, 44 },
+			},
+			["BrakeLightR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+				["hidden"] = true,
+			},
+			["Bumpers"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Exhaust"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Fenders"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["FuelTank"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Grille"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["HeadlightL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["HeadlightL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["HeadlightR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["HeadlightR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["HeadlightRims"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["HubFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+				["follows"] = "WheelFL",
+			},
+			["HubFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+				["follows"] = "WheelFR",
+			},
+			["HubRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+				["follows"] = "WheelRL",
+			},
+			["HubRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+				["follows"] = "WheelRR",
+			},
+			["LabelArrows"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["Labels"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["Mirrors"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["RoofMount"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Steps"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["String"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["WheelFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Windows"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "TowBar",
+				["pos"] = { 0, 1.2, 4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "ExhaustTop",
+				["pos"] = { 3.2, 8.5, -9.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 2.5, -4.6 },
+				["size"] = { 7.0, 2.6, 17.8 },
+			},
+			{
+				["pos"] = { 0, 5.6, -2.4 },
+				["size"] = { 7.4, 6.2, 11.8 },
+			},
+			{
+				["pos"] = { 0, 5.0, -11.6 },
+				["size"] = { 7.0, 4.2, 4.6 },
+			},
+		},
+		["joints"] = {
+			["WheelFL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -3.3, 1.5, -11.5 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["second"] = {
+					["Steer"] = {
+						["kind"] = "hinge",
+						["pivot"] = { -3.3, 1.5, -11.5 },
+						["axis"] = { 0.0, 1.0, -0.0 },
+						["travel"] = { -30, 30 },
+						["secs"] = 0.3,
+						["ease"] = "InOut",
+						["motion"] = "steer",
+					},
+				},
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelFR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 3.3, 1.5, -11.5 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["second"] = {
+					["Steer"] = {
+						["kind"] = "hinge",
+						["pivot"] = { 3.3, 1.5, -11.5 },
+						["axis"] = { 0.0, 1.0, -0.0 },
+						["travel"] = { -30, 30 },
+						["secs"] = 0.3,
+						["ease"] = "InOut",
+						["motion"] = "steer",
+					},
+				},
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -3.3, 1.5, -0.0 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 3.3, 1.5, -0.0 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+		},
+	},
+	["TruckPickup"] = {
+		["size"] = { 7.85, 6.75, 15.05 },
+		["center"] = { 0.0, 3.375, -4.025 },
+		["rigged"] = false,
+		["parts"] = {
+			["Beacon"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 168, 30 },
+			},
+			["Beacon_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+				["hidden"] = true,
+			},
+			["BedSides"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["BedSlats"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["Body"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["BrakeLightL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 232, 40, 44 },
+			},
+			["BrakeLightL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+				["hidden"] = true,
+			},
+			["BrakeLightR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 232, 40, 44 },
+			},
+			["BrakeLightR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+				["hidden"] = true,
+			},
+			["Bumpers"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Exhaust"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Fenders"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Grille"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["HeadlightL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["HeadlightL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["HeadlightR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["HeadlightR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["HeadlightRims"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["HubFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+				["follows"] = "WheelFL",
+			},
+			["HubFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+				["follows"] = "WheelFR",
+			},
+			["HubRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+				["follows"] = "WheelRL",
+			},
+			["HubRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+				["follows"] = "WheelRR",
+			},
+			["Mirrors"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["RoofMount"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["RoofRail"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Windows"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "TowBar",
+				["pos"] = { 0, 1.2, 3.6 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "ExhaustTop",
+				["pos"] = { 2.8, 6.8, -3.1 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 2.6, -4.0 },
+				["size"] = { 6.8, 3.0, 14.2 },
+			},
+			{
+				["pos"] = { 0, 4.7, -5.4 },
+				["size"] = { 6.0, 2.4, 4.0 },
+			},
+		},
+		["joints"] = {
+			["WheelFL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -3.1, 1.35, -8.2 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["second"] = {
+					["Steer"] = {
+						["kind"] = "hinge",
+						["pivot"] = { -3.1, 1.35, -8.2 },
+						["axis"] = { 0.0, 1.0, -0.0 },
+						["travel"] = { -30, 30 },
+						["secs"] = 0.3,
+						["ease"] = "InOut",
+						["motion"] = "steer",
+					},
+				},
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelFR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 3.1, 1.35, -8.2 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["second"] = {
+					["Steer"] = {
+						["kind"] = "hinge",
+						["pivot"] = { 3.1, 1.35, -8.2 },
+						["axis"] = { 0.0, 1.0, -0.0 },
+						["travel"] = { -30, 30 },
+						["secs"] = 0.3,
+						["ease"] = "InOut",
+						["motion"] = "steer",
+					},
+				},
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -3.1, 1.35, -0.0 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 3.1, 1.35, -0.0 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+		},
+	},
+	["TruckPickup_LOD"] = {
+		["size"] = { 7.85, 6.7243, 15.0477 },
+		["center"] = { 0.0, 3.3887, -4.0323 },
+		["rigged"] = false,
+		["parts"] = {
+			["Beacon"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 168, 30 },
+			},
+			["Beacon_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+				["hidden"] = true,
+			},
+			["BedSides"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["BedSlats"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["Body"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["BrakeLightL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 232, 40, 44 },
+			},
+			["BrakeLightL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+				["hidden"] = true,
+			},
+			["BrakeLightR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 232, 40, 44 },
+			},
+			["BrakeLightR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+				["hidden"] = true,
+			},
+			["Bumpers"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Exhaust"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Fenders"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Grille"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["HeadlightL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["HeadlightL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["HeadlightR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["HeadlightR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["HeadlightRims"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["HubFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+				["follows"] = "WheelFL",
+			},
+			["HubFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+				["follows"] = "WheelFR",
+			},
+			["HubRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+				["follows"] = "WheelRL",
+			},
+			["HubRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+				["follows"] = "WheelRR",
+			},
+			["Mirrors"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["RoofMount"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["RoofRail"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Windows"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "TowBar",
+				["pos"] = { 0, 1.2, 3.6 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "ExhaustTop",
+				["pos"] = { 2.8, 6.8, -3.1 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 2.6, -4.0 },
+				["size"] = { 6.8, 3.0, 14.2 },
+			},
+			{
+				["pos"] = { 0, 4.7, -5.4 },
+				["size"] = { 6.0, 2.4, 4.0 },
+			},
+		},
+		["joints"] = {
+			["WheelFL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -3.1, 1.35, -8.2 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["second"] = {
+					["Steer"] = {
+						["kind"] = "hinge",
+						["pivot"] = { -3.1, 1.35, -8.2 },
+						["axis"] = { 0.0, 1.0, -0.0 },
+						["travel"] = { -30, 30 },
+						["secs"] = 0.3,
+						["ease"] = "InOut",
+						["motion"] = "steer",
+					},
+				},
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelFR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 3.1, 1.35, -8.2 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["second"] = {
+					["Steer"] = {
+						["kind"] = "hinge",
+						["pivot"] = { 3.1, 1.35, -8.2 },
+						["axis"] = { 0.0, 1.0, -0.0 },
+						["travel"] = { -30, 30 },
+						["secs"] = 0.3,
+						["ease"] = "InOut",
+						["motion"] = "steer",
+					},
+				},
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -3.1, 1.35, -0.0 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 3.1, 1.35, -0.0 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+		},
+	},
+	["TruckRoadTrain"] = {
+		["size"] = { 8.8, 9.45, 24.12 },
+		["center"] = { 0.0, 4.725, -7.06 },
+		["rigged"] = false,
+		["parts"] = {
+			["AirHorns"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+			},
+			["Beacon"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 168, 30 },
+			},
+			["Beacon_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+				["hidden"] = true,
+			},
+			["Body"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["BrakeLightL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 232, 40, 44 },
+			},
+			["BrakeLightL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+				["hidden"] = true,
+			},
+			["BrakeLightR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 232, 40, 44 },
+			},
+			["BrakeLightR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+				["hidden"] = true,
+			},
+			["BullBar"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Fenders"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["FifthWheel"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["FuelTanks"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Grille"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+			},
+			["HeadlightL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["HeadlightL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["HeadlightR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["HeadlightR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["HeadlightRims"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["HubFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["follows"] = "WheelFL",
+			},
+			["HubFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["follows"] = "WheelFR",
+			},
+			["HubRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["follows"] = "WheelRL",
+			},
+			["HubRL2"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["follows"] = "WheelRL2",
+			},
+			["HubRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["follows"] = "WheelRR",
+			},
+			["HubRR2"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["follows"] = "WheelRR2",
+			},
+			["Mirrors"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["MudFlaps"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["RoofMount"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Stacks"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Steps"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["SunVisor"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelRL2"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelRR2"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Windows"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "TowBar",
+				["pos"] = { 0, 1.2, 4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "ExhaustL",
+				["pos"] = { -3.7, 9.5, -8.4 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "ExhaustR",
+				["pos"] = { 3.7, 9.5, -8.4 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 2.5, -6.0 },
+				["size"] = { 6.8, 2.6, 22.2 },
+			},
+			{
+				["pos"] = { 0, 5.6, -8.0 },
+				["size"] = { 7.2, 5.2, 9.0 },
+			},
+			{
+				["pos"] = { 0, 3.6, -15.6 },
+				["size"] = { 6.0, 2.4, 6.0 },
+			},
+		},
+		["joints"] = {
+			["WheelFL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -3.4, 1.6, -15.4 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["second"] = {
+					["Steer"] = {
+						["kind"] = "hinge",
+						["pivot"] = { -3.4, 1.6, -15.4 },
+						["axis"] = { 0.0, 1.0, -0.0 },
+						["travel"] = { -30, 30 },
+						["secs"] = 0.3,
+						["ease"] = "InOut",
+						["motion"] = "steer",
+					},
+				},
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelFR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 3.4, 1.6, -15.4 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["second"] = {
+					["Steer"] = {
+						["kind"] = "hinge",
+						["pivot"] = { 3.4, 1.6, -15.4 },
+						["axis"] = { 0.0, 1.0, -0.0 },
+						["travel"] = { -30, 30 },
+						["secs"] = 0.3,
+						["ease"] = "InOut",
+						["motion"] = "steer",
+					},
+				},
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -3.4, 1.6, -1.6 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 3.4, 1.6, -1.6 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRL2"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -3.4, 1.6, 1.6 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRR2"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 3.4, 1.6, 1.6 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+		},
+	},
+	["TruckRoadTrain_LOD"] = {
+		["size"] = { 8.8101, 9.4229, 24.084 },
+		["center"] = { 0.0, 4.7423, -7.078 },
+		["rigged"] = false,
+		["parts"] = {
+			["AirHorns"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+			},
+			["Beacon"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 168, 30 },
+			},
+			["Beacon_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+				["hidden"] = true,
+			},
+			["Body"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+				["attrs"] = {
+					["Paint"] = true,
+				},
+			},
+			["BrakeLightL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 232, 40, 44 },
+			},
+			["BrakeLightL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+				["hidden"] = true,
+			},
+			["BrakeLightR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 232, 40, 44 },
+			},
+			["BrakeLightR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 232, 40, 44 },
+				["hidden"] = true,
+			},
+			["BullBar"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Fenders"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["FifthWheel"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["FuelTanks"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Grille"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+			},
+			["HeadlightL"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["HeadlightL_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["HeadlightR"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 246, 214 },
+			},
+			["HeadlightR_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 246, 214 },
+				["hidden"] = true,
+			},
+			["HeadlightRims"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["HubFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["follows"] = "WheelFL",
+			},
+			["HubFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["follows"] = "WheelFR",
+			},
+			["HubRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["follows"] = "WheelRL",
+			},
+			["HubRL2"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["follows"] = "WheelRL2",
+			},
+			["HubRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["follows"] = "WheelRR",
+			},
+			["HubRR2"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 240, 185, 45 },
+				["follows"] = "WheelRR2",
+			},
+			["Mirrors"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["MudFlaps"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["RoofMount"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Stacks"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Steps"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["SunVisor"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelFL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelFR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelRL"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelRL2"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelRR"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["WheelRR2"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Windows"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "TowBar",
+				["pos"] = { 0, 1.2, 4.0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "ExhaustL",
+				["pos"] = { -3.7, 9.5, -8.4 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "ExhaustR",
+				["pos"] = { 3.7, 9.5, -8.4 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 2.5, -6.0 },
+				["size"] = { 6.8, 2.6, 22.2 },
+			},
+			{
+				["pos"] = { 0, 5.6, -8.0 },
+				["size"] = { 7.2, 5.2, 9.0 },
+			},
+			{
+				["pos"] = { 0, 3.6, -15.6 },
+				["size"] = { 6.0, 2.4, 6.0 },
+			},
+		},
+		["joints"] = {
+			["WheelFL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -3.4, 1.6, -15.4 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["second"] = {
+					["Steer"] = {
+						["kind"] = "hinge",
+						["pivot"] = { -3.4, 1.6, -15.4 },
+						["axis"] = { 0.0, 1.0, -0.0 },
+						["travel"] = { -30, 30 },
+						["secs"] = 0.3,
+						["ease"] = "InOut",
+						["motion"] = "steer",
+					},
+				},
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelFR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 3.4, 1.6, -15.4 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["second"] = {
+					["Steer"] = {
+						["kind"] = "hinge",
+						["pivot"] = { 3.4, 1.6, -15.4 },
+						["axis"] = { 0.0, 1.0, -0.0 },
+						["travel"] = { -30, 30 },
+						["secs"] = 0.3,
+						["ease"] = "InOut",
+						["motion"] = "steer",
+					},
+				},
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRL"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -3.4, 1.6, -1.6 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRR"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 3.4, 1.6, -1.6 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRL2"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -3.4, 1.6, 1.6 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["WheelRR2"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 3.4, 1.6, 1.6 },
+				["axis"] = { -1.0, 0.0, -0.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+		},
+	},
 	["Tumbleweed"] = {
 		["size"] = { 2.7824, 2.7154, 2.8788 },
 		["center"] = { 0.0, 1.3577, -0.0 },
@@ -10503,6 +25366,258 @@ local ASSETS: { [string]: any } = {
 				["pivot"] = { 0, 1.3577, 0 },
 				["axis"] = { 1.0, 0.0, -0.0 },
 				["travel"] = { 0, 360 },
+			},
+		},
+	},
+	["WinchPost"] = {
+		["size"] = { 3.1853, 7.115, 3.0 },
+		["center"] = { 0.0927, 3.5575, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["CableWrap"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+				["follows"] = "Drum",
+			},
+			["Drum"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["DrumCheeks"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Footing"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["HazardBands"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["Lever"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 38, 40, 50 },
+			},
+			["Post"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["WinchLamp"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.15,
+				["color"] = { 255, 168, 30 },
+			},
+			["WinchLamp_On"] = {
+				["material"] = "Neon",
+				["transparency"] = 0.0,
+				["color"] = { 255, 150, 40 },
+				["hidden"] = true,
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "CableOut",
+				["pos"] = { -0.4, 5.4, 0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "CablePoint",
+				["pos"] = { -0.4, 5.4, 0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "WreckSpot",
+				["pos"] = { -13, 0, 0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0.2, 3.4, 0 },
+				["size"] = { 2.2, 6.8, 2.6 },
+			},
+		},
+		["joints"] = {
+			["Drum"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -0.4, 4.6, 0 },
+				["axis"] = { 0.0, 0.0, -1.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.5,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+			["Lever"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 1.4, 2.6, -0.9 },
+				["axis"] = { 0.0, 0.0, 1.0 },
+				["travel"] = { 0, 40 },
+				["secs"] = 0.4,
+				["ease"] = "Out",
+				["motion"] = "toggle",
+			},
+		},
+	},
+	["WinchPulley"] = {
+		["size"] = { 2.78, 5.4, 2.6 },
+		["center"] = { -0.09, 2.7, -0.0 },
+		["rigged"] = false,
+		["parts"] = {
+			["Arms"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Axle"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+			},
+			["Footing"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 200, 196, 186 },
+			},
+			["Frame"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 200, 40 },
+			},
+			["Pulley"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "CableIn",
+				["pos"] = { -1.3, 4.2, 0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+			{
+				["name"] = "CablePoint",
+				["pos"] = { -1.3, 4.2, 0 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 2.6, 0 },
+				["size"] = { 2.6, 5.2, 2.0 },
+			},
+		},
+		["joints"] = {
+			["Pulley"] = {
+				["kind"] = "hinge",
+				["pivot"] = { -0.3, 4.2, 0 },
+				["axis"] = { 0.0, 0.0, -1.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 1.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
+			},
+		},
+	},
+	["Windmill"] = {
+		["size"] = { 24.3, 34.9728, 20.8626 },
+		["center"] = { 0.0, 17.4864, 1.7187 },
+		["rigged"] = false,
+		["parts"] = {
+			["Axle"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 60, 65, 80 },
+			},
+			["Balcony"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["Bands"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["Cap"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 255, 70, 70 },
+			},
+			["Door"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 140, 92, 58 },
+			},
+			["Fence"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 245, 245, 250 },
+			},
+			["SailDoors"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 40, 165, 150 },
+				["follows"] = "Sails",
+			},
+			["SailHandles"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 205, 210, 220 },
+				["follows"] = "Sails",
+			},
+			["Sails"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 176, 120, 72 },
+			},
+			["SailWindows"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+				["follows"] = "Sails",
+			},
+			["Tower"] = {
+				["material"] = "SmoothPlastic",
+				["transparency"] = 0.0,
+				["color"] = { 246, 232, 200 },
+			},
+			["Windows"] = {
+				["material"] = "Glass",
+				["transparency"] = 0.45,
+				["color"] = { 175, 222, 240 },
+			},
+		},
+		["markers"] = {
+			{
+				["name"] = "Door",
+				["pos"] = { 0, 0, -5.4 },
+				["size"] = { 0.4, 0.4, 0.4 },
+			},
+		},
+		["colliders"] = {
+			{
+				["pos"] = { 0, 11, 0 },
+				["size"] = { 10, 22, 10 },
+			},
+		},
+		["joints"] = {
+			["Sails"] = {
+				["kind"] = "hinge",
+				["pivot"] = { 0, 24, -6.6 },
+				["axis"] = { 0.0, 0.0, -1.0 },
+				["travel"] = { 0, 360 },
+				["secs"] = 8.0,
+				["ease"] = "Linear",
+				["motion"] = "loop",
 			},
 		},
 	},
@@ -10947,6 +26062,7 @@ local function finish(name: string, loaded: Instance, style: string?): Model
 			end
 			p.Anchored = true
 			p.CanCollide, p.CanTouch = false, false
+			if look and look.attrs and look.attrs.Collides then p.CanCollide = true end -- round 4: a moving collider (StationLift's PlatformCollider)
 			pcall(function() (p :: any).CollisionFidelity = Enum.CollisionFidelity.Box end) -- Studio-only property: fails quietly at runtime, harmless since visuals never collide
 		end
 	end
@@ -10974,11 +26090,17 @@ local function finish(name: string, loaded: Instance, style: string?): Model
 	end
 
 	-- 5. markers (named points) and box colliders
+	local function turned(r: any): CFrame -- round 4: an optional rotation (9 numbers, Root space)
+		return if r then CFrame.new(0, 0, 0, r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9]) else CFrame.identity
+	end
 	for _, m in a.markers do
-		helper(m.name, rootCF * CFrame.new(m.pos[1], m.pos[2], m.pos[3]), Vector3.new(m.size[1], m.size[2], m.size[3]), false, model)
+		helper(m.name, rootCF * CFrame.new(m.pos[1], m.pos[2], m.pos[3]) * turned(m.rot), Vector3.new(m.size[1], m.size[2], m.size[3]), false, model)
 	end
 	for _, c in a.colliders do
-		helper("Collider", rootCF * CFrame.new(c.pos[1], c.pos[2], c.pos[3]), Vector3.new(c.size[1], c.size[2], c.size[3]), true, model)
+		helper("Collider", rootCF * CFrame.new(c.pos[1], c.pos[2], c.pos[3]) * turned(c.rot), Vector3.new(c.size[1], c.size[2], c.size[3]), true, model)
+	end
+	for k, v in a.attrs or {} do
+		model:SetAttribute(k, v)
 	end
 
 	model:PivotTo(CFrame.new(0, 0.1, 0)) -- the pivot is the PrimaryPart: park every asset with its base on y = 0
